@@ -1,0 +1,34 @@
+engine: pinned-checkout/moss_image_mlx/__init__.py
+Resuming after 36 exact Euler steps
+step 37/50: 21.755s, elapsed 21.755s
+step 38/50: 17.169s, elapsed 38.923s
+step 39/50: 17.217s, elapsed 56.140s
+step 40/50: 17.111s, elapsed 73.251s
+step 41/50: 17.640s, elapsed 90.891s
+step 42/50: 18.118s, elapsed 109.009s
+step 43/50: 17.181s, elapsed 126.189s
+step 44/50: 17.243s, elapsed 143.432s
+step 45/50: 17.132s, elapsed 160.565s
+step 46/50: 17.127s, elapsed 177.692s
+step 47/50: 17.114s, elapsed 194.806s
+step 48/50: 17.106s, elapsed 211.912s
+step 49/50: 17.125s, elapsed 229.036s
+step 50/50: 17.150s, elapsed 246.187s
+      256.41 real         2.66 user        14.61 sys
+          1409646592  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+              234565  page reclaims
+              581684  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+               33373  voluntary context switches
+               74613  involuntary context switches
+         56507240287  instructions retired
+         25475388406  cycles elapsed
+          4555506912  peak memory footprint

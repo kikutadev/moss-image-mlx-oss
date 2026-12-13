@@ -1,0 +1,49 @@
+engine: moss-image-mlx/moss_image_mlx/__init__.py
+step 1/50: 32.374s, elapsed 32.374s
+step 2/50: 21.396s, elapsed 53.770s
+step 3/50: 21.886s, elapsed 75.656s
+step 4/50: 23.017s, elapsed 98.673s
+step 5/50: 23.446s, elapsed 122.118s
+step 6/50: 24.974s, elapsed 147.093s
+step 7/50: 25.946s, elapsed 173.039s
+step 8/50: 26.264s, elapsed 199.303s
+step 9/50: 30.483s, elapsed 229.786s
+step 10/50: 23.954s, elapsed 253.740s
+step 11/50: 22.241s, elapsed 275.981s
+step 12/50: 22.121s, elapsed 298.102s
+step 13/50: 26.509s, elapsed 324.611s
+step 14/50: 27.043s, elapsed 351.653s
+step 15/50: 31.447s, elapsed 383.100s
+step 16/50: 24.512s, elapsed 407.613s
+Swift/ErrorType.swift:254: Fatal error: Error raised at top level: Error Domain=MTLCommandBufferErrorDomain Code=2 "Caused GPU Hang Error (00000003:kIOGPUCommandBufferCallbackErrorHang)" UserInfo={NSLocalizedDescription=Caused GPU Hang Error (00000003:kIOGPUCommandBufferCallbackErrorHang), NSUnderlyingError=0x7709428f90 {Error Domain=IOGPUCommandQueueErrorDomain Code=3 "(null)"}}
+Traceback (most recent call last):
+  File "moss-image-mlx/research/bench_full.py", line 135, in <module>
+    if __name__=="__main__":main()
+                            ^^^^^^
+  File "moss-image-mlx/research/bench_full.py", line 111, in main
+    out=resume_sample(m,req,pos,neg,z,reuse=opt,start=resume_count,completed=completed)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "moss-image-mlx/research/stock_resume.py", line 25, in sample
+    c,u=model.predict_branches(z,t,branches,mod)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "moss-image-mlx/moss_image_mlx/native_dit.py", line 62, in predict_branches
+    raise RuntimeError("Native DiT returned a truncated velocity")
+RuntimeError: Native DiT returned a truncated velocity
+      424.84 real         2.74 user        38.04 sys
+          1382645760  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+              258744  page reclaims
+              581959  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+               56019  voluntary context switches
+               96580  involuntary context switches
+         40541874613  instructions retired
+         23480240247  cycles elapsed
+          1416513360  peak memory footprint

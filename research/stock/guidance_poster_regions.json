@@ -1,0 +1,104 @@
+{
+  "reference": "forecast-256/stride1.png",
+  "title_region_rows": [
+    0,
+    128
+  ],
+  "lower_region_rows": [
+    128,
+    256
+  ],
+  "note": "Fixed crop RGB agreement, not OCR or perceptual quality. Title region includes surrounding background.",
+  "records": [
+    {
+      "path": "forecast-256/stride3.png",
+      "whole": {
+        "mae": 5.0605316162109375,
+        "psnr": 27.851249628740838
+      },
+      "title_region": {
+        "mae": 2.7482707500457764,
+        "psnr": 32.81233081353922
+      },
+      "lower_region": {
+        "mae": 7.372792720794678,
+        "psnr": 25.595764286020326
+      }
+    },
+    {
+      "path": "budget-256-27-euler/stride1.png",
+      "whole": {
+        "mae": 5.059255123138428,
+        "psnr": 29.888613145586852
+      },
+      "title_region": {
+        "mae": 3.7499287128448486,
+        "psnr": 33.99818920104967
+      },
+      "lower_region": {
+        "mae": 6.368581295013428,
+        "psnr": 27.81547022358818
+      }
+    },
+    {
+      "path": "adaptive-256-live30/image.png",
+      "whole": {
+        "mae": 5.6075897216796875,
+        "psnr": 26.805680171561264
+      },
+      "title_region": {
+        "mae": 2.78277587890625,
+        "psnr": 33.61366562871361
+      },
+      "lower_region": {
+        "mae": 8.432403564453125,
+        "psnr": 24.27362291321181
+      }
+    },
+    {
+      "path": "adaptive-256-token-live/image.png",
+      "whole": {
+        "mae": 9.441543579101562,
+        "psnr": 22.91843205710726
+      },
+      "title_region": {
+        "mae": 3.9560039043426514,
+        "psnr": 30.940492050298175
+      },
+      "lower_region": {
+        "mae": 14.927083015441895,
+        "psnr": 20.26479648951976
+      }
+    },
+    {
+      "path": "guidance-256-hold-0.05/image.png",
+      "whole": {
+        "mae": 3.090092897415161,
+        "psnr": 34.99784386573948
+      },
+      "title_region": {
+        "mae": 3.2467041015625,
+        "psnr": 35.61857247451544
+      },
+      "lower_region": {
+        "mae": 2.9334819316864014,
+        "psnr": 34.45484121021781
+      }
+    },
+    {
+      "path": "guidance-256-hold-0.12/image.png",
+      "whole": {
+        "mae": 5.095255374908447,
+        "psnr": 29.067775581176292
+      },
+      "title_region": {
+        "mae": 2.9957988262176514,
+        "psnr": 34.63031310677094
+      },
+      "lower_region": {
+        "mae": 7.194712162017822,
+        "psnr": 26.70696232513304
+      }
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "results": [
+    {
+      "name": "layers.0.proj.q.weight",
+      "exact": true,
+      "gemm_exact": true
+    },
+    {
+      "name": "layers.20.proj.q.weight",
+      "exact": true,
+      "gemm_exact": true
+    },
+    {
+      "name": "final_linear_video.weight",
+      "exact": true,
+      "gemm_exact": true
+    }
+  ],
+  "wall_s": 0.09530374966561794,
+  "peak_bytes": 10196613678
+}

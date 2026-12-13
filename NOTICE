@@ -13,4 +13,8 @@ It reproduces the inference behaviour of software and models released by others:
   https://huggingface.co/nynxz/MOSS-Image
 - mlx-lm (used as a dependency for the Qwen3.5 backbone), Copyright Apple Inc., MIT License.
 
+The optional FP16 residual-fold converter independently reproduces the c=1/16 scaling method described by KBlueLeaf (Apache-2.0 model card):
+https://huggingface.co/KBlueLeaf/MOSS-Image-FP16-fixed
+The original checkpoint is preserved; the converter creates a separate derived DiT.
+
 torch_randn.py and the strip-decoding VAE are adapted from felix-ab/flux3-mlx (Apache License 2.0).

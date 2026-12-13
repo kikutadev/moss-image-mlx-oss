@@ -55,13 +55,18 @@ def rotate(x, sin, cos):
     return x * cos + mx.concatenate([-x[..., half:], x[..., :half]], axis=-1) * sin
 
 
-def attention(q, k, v, rope, heads: int):
+def attention(q, k, v, rope, heads: int, pre_rotated: bool = False, token_major: bool = False):
     """q, k, v: (B, N, dim); q and k are already per-head RMS-normalised. rope: (sin, cos), each (1, N, 1, hd)."""
     b, n, dim = q.shape
     hd = dim // heads
     sin, cos = rope
-    q = rotate(q.reshape(b, n, heads, hd), sin, cos).transpose(0, 2, 1, 3)
-    k = rotate(k.reshape(b, n, heads, hd), sin, cos).transpose(0, 2, 1, 3)
+    q, k = q.reshape(b, n, heads, hd), k.reshape(b, n, heads, hd)
+    if not pre_rotated:
+        q, k = rotate(q, sin, cos), rotate(k, sin, cos)
+    if token_major and b == 1 and hd == 128 and q.dtype == BF16 and k.dtype == BF16 and v.dtype == BF16 and mx.default_device() == mx.gpu:
+        from .metal_attention import token_attention
+        return token_attention(q,k,v.reshape(b,n,heads,hd)).reshape(b,n,dim)
+    q, k = q.transpose(0, 2, 1, 3), k.transpose(0, 2, 1, 3)
     v = v.reshape(b, n, heads, hd).transpose(0, 2, 1, 3)
     out = mx.fast.scaled_dot_product_attention(q, k, v, scale=hd**-0.5)
     return out.transpose(0, 2, 1, 3).reshape(b, n, dim)
@@ -70,6 +75,15 @@ def attention(q, k, v, rope, heads: int):
 def _head_norm(norm: RMSNorm, x, heads: int):
     b, n, dim = x.shape
     return norm(x.reshape(b, n, heads, dim // heads)).reshape(b, n, dim)
+
+
+def _normalize_qk(block, q, k, rope):
+    if (getattr(block, "use_fused_qk", False) and q.dtype in (mx.bfloat16, mx.float16)
+            and q.shape[-1] == block.heads * 128 and mx.default_device() == mx.gpu):
+        from .metal_qk import fused_qk
+        q, k = fused_qk(q, k, block.q_norm.weight, block.k_norm.weight, rope, block.heads)
+        return q, k, True
+    return _head_norm(block.q_norm, q, block.heads), _head_norm(block.k_norm, k, block.heads), False
 
 
 # "Precise" mode: matmuls and attention keep bf16 inputs (speed), everything elementwise runs in fp32 and the
@@ -118,8 +132,8 @@ class TextBlock(nn.Module):
             h = situ(self.ffn_up(y).astype(F32), self.ffn_gate(y).astype(F32))
             return x + self.ffn_down(h.astype(BF16)).astype(F32)
         q, k, v = mx.split(self.qkv(self.norm1(x)), 3, axis=-1)
-        q, k = _head_norm(self.q_norm, q, self.heads), _head_norm(self.k_norm, k, self.heads)
-        x = x + self.proj(attention(q, k, v, rope, self.heads))
+        q, k, rotated = _normalize_qk(self, q, k, rope)
+        x = x + self.proj(attention(q, k, v, rope, self.heads, rotated))
         y = self.norm2(x)
         return x + self.ffn_down(situ(self.ffn_up(y), self.ffn_gate(y)))
 
@@ -149,6 +163,20 @@ class Block(nn.Module):
         self.proj["ffn_up_gate"] = nn.Linear(dim, 2 * ffn_dim, bias=False)
         self.proj["ffn_down"] = nn.Linear(ffn_dim, dim, bias=False)
 
+    def _modulate(self, x, weight, scale, shift):
+        if (getattr(self, 'use_fused_ffn', False) and x.dtype == BF16 and x.shape[-1] == 3072
+                and weight.dtype == scale.dtype == shift.dtype == BF16 and mx.default_device() == mx.gpu):
+            from .metal_ffn import norm_modulate
+            return norm_modulate(x, weight, scale, shift)
+        return _norm_modulate(x, weight, scale, shift)
+
+    def _activation(self, packed):
+        if (getattr(self, 'use_fused_ffn', False) and packed.dtype == BF16
+                and packed.shape[-1] % 512 == 0 and mx.default_device() == mx.gpu):
+            from .metal_ffn import situ_packed
+            return situ_packed(packed)
+        return situ(*mx.split(packed, 2, axis=-1))
+
     def __call__(self, x, rope, mod, precise: bool = False):
         shift_a, scale_a, gate_a, shift_f, scale_f, gate_f = (mod[:, i : i + 1] for i in range(6))
         p = self.proj
@@ -160,13 +188,11 @@ class Block(nn.Module):
             y = (_norm32(self.norm2, x) * (1 + scale_f) + shift_f).astype(BF16)
             hidden, gate = mx.split(p["ffn_up_gate"](y).astype(F32), 2, axis=-1)
             return x + p["ffn_down"](situ(hidden, gate).astype(BF16)).astype(F32) * gate_f
-        y = _norm_modulate(x, self.norm1.weight, scale_a, shift_a)
-        q = _head_norm(self.q_norm, p["q"](y), self.heads)
-        k = _head_norm(self.k_norm, p["k"](y), self.heads)
-        x = _gated_add(x, p["o"](attention(q, k, p["v"](y), rope, self.heads)), gate_a)
-        y = _norm_modulate(x, self.norm2.weight, scale_f, shift_f)
-        hidden, gate = mx.split(p["ffn_up_gate"](y), 2, axis=-1)
-        return _gated_add(x, p["ffn_down"](situ(hidden, gate)), gate_f)
+        y = self._modulate(x, self.norm1.weight, scale_a, shift_a)
+        q, k, rotated = _normalize_qk(self, p["q"](y), p["k"](y), rope)
+        x = _gated_add(x, p["o"](attention(q, k, p["v"](y), rope, self.heads, rotated, getattr(self, 'use_token_attention', False))), gate_a)
+        y = self._modulate(x, self.norm2.weight, scale_f, shift_f)
+        return _gated_add(x, p["ffn_down"](self._activation(p["ffn_up_gate"](y))), gate_f)
 
 
 def rope_table(height: int, width: int, text_length: int, head_dim: int, base: float, dtype) -> tuple:
@@ -231,26 +257,53 @@ class MOSSImageTransformer(nn.Module):
                                                 self.config["rope_base"], dtype)}
         return self._rope_cache[key]
 
-    def __call__(self, latents, timestep: float, context, skip_layers=()):
-        """latents (1, 128, H, W) fp32; context (1, L, text_dim) with no padding. Returns velocity (1, 128, H, W)."""
+    def enable_fused_qk(self, enabled=True):
+        """Opt in to experimental BF16/FP16 Metal normalization/RoPE; precise mode is unchanged."""
+        for block in (*self.layers, *self.text_embedder.blocks):
+            block.use_fused_qk = enabled
+
+    def enable_fused_ffn(self, enabled=True):
+        """Opt in to BF16 SiTU lookup and exact RMSNorm/adaLN fusion."""
+        for block in self.layers:
+            block.use_fused_ffn = enabled
+
+    def enable_token_attention(self, enabled=True):
+        for block in self.layers:
+            block.use_token_attention = enabled
+
+    def prepare_context(self, context, height: int, width: int):
+        """Materialize timestep-invariant text projection and RoPE for one request."""
+        dtype = self.video_embedder.weight.dtype
+        precise = bool(getattr(self, "precise", False)) and dtype != F32
+        sin, cos = self.rope(height, width, context.shape[1], F32 if precise else dtype)
+        n_img = height * width
+        text = self.text_embedder(context, (sin[:, n_img:], cos[:, n_img:]), precise)
+        mx.eval(text, sin, cos)
+        return text, (sin, cos)
+
+    def _begin(self, latents, timestep, context, prepared=None, modulation=None):
         b, c, height, width = latents.shape
         if b != 1 or context.shape[0] != 1:
             raise ValueError("The reference evaluates each sample separately; pass batch 1.")
         dtype = self.video_embedder.weight.dtype
         precise = bool(getattr(self, "precise", False)) and dtype != F32
-        mod, head = self.modulation(timestep)
+        mod, head = self.modulation(timestep) if modulation is None else modulation
         video = self.video_embedder(latents.reshape(1, c, height * width).transpose(0, 2, 1).astype(dtype))
         act = F32 if precise else dtype
         if precise:
             mod, head, video = mod.astype(F32), head.astype(F32), video.astype(F32)
-        sin, cos = self.rope(height, width, context.shape[1], act)
         n_img = height * width
-        text = self.text_embedder(context, (sin[:, n_img:], cos[:, n_img:]), precise)
+        if prepared is None:
+            sin, cos = self.rope(height, width, context.shape[1], act)
+            text = self.text_embedder(context, (sin[:, n_img:], cos[:, n_img:]), precise)
+        else:
+            text, (sin, cos) = prepared
         x = mx.concatenate([video, text], axis=1)
-        skip = set(skip_layers or ())
-        for index, layer in enumerate(self.layers):
-            if index not in skip:
-                x = layer(x, (sin, cos), mod, precise)
+        return x, (sin, cos), mod, head, precise
+
+    def _finish(self, x, head, precise, shape):
+        b, c, height, width = shape
+        n_img = height * width
         if precise:
             x = _norm32(self.final_norm_video, x[:, :n_img]) * (1 + head[:, 1:2]) + head[:, 0:1]
             x = self.final_linear_video(x.astype(BF16))
@@ -259,6 +312,15 @@ class MOSSImageTransformer(nn.Module):
             x = x * (1 + head[:, 1:2]) + head[:, 0:1]
             x = self.final_linear_video(x)
         return x.transpose(0, 2, 1).reshape(1, c, height, width)
+
+    def __call__(self, latents, timestep: float, context, skip_layers=(), *, prepared=None, modulation=None):
+        """One independent branch; no padding or altered attention masks."""
+        x, rope, mod, head, precise = self._begin(latents, timestep, context, prepared, modulation)
+        skip = set(skip_layers or ())
+        for index, layer in enumerate(self.layers):
+            if index not in skip:
+                x = layer(x, rope, mod, precise)
+        return self._finish(x, head, precise, latents.shape)
 
     @staticmethod
     def sanitize(weights: dict) -> dict:

@@ -1,0 +1,69 @@
+engine: moss-image/moss_image_mlx/__init__.py
+step 1/50: 21.917s, elapsed 21.917s
+step 2/50: 17.144s, elapsed 39.061s
+step 3/50: 17.136s, elapsed 56.197s
+step 4/50: 17.141s, elapsed 73.338s
+step 5/50: 17.142s, elapsed 90.479s
+step 6/50: 17.145s, elapsed 107.624s
+step 7/50: 17.139s, elapsed 124.764s
+step 8/50: 17.137s, elapsed 141.901s
+step 9/50: 17.143s, elapsed 159.044s
+step 10/50: 17.141s, elapsed 176.185s
+step 11/50: 17.134s, elapsed 193.319s
+step 12/50: 17.188s, elapsed 210.507s
+step 13/50: 17.182s, elapsed 227.689s
+step 14/50: 17.138s, elapsed 244.826s
+step 15/50: 17.156s, elapsed 261.982s
+step 16/50: 17.144s, elapsed 279.126s
+step 17/50: 17.141s, elapsed 296.267s
+step 18/50: 17.140s, elapsed 313.407s
+step 19/50: 17.138s, elapsed 330.546s
+step 20/50: 17.133s, elapsed 347.679s
+step 21/50: 17.130s, elapsed 364.808s
+step 22/50: 17.132s, elapsed 381.940s
+step 23/50: 17.134s, elapsed 399.074s
+step 24/50: 17.136s, elapsed 416.210s
+step 25/50: 17.132s, elapsed 433.342s
+step 26/50: 17.592s, elapsed 450.933s
+step 27/50: 18.693s, elapsed 469.626s
+step 28/50: 18.147s, elapsed 487.774s
+step 29/50: 17.567s, elapsed 505.341s
+step 30/50: 17.564s, elapsed 522.905s
+step 31/50: 17.139s, elapsed 540.044s
+step 32/50: 17.129s, elapsed 557.173s
+step 33/50: 17.143s, elapsed 574.316s
+step 34/50: 17.424s, elapsed 591.741s
+step 35/50: 17.150s, elapsed 608.891s
+step 36/50: 19.585s, elapsed 628.476s
+Swift/ErrorType.swift:254: Fatal error: Error raised at top level: Error Domain=MTLCommandBufferErrorDomain Code=1 "Impacting Interactivity (0000000e:kIOGPUCommandBufferCallbackErrorImpactingInteractivity)" UserInfo={NSLocalizedDescription=Impacting Interactivity (0000000e:kIOGPUCommandBufferCallbackErrorImpactingInteractivity), NSUnderlyingError=<address> {Error Domain=IOGPUCommandQueueErrorDomain Code=14 "(null)"}}
+Traceback (most recent call last):
+  File "moss-image/research/bench_full.py", line 145, in <module>
+    if __name__=="__main__":main()
+                            ^^^^^^
+  File "moss-image/research/bench_full.py", line 121, in main
+    out=resume_sample(m,req,pos,neg,z,reuse=opt,start=resume_count,completed=completed)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "moss-image/research/stock_resume.py", line 25, in sample
+    c,u=model.predict_branches(z,t,branches,mod)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "moss-image/moss_image_mlx/native_dit.py", line 62, in predict_branches
+    raise RuntimeError("Native DiT returned a truncated velocity")
+RuntimeError: Native DiT returned a truncated velocity
+      638.00 real         3.36 user        23.09 sys
+          1382105088  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+              219931  page reclaims
+              578258  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+               83178  voluntary context switches
+              133165  involuntary context switches
+         43464068893  instructions retired
+         21169823763  cycles elapsed
+          1415874336  peak memory footprint

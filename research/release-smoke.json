@@ -1,0 +1,103 @@
+{
+  "kind": "installed wheel diagnostic, not a quality benchmark",
+  "version": "0.2.0+kikuta.1",
+  "device": "M1 Max",
+  "python": "3.12.11",
+  "mlx": "0.32.5",
+  "mlx_lm": "0.32.2",
+  "os_parent_peak_bytes": 1379993328,
+  "requests": [
+    {
+      "schema_version": 2,
+      "parameters": {
+        "prompt": "A ceramic vase on a table",
+        "negative_prompt": "",
+        "width": 256,
+        "height": 256,
+        "steps": 2,
+        "guidance": 3.0,
+        "shift": 5.0,
+        "seed": 42,
+        "uncond_skip_layers": [
+          22
+        ],
+        "slg_layers": [],
+        "slg_scale": 0.0,
+        "slg_start": 0.0,
+        "slg_stop": 1.0,
+        "max_sequence_length": 4096,
+        "sigmas": [],
+        "step_guidance": [],
+        "step_lora": [],
+        "turbo": false,
+        "cfg": 3.0
+      },
+      "timings": {
+        "encode_s": 5.92,
+        "prompts_encoded": 2,
+        "denoise_s": 12.73,
+        "decode_s": 0.3,
+        "total_s": 18.94,
+        "prompt_tokens": 16,
+        "mlx_peak_memory_gb": 10.36
+      },
+      "precise": false,
+      "fused_metal": true,
+      "stream_text": true,
+      "stream_dit": false,
+      "map_dit": true,
+      "native_dit": false,
+      "token_attention": true,
+      "vae_cache_mib": 256,
+      "dit_quant": "bf16",
+      "te_quant": "bf16",
+      "loras": []
+    },
+    {
+      "schema_version": 2,
+      "parameters": {
+        "prompt": "A ceramic vase on a table",
+        "negative_prompt": "",
+        "width": 256,
+        "height": 256,
+        "steps": 2,
+        "guidance": 3.0,
+        "shift": 5.0,
+        "seed": 43,
+        "uncond_skip_layers": [
+          22
+        ],
+        "slg_layers": [],
+        "slg_scale": 0.0,
+        "slg_start": 0.0,
+        "slg_stop": 1.0,
+        "max_sequence_length": 4096,
+        "sigmas": [],
+        "step_guidance": [],
+        "step_lora": [],
+        "turbo": false,
+        "cfg": 3.0
+      },
+      "timings": {
+        "encode_s": 5.92,
+        "prompts_encoded": 2,
+        "denoise_s": 10.94,
+        "decode_s": 0.27,
+        "total_s": 30.18,
+        "prompt_tokens": 16,
+        "mlx_peak_memory_gb": 10.36
+      },
+      "precise": false,
+      "fused_metal": true,
+      "stream_text": true,
+      "stream_dit": false,
+      "map_dit": true,
+      "native_dit": false,
+      "token_attention": true,
+      "vae_cache_mib": 256,
+      "dit_quant": "bf16",
+      "te_quant": "bf16",
+      "loras": []
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+engine: moss-image-mlx/moss_image_mlx/__init__.py
+Traceback (most recent call last):
+  File "moss-image-mlx/research/bench_full.py", line 115, in <module>
+    if __name__=="__main__":main()
+                            ^^^^^^
+  File "moss-image-mlx/research/bench_full.py", line 46, in main
+    pipe=MOSSImagePipeline(a.model_dir,cache_dir=False,**kwargs)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "moss-image-mlx/moss_image_mlx/pipeline.py", line 191, in __init__
+    if token_attention and (native_dit or precise or dit_quant or dit_dtype == mx.float32):
+                                                                  ^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: __eq__(): incompatible function arguments. The following argument types are supported:
+    1. __eq__(self, arg: object, /) -> bool
+
+Invoked with types: mlx.core.Dtype, NoneType
+        1.34 real         0.73 user         0.24 sys
+            88997888  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+                9862  page reclaims
+                   4  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+                2342  voluntary context switches
+                 473  involuntary context switches
+          9238835410  instructions retired
+          3065192227  cycles elapsed
+            65487568  peak memory footprint

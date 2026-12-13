@@ -1,0 +1,30 @@
+engine: moss-image-mlx/moss_image_mlx/__init__.py
+step 1/50: 28.575s, elapsed 28.575s
+Traceback (most recent call last):
+  File "moss-image-mlx/research/bench_full.py", line 144, in <module>
+    if __name__=="__main__":main()
+                            ^^^^^^
+  File "moss-image-mlx/research/bench_full.py", line 120, in main
+    out=resume_sample(m,req,pos,neg,z,reuse=opt,start=resume_count,completed=completed)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "moss-image-mlx/research/stock_resume.py", line 34, in sample
+    mx.eval(z)
+RuntimeError: [METAL] Command buffer execution failed: Impacting Interactivity (0000000e:kIOGPUCommandBufferCallbackErrorImpactingInteractivity).
+       58.22 real         2.12 user        16.43 sys
+          8729247744  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+             1651199  page reclaims
+                 323  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+                3034  voluntary context switches
+              110604  involuntary context switches
+         68665353018  instructions retired
+         53756847770  cycles elapsed
+         16369692912  peak memory footprint

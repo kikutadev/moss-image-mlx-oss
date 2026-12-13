@@ -1,0 +1,42 @@
+engine: moss-image/moss_image_mlx/__init__.py
+Resuming after 28 exact Euler steps
+step 29/50: 18.562s, elapsed 18.562s
+step 30/50: 18.892s, elapsed 37.454s
+step 31/50: 18.229s, elapsed 55.683s
+step 32/50: 18.210s, elapsed 73.893s
+step 33/50: 18.202s, elapsed 92.095s
+step 34/50: 18.241s, elapsed 110.336s
+step 35/50: 18.171s, elapsed 128.507s
+step 36/50: 18.188s, elapsed 146.695s
+step 37/50: 18.202s, elapsed 164.897s
+step 38/50: 18.243s, elapsed 183.140s
+step 39/50: 18.176s, elapsed 201.316s
+step 40/50: 18.198s, elapsed 219.514s
+step 41/50: 18.182s, elapsed 237.696s
+step 42/50: 18.190s, elapsed 255.886s
+step 43/50: 18.219s, elapsed 274.105s
+step 44/50: 18.224s, elapsed 292.329s
+step 45/50: 18.132s, elapsed 310.461s
+step 46/50: 18.156s, elapsed 328.617s
+step 47/50: 18.145s, elapsed 346.762s
+step 48/50: 18.157s, elapsed 364.919s
+step 49/50: 18.210s, elapsed 383.129s
+step 50/50: 18.287s, elapsed 401.415s
+      418.89 real         4.32 user        23.59 sys
+          9886253056  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+             1660655  page reclaims
+                  63  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+                3291  voluntary context switches
+              218028  involuntary context switches
+        152707488356  instructions retired
+         82689881767  cycles elapsed
+         16366612720  peak memory footprint

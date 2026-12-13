@@ -1,0 +1,54 @@
+engine: pinned-mlx/moss_image_mlx/__init__.py
+Resuming after 16 exact Euler steps
+step 17/50: 21.599s, elapsed 21.599s
+step 18/50: 13.458s, elapsed 35.057s
+step 19/50: 13.434s, elapsed 48.491s
+step 20/50: 13.444s, elapsed 61.934s
+step 21/50: 13.471s, elapsed 75.406s
+step 22/50: 13.450s, elapsed 88.856s
+step 23/50: 13.484s, elapsed 102.340s
+step 24/50: 13.463s, elapsed 115.803s
+step 25/50: 13.457s, elapsed 129.260s
+step 26/50: 13.443s, elapsed 142.703s
+step 27/50: 13.458s, elapsed 156.161s
+step 28/50: 13.446s, elapsed 169.607s
+step 29/50: 13.439s, elapsed 183.046s
+step 30/50: 13.448s, elapsed 196.494s
+step 31/50: 13.449s, elapsed 209.944s
+step 32/50: 13.467s, elapsed 223.411s
+step 33/50: 13.457s, elapsed 236.868s
+step 34/50: 13.460s, elapsed 250.328s
+step 35/50: 13.447s, elapsed 263.775s
+step 36/50: 13.441s, elapsed 277.216s
+step 37/50: 13.448s, elapsed 290.664s
+step 38/50: 13.448s, elapsed 304.112s
+step 39/50: 13.461s, elapsed 317.573s
+step 40/50: 13.468s, elapsed 331.042s
+step 41/50: 13.462s, elapsed 344.503s
+step 42/50: 13.455s, elapsed 357.959s
+step 43/50: 13.440s, elapsed 371.399s
+step 44/50: 13.445s, elapsed 384.844s
+step 45/50: 13.470s, elapsed 398.314s
+step 46/50: 13.441s, elapsed 411.755s
+step 47/50: 13.459s, elapsed 425.214s
+step 48/50: 13.445s, elapsed 438.659s
+step 49/50: 13.446s, elapsed 452.105s
+step 50/50: 13.446s, elapsed 465.550s
+      474.82 real         3.33 user        21.26 sys
+          1383006208  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+              335498  page reclaims
+              457996  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+               62099  voluntary context switches
+              120743  involuntary context switches
+         59229710747  instructions retired
+         25825630197  cycles elapsed
+          4726260888  peak memory footprint

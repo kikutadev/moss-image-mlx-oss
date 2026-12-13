@@ -1,0 +1,65 @@
+{
+  "device": "CPU",
+  "steps": 50,
+  "shift": 5,
+  "scale": 0.0625,
+  "reference": "original BF16 weights expanded to FP32",
+  "gate_range": [
+    -10.332695007324219,
+    41.44890213012695
+  ],
+  "results": {
+    "bf16": {
+      "gates": {
+        "rmse": 0.004683147486951067,
+        "relative_l2": 0.0020007291478722974,
+        "max_abs_error": 0.179412841796875,
+        "max_step_relative_rmse": 0.0023977900155515743,
+        "zeros_where_ref_nonzero": 0,
+        "values": 307200
+      },
+      "shift_scale": {
+        "rmse": 0.0016725486164112203,
+        "relative_l2": 0.0020695037707528967,
+        "max_abs_error": 0.03103351593017578,
+        "max_step_relative_rmse": 0.00242093608947838,
+        "zeros_where_ref_nonzero": 0,
+        "values": 614400
+      },
+      "head": {
+        "rmse": 0.001998375296399956,
+        "relative_l2": 0.0020930601951616957,
+        "max_abs_error": 0.03440093994140625,
+        "max_step_relative_rmse": 0.0024663821851392638,
+        "zeros_where_ref_nonzero": 0,
+        "values": 307200
+      }
+    },
+    "fp16_fixed": {
+      "gates": {
+        "rmse": 0.0005778472948768392,
+        "relative_l2": 0.0002468672893818975,
+        "max_abs_error": 0.02423858642578125,
+        "max_step_relative_rmse": 0.0002876883612134052,
+        "zeros_where_ref_nonzero": 0,
+        "values": 307200
+      },
+      "shift_scale": {
+        "rmse": 0.00020500026487626228,
+        "relative_l2": 0.0002536541042837428,
+        "max_abs_error": 0.003726482391357422,
+        "max_step_relative_rmse": 0.000274836552113923,
+        "zeros_where_ref_nonzero": 1,
+        "values": 614400
+      },
+      "head": {
+        "rmse": 0.00025027581552491593,
+        "relative_l2": 0.00026213411876665013,
+        "max_abs_error": 0.0042476654052734375,
+        "max_step_relative_rmse": 0.00030859646163164915,
+        "zeros_where_ref_nonzero": 0,
+        "values": 307200
+      }
+    }
+  }
+}

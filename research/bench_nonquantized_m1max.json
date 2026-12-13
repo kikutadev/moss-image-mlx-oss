@@ -1,0 +1,86 @@
+{
+  "device": "Apple M1 Max",
+  "os": "27.2",
+  "mlx": "0.32.5",
+  "qkv": [
+    {
+      "baseline_ms": 9.427125100046396,
+      "candidate_ms": 10.437250137329102,
+      "speedup": 0.9032192364854832,
+      "baseline_samples_ms": [
+        9.38466563820839,
+        10.203584097325802,
+        9.427125100046396,
+        10.139374993741512,
+        9.398207999765873
+      ],
+      "candidate_samples_ms": [
+        11.034917086362839,
+        9.567250031977892,
+        10.437250137329102,
+        9.498958010226488,
+        10.729999747127295
+      ],
+      "baseline_mlx_peak_bytes": 144703504,
+      "candidate_mlx_peak_bytes": 144703504,
+      "tokens": 1280,
+      "exact": true,
+      "max_abs": 0.0,
+      "packed_bytes": 56623104,
+      "note": "Both weight layouts resident for fair operator timing; no production packing adopted."
+    },
+    {
+      "baseline_ms": 32.47804194688797,
+      "candidate_ms": 33.68095913901925,
+      "speedup": 0.9642849484432375,
+      "baseline_samples_ms": [
+        32.721666153520346,
+        32.47804194688797,
+        30.610041227191687,
+        32.42708323523402,
+        33.106999937444925
+      ],
+      "candidate_samples_ms": [
+        35.22512502968311,
+        31.04383358731866,
+        33.68095913901925,
+        31.127834226936102,
+        33.88208290562034
+      ],
+      "baseline_mlx_peak_bytes": 220200976,
+      "candidate_mlx_peak_bytes": 220200976,
+      "tokens": 4352,
+      "exact": true,
+      "max_abs": 0.0,
+      "packed_bytes": 56623104,
+      "note": "Both weight layouts resident for fair operator timing; no production packing adopted."
+    }
+  ],
+  "sampler": {
+    "baseline_ms": 318.50562524050474,
+    "candidate_ms": 270.42366610839963,
+    "speedup": 1.1778023344777502,
+    "baseline_samples_ms": [
+      320.77845791354775,
+      318.50562524050474,
+      317.6225828938186
+    ],
+    "candidate_samples_ms": [
+      270.42366610839963,
+      269.1700831055641,
+      271.55883284285665
+    ],
+    "baseline_mlx_peak_bytes": 1377705552,
+    "candidate_mlx_peak_bytes": 1371663952,
+    "size": 512,
+    "steps": 3,
+    "layers": 1,
+    "exact": true,
+    "max_abs": 0.0,
+    "prompt_tokens": [
+      256,
+      32
+    ],
+    "model": "synthetic weights"
+  }
+}

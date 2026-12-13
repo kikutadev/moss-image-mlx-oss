@@ -1,0 +1,68 @@
+engine: moss-image-mlx/moss_image_mlx/__init__.py
+step 1/50: 24.202s, elapsed 24.202s
+step 2/50: 21.551s, elapsed 45.753s
+step 3/50: 21.588s, elapsed 67.341s
+step 4/50: 21.569s, elapsed 88.911s
+step 5/50: 21.557s, elapsed 110.468s
+step 6/50: 21.563s, elapsed 132.031s
+step 7/50: 21.560s, elapsed 153.590s
+step 8/50: 21.583s, elapsed 175.174s
+step 9/50: 21.583s, elapsed 196.757s
+step 10/50: 21.564s, elapsed 218.320s
+step 11/50: 21.559s, elapsed 239.879s
+step 12/50: 21.555s, elapsed 261.434s
+step 13/50: 21.572s, elapsed 283.006s
+step 14/50: 21.541s, elapsed 304.547s
+step 15/50: 21.555s, elapsed 326.102s
+step 16/50: 21.553s, elapsed 347.655s
+step 17/50: 21.563s, elapsed 369.218s
+step 18/50: 21.567s, elapsed 390.785s
+step 19/50: 21.552s, elapsed 412.338s
+step 20/50: 21.573s, elapsed 433.910s
+step 21/50: 22.086s, elapsed 455.996s
+step 22/50: 22.007s, elapsed 478.003s
+step 23/50: 21.872s, elapsed 499.876s
+step 24/50: 21.649s, elapsed 521.525s
+step 25/50: 21.639s, elapsed 543.164s
+step 26/50: 21.656s, elapsed 564.820s
+step 27/50: 21.547s, elapsed 586.366s
+step 28/50: 21.803s, elapsed 608.170s
+step 29/50: 21.542s, elapsed 629.712s
+step 30/50: 21.539s, elapsed 651.251s
+step 31/50: 21.545s, elapsed 672.796s
+step 32/50: 22.027s, elapsed 694.822s
+step 33/50: 22.028s, elapsed 716.850s
+step 34/50: 21.847s, elapsed 738.697s
+step 35/50: 24.199s, elapsed 762.896s
+Swift/ErrorType.swift:254: Fatal error: Error raised at top level: Error Domain=MTLCommandBufferErrorDomain Code=2 "Caused GPU Hang Error (00000003:kIOGPUCommandBufferCallbackErrorHang)" UserInfo={NSLocalizedDescription=Caused GPU Hang Error (00000003:kIOGPUCommandBufferCallbackErrorHang), NSUnderlyingError=0x74d080ce10 {Error Domain=IOGPUCommandQueueErrorDomain Code=3 "(null)"}}
+Traceback (most recent call last):
+  File "moss-image-mlx/research/bench_full.py", line 144, in <module>
+    if __name__=="__main__":main()
+                            ^^^^^^
+  File "moss-image-mlx/research/bench_full.py", line 120, in main
+    out=resume_sample(m,req,pos,neg,z,reuse=opt,start=resume_count,completed=completed)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "moss-image-mlx/research/stock_resume.py", line 25, in sample
+    c,u=model.predict_branches(z,t,branches,mod)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "moss-image-mlx/moss_image_mlx/native_dit.py", line 62, in predict_branches
+    raise RuntimeError("Native DiT returned a truncated velocity")
+RuntimeError: Native DiT returned a truncated velocity
+      783.85 real         3.46 user        19.54 sys
+          1382547456  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+              206867  page reclaims
+              581576  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+               96469  voluntary context switches
+              136933  involuntary context switches
+         43493588145  instructions retired
+         21363837809  cycles elapsed
+          1416578824  peak memory footprint

@@ -1,0 +1,644 @@
+{
+  "width": 256,
+  "height": 256,
+  "prompt": "A vintage bookstore poster. Large text at top reads \"HELLO WORLD\". A small red book below.",
+  "negative": "",
+  "seed": 42,
+  "steps": 50,
+  "threshold": 0.3,
+  "teacher": false,
+  "predictor": "token",
+  "warm": 6,
+  "finish": 6,
+  "age": 2,
+  "tail": 3,
+  "block_evaluations": 2287,
+  "baseline_block_evaluations": 4150,
+  "accepted": 25,
+  "attempted": 27,
+  "encode_s": 4.495916042011231,
+  "denoise_s": 29.729452833067626,
+  "total_s": 36.8698397083208,
+  "sampled_physical_peak_bytes": 1388037968,
+  "peak_mlx_bytes": 10341457894,
+  "rgb_psnr_db": 22.91843205710726,
+  "rgb_mae": 9.441543579101562,
+  "pixel_sha256": "0d747984c33c14430904c81233f4371b108826a1c3f067f334df886db062de6e",
+  "latent_sha256": "1c1b815919ee752e6702448d07bf320b961d5331a816d146fda771fd4b3e65a4",
+  "reference_pixel_sha256": "c3ec11ec9d344598ddef4bbae452c9451b37872bdf7966194413fa7e85870ae1",
+  "reference_latent_sha256": "bc01b23dc31b2ffcb12f89ecb1bc9c134fe43db0d09622997a9428f53f31287d",
+  "records": [
+    {
+      "step": 0,
+      "attempted": false,
+      "accepted": false,
+      "probe_errors": [],
+      "coefficient_means": [],
+      "teacher_velocity_relative_rms": null,
+      "elapsed_s": 6.48847904196009
+    },
+    {
+      "step": 1,
+      "attempted": false,
+      "accepted": false,
+      "probe_errors": [],
+      "coefficient_means": [],
+      "teacher_velocity_relative_rms": null,
+      "elapsed_s": 0.9202919588424265
+    },
+    {
+      "step": 2,
+      "attempted": false,
+      "accepted": false,
+      "probe_errors": [],
+      "coefficient_means": [],
+      "teacher_velocity_relative_rms": null,
+      "elapsed_s": 0.8714852500706911
+    },
+    {
+      "step": 3,
+      "attempted": false,
+      "accepted": false,
+      "probe_errors": [],
+      "coefficient_means": [],
+      "teacher_velocity_relative_rms": null,
+      "elapsed_s": 0.8718393333256245
+    },
+    {
+      "step": 4,
+      "attempted": false,
+      "accepted": false,
+      "probe_errors": [],
+      "coefficient_means": [],
+      "teacher_velocity_relative_rms": null,
+      "elapsed_s": 0.8712266660295427
+    },
+    {
+      "step": 5,
+      "attempted": false,
+      "accepted": false,
+      "probe_errors": [],
+      "coefficient_means": [],
+      "teacher_velocity_relative_rms": null,
+      "elapsed_s": 0.871152417268604
+    },
+    {
+      "step": 6,
+      "attempted": true,
+      "accepted": true,
+      "probe_errors": [
+        0.1468488574028015,
+        0.06790774315595627
+      ],
+      "coefficient_means": [
+        0.6149969100952148,
+        1.2131240367889404
+      ],
+      "teacher_velocity_relative_rms": null,
+      "elapsed_s": 0.09231975022703409
+    },
+    {
+      "step": 7,
+      "attempted": true,
+      "accepted": true,
+      "probe_errors": [
+        0.2590819299221039,
+        0.12925490736961365
+      ],
+      "coefficient_means": [
+        1.1549681425094604,
+        2.2044312953948975
+      ],
+      "teacher_velocity_relative_rms": null,
+      "elapsed_s": 0.08585966704413295
+    },
+    {
+      "step": 8,
+      "attempted": false,
+      "accepted": false,
+      "probe_errors": [],
+      "coefficient_means": [],
+      "teacher_velocity_relative_rms": null,
+      "elapsed_s": 0.8707017498090863
+    },
+    {
+      "step": 9,
+      "attempted": true,
+      "accepted": true,
+      "probe_errors": [
+        0.09130826592445374,
+        0.04816867783665657
+      ],
+      "coefficient_means": [
+        0.4040893316268921,
+        0.47552597522735596
+      ],
+      "teacher_velocity_relative_rms": null,
+      "elapsed_s": 0.08591050002723932
+    },
+    {
+      "step": 10,
+      "attempted": true,
+      "accepted": true,
+      "probe_errors": [
+        0.12347953021526337,
+        0.08432326465845108
+      ],
+      "coefficient_means": [
+        0.720897376537323,
+        0.8276784420013428
+      ],
+      "teacher_velocity_relative_rms": null,
+      "elapsed_s": 0.08590229088440537
+    },
+    {
+      "step": 11,
+      "attempted": false,
+      "accepted": false,
+      "probe_errors": [],
+      "coefficient_means": [],
+      "teacher_velocity_relative_rms": null,
+      "elapsed_s": 0.8708879998885095
+    },
+    {
+      "step": 12,
+      "attempted": true,
+      "accepted": true,
+      "probe_errors": [
+        0.13677722215652466,
+        0.07514671981334686
+      ],
+      "coefficient_means": [
+        0.40063050389289856,
+        0.42276570200920105
+      ],
+      "teacher_velocity_relative_rms": null,
+      "elapsed_s": 0.08597187511622906
+    },
+    {
+      "step": 13,
+      "attempted": true,
+      "accepted": true,
+      "probe_errors": [
+        0.18958187103271484,
+        0.12831300497055054
+      ],
+      "coefficient_means": [
+        0.7253531217575073,
+        0.7048535943031311
+      ],
+      "teacher_velocity_relative_rms": null,
+      "elapsed_s": 0.0858496674336493
+    },
+    {
+      "step": 14,
+      "attempted": false,
+      "accepted": false,
+      "probe_errors": [],
+      "coefficient_means": [],
+      "teacher_velocity_relative_rms": null,
+      "elapsed_s": 0.8713242090307176
+    },
+    {
+      "step": 15,
+      "attempted": true,
+      "accepted": true,
+      "probe_errors": [
+        0.1146249994635582,
+        0.05626588687300682
+      ],
+      "coefficient_means": [
+        0.29618212580680847,
+        0.2861347198486328
+      ],
+      "teacher_velocity_relative_rms": null,
+      "elapsed_s": 0.08570083416998386
+    },
+    {
+      "step": 16,
+      "attempted": true,
+      "accepted": true,
+      "probe_errors": [
+        0.21344245970249176,
+        0.11679815500974655
+      ],
+      "coefficient_means": [
+        0.6513432860374451,
+        0.6281317472457886
+      ],
+      "teacher_velocity_relative_rms": null,
+      "elapsed_s": 0.08574595814570785
+    },
+    {
+      "step": 17,
+      "attempted": false,
+      "accepted": false,
+      "probe_errors": [],
+      "coefficient_means": [],
+      "teacher_velocity_relative_rms": null,
+      "elapsed_s": 0.8715939577668905
+    },
+    {
+      "step": 18,
+      "attempted": true,
+      "accepted": true,
+      "probe_errors": [
+        0.1840185821056366,
+        0.10151449590921402
+      ],
+      "coefficient_means": [
+        0.43220606446266174,
+        0.4198267161846161
+      ],
+      "teacher_velocity_relative_rms": null,
+      "elapsed_s": 0.08597829192876816
+    },
+    {
+      "step": 19,
+      "attempted": true,
+      "accepted": true,
+      "probe_errors": [
+        0.2882691025733948,
+        0.21968059241771698
+      ],
+      "coefficient_means": [
+        0.8464453816413879,
+        0.8028777837753296
+      ],
+      "teacher_velocity_relative_rms": null,
+      "elapsed_s": 0.08591866726055741
+    },
+    {
+      "step": 20,
+      "attempted": false,
+      "accepted": false,
+      "probe_errors": [],
+      "coefficient_means": [],
+      "teacher_velocity_relative_rms": null,
+      "elapsed_s": 0.8707934590056539
+    },
+    {
+      "step": 21,
+      "attempted": true,
+      "accepted": true,
+      "probe_errors": [
+        0.12642163038253784,
+        0.12300672382116318
+      ],
+      "coefficient_means": [
+        0.3326047956943512,
+        0.3566662073135376
+      ],
+      "teacher_velocity_relative_rms": null,
+      "elapsed_s": 0.0857727499678731
+    },
+    {
+      "step": 22,
+      "attempted": true,
+      "accepted": true,
+      "probe_errors": [
+        0.20379947125911713,
+        0.28665825724601746
+      ],
+      "coefficient_means": [
+        0.7155829668045044,
+        0.7353363633155823
+      ],
+      "teacher_velocity_relative_rms": null,
+      "elapsed_s": 0.08583924965932965
+    },
+    {
+      "step": 23,
+      "attempted": false,
+      "accepted": false,
+      "probe_errors": [],
+      "coefficient_means": [],
+      "teacher_velocity_relative_rms": null,
+      "elapsed_s": 0.8713472499512136
+    },
+    {
+      "step": 24,
+      "attempted": true,
+      "accepted": true,
+      "probe_errors": [
+        0.12036819756031036,
+        0.04514380916953087
+      ],
+      "coefficient_means": [
+        0.33960822224617004,
+        0.3179495334625244
+      ],
+      "teacher_velocity_relative_rms": null,
+      "elapsed_s": 0.08574020862579346
+    },
+    {
+      "step": 25,
+      "attempted": true,
+      "accepted": true,
+      "probe_errors": [
+        0.1985609382390976,
+        0.0734448954463005
+      ],
+      "coefficient_means": [
+        0.6526373028755188,
+        0.6227123737335205
+      ],
+      "teacher_velocity_relative_rms": null,
+      "elapsed_s": 0.08555049961432815
+    },
+    {
+      "step": 26,
+      "attempted": false,
+      "accepted": false,
+      "probe_errors": [],
+      "coefficient_means": [],
+      "teacher_velocity_relative_rms": null,
+      "elapsed_s": 0.8715021661482751
+    },
+    {
+      "step": 27,
+      "attempted": true,
+      "accepted": true,
+      "probe_errors": [
+        0.12062452733516693,
+        0.0659908801317215
+      ],
+      "coefficient_means": [
+        0.3837306797504425,
+        0.38794589042663574
+      ],
+      "teacher_velocity_relative_rms": null,
+      "elapsed_s": 0.08587349997833371
+    },
+    {
+      "step": 28,
+      "attempted": true,
+      "accepted": true,
+      "probe_errors": [
+        0.22162657976150513,
+        0.10464329272508621
+      ],
+      "coefficient_means": [
+        0.7351264357566833,
+        0.7304101586341858
+      ],
+      "teacher_velocity_relative_rms": null,
+      "elapsed_s": 0.08586116693913937
+    },
+    {
+      "step": 29,
+      "attempted": false,
+      "accepted": false,
+      "probe_errors": [],
+      "coefficient_means": [],
+      "teacher_velocity_relative_rms": null,
+      "elapsed_s": 0.8714240407571197
+    },
+    {
+      "step": 30,
+      "attempted": true,
+      "accepted": true,
+      "probe_errors": [
+        0.11312047392129898,
+        0.042833954095840454
+      ],
+      "coefficient_means": [
+        0.3004160523414612,
+        0.2783724367618561
+      ],
+      "teacher_velocity_relative_rms": null,
+      "elapsed_s": 0.08565875003114343
+    },
+    {
+      "step": 31,
+      "attempted": true,
+      "accepted": true,
+      "probe_errors": [
+        0.1497909128665924,
+        0.06131506338715553
+      ],
+      "coefficient_means": [
+        0.5689008235931396,
+        0.5505406260490417
+      ],
+      "teacher_velocity_relative_rms": null,
+      "elapsed_s": 0.0856754588894546
+    },
+    {
+      "step": 32,
+      "attempted": false,
+      "accepted": false,
+      "probe_errors": [],
+      "coefficient_means": [],
+      "teacher_velocity_relative_rms": null,
+      "elapsed_s": 0.8717726250179112
+    },
+    {
+      "step": 33,
+      "attempted": true,
+      "accepted": true,
+      "probe_errors": [
+        0.07251507043838501,
+        0.039304640144109726
+      ],
+      "coefficient_means": [
+        0.30905765295028687,
+        0.2930178940296173
+      ],
+      "teacher_velocity_relative_rms": null,
+      "elapsed_s": 0.08597679203376174
+    },
+    {
+      "step": 34,
+      "attempted": true,
+      "accepted": true,
+      "probe_errors": [
+        0.15825989842414856,
+        0.060016050934791565
+      ],
+      "coefficient_means": [
+        0.6740245819091797,
+        0.6555607318878174
+      ],
+      "teacher_velocity_relative_rms": null,
+      "elapsed_s": 0.08576558297500014
+    },
+    {
+      "step": 35,
+      "attempted": false,
+      "accepted": false,
+      "probe_errors": [],
+      "coefficient_means": [],
+      "teacher_velocity_relative_rms": null,
+      "elapsed_s": 0.8725060001015663
+    },
+    {
+      "step": 36,
+      "attempted": true,
+      "accepted": true,
+      "probe_errors": [
+        0.2945653200149536,
+        0.04319402575492859
+      ],
+      "coefficient_means": [
+        0.2727329730987549,
+        0.2789821922779083
+      ],
+      "teacher_velocity_relative_rms": null,
+      "elapsed_s": 0.08569787489250302
+    },
+    {
+      "step": 37,
+      "attempted": true,
+      "accepted": false,
+      "probe_errors": [
+        0.5364469885826111,
+        0.0767330452799797
+      ],
+      "coefficient_means": [
+        0.7242749333381653,
+        0.7361811399459839
+      ],
+      "teacher_velocity_relative_rms": null,
+      "elapsed_s": 0.9343092907220125
+    },
+    {
+      "step": 38,
+      "attempted": true,
+      "accepted": true,
+      "probe_errors": [
+        0.09952516853809357,
+        0.03798561170697212
+      ],
+      "coefficient_means": [
+        0.34778955578804016,
+        0.3439676761627197
+      ],
+      "teacher_velocity_relative_rms": null,
+      "elapsed_s": 0.08555733319371939
+    },
+    {
+      "step": 39,
+      "attempted": true,
+      "accepted": true,
+      "probe_errors": [
+        0.2209957093000412,
+        0.08310114592313766
+      ],
+      "coefficient_means": [
+        0.9770137071609497,
+        0.9583810567855835
+      ],
+      "teacher_velocity_relative_rms": null,
+      "elapsed_s": 0.08567429194226861
+    },
+    {
+      "step": 40,
+      "attempted": false,
+      "accepted": false,
+      "probe_errors": [],
+      "coefficient_means": [],
+      "teacher_velocity_relative_rms": null,
+      "elapsed_s": 0.8713358747772872
+    },
+    {
+      "step": 41,
+      "attempted": true,
+      "accepted": true,
+      "probe_errors": [
+        0.28726813197135925,
+        0.04523630440235138
+      ],
+      "coefficient_means": [
+        0.38964611291885376,
+        0.39150965213775635
+      ],
+      "teacher_velocity_relative_rms": null,
+      "elapsed_s": 0.08607570780441165
+    },
+    {
+      "step": 42,
+      "attempted": true,
+      "accepted": false,
+      "probe_errors": [
+        0.5173386931419373,
+        0.07679958641529083
+      ],
+      "coefficient_means": [
+        0.7992209792137146,
+        0.8061397671699524
+      ],
+      "teacher_velocity_relative_rms": null,
+      "elapsed_s": 0.9352360409684479
+    },
+    {
+      "step": 43,
+      "attempted": true,
+      "accepted": true,
+      "probe_errors": [
+        0.08983273804187775,
+        0.05892345309257507
+      ],
+      "coefficient_means": [
+        0.6453384160995483,
+        0.6334342956542969
+      ],
+      "teacher_velocity_relative_rms": null,
+      "elapsed_s": 0.08585170796141028
+    },
+    {
+      "step": 44,
+      "attempted": false,
+      "accepted": false,
+      "probe_errors": [],
+      "coefficient_means": [],
+      "teacher_velocity_relative_rms": null,
+      "elapsed_s": 0.8715837919153273
+    },
+    {
+      "step": 45,
+      "attempted": false,
+      "accepted": false,
+      "probe_errors": [],
+      "coefficient_means": [],
+      "teacher_velocity_relative_rms": null,
+      "elapsed_s": 0.8710178332403302
+    },
+    {
+      "step": 46,
+      "attempted": false,
+      "accepted": false,
+      "probe_errors": [],
+      "coefficient_means": [],
+      "teacher_velocity_relative_rms": null,
+      "elapsed_s": 0.8708263747394085
+    },
+    {
+      "step": 47,
+      "attempted": false,
+      "accepted": false,
+      "probe_errors": [],
+      "coefficient_means": [],
+      "teacher_velocity_relative_rms": null,
+      "elapsed_s": 0.8711623749695718
+    },
+    {
+      "step": 48,
+      "attempted": false,
+      "accepted": false,
+      "probe_errors": [],
+      "coefficient_means": [],
+      "teacher_velocity_relative_rms": null,
+      "elapsed_s": 0.8726619998924434
+    },
+    {
+      "step": 49,
+      "attempted": false,
+      "accepted": false,
+      "probe_errors": [],
+      "coefficient_means": [],
+      "teacher_velocity_relative_rms": null,
+      "elapsed_s": 0.8712627501226962
+    }
+  ]
+}

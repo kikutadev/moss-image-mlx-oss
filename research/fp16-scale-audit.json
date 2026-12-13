@@ -1,0 +1,289 @@
+{
+  "source_revision": "f972bd4b4b9e3852133cc5da954d87bc32cd8fb9",
+  "residual_magnitude_assumed": 62000,
+  "results": {
+    "0": {
+      "scale": 1.0,
+      "original_units_limit": 65504.0,
+      "nominal_headroom_at_62000": 1.056516129032258,
+      "groups": {
+        "gates": {
+          "elements": 18880512,
+          "zero": 77,
+          "subnormal": 115110,
+          "changed": 9590,
+          "overflow": 0,
+          "relative_l2": 2.690000631160844e-08,
+          "hypothetical_ftz_relative_l2": 0.00013724749521110518,
+          "max_abs_error": 2.9802322387695312e-08
+        },
+        "text_refiner": {
+          "elements": 69218304,
+          "zero": 50,
+          "subnormal": 78484,
+          "changed": 6633,
+          "overflow": 0,
+          "relative_l2": 5.257382774531751e-09,
+          "hypothetical_ftz_relative_l2": 2.6469654326101023e-05,
+          "max_abs_error": 2.9802322387695312e-08
+        },
+        "inputs": {
+          "elements": 12982272,
+          "zero": 4,
+          "subnormal": 17729,
+          "changed": 1471,
+          "overflow": 0,
+          "relative_l2": 6.2620094605511674e-09,
+          "hypothetical_ftz_relative_l2": 3.19128035790539e-05,
+          "max_abs_error": 2.9802322387695312e-08
+        },
+        "all": {
+          "elements": 101081088,
+          "zero": 131,
+          "subnormal": 211323,
+          "changed": 17694,
+          "overflow": 0,
+          "relative_l2": 7.796374146080703e-09,
+          "hypothetical_ftz_relative_l2": 3.957788689869286e-05,
+          "max_abs_error": 2.9802322387695312e-08
+        }
+      }
+    },
+    "1": {
+      "scale": 0.5,
+      "original_units_limit": 131008.0,
+      "nominal_headroom_at_62000": 2.113032258064516,
+      "groups": {
+        "gates": {
+          "elements": 18880512,
+          "zero": 124,
+          "subnormal": 229590,
+          "changed": 19237,
+          "overflow": 0,
+          "relative_l2": 7.614705615059064e-08,
+          "hypothetical_ftz_relative_l2": 0.0003868296782676463,
+          "max_abs_error": 5.960464477539063e-08
+        },
+        "text_refiner": {
+          "elements": 69218304,
+          "zero": 93,
+          "subnormal": 157006,
+          "changed": 13280,
+          "overflow": 0,
+          "relative_l2": 1.4849286996210861e-08,
+          "hypothetical_ftz_relative_l2": 7.508215246614749e-05,
+          "max_abs_error": 5.960464477539063e-08
+        },
+        "inputs": {
+          "elements": 12982272,
+          "zero": 9,
+          "subnormal": 35403,
+          "changed": 2944,
+          "overflow": 0,
+          "relative_l2": 1.773822378718672e-08,
+          "hypothetical_ftz_relative_l2": 9.069542955181505e-05,
+          "max_abs_error": 5.960464477539063e-08
+        },
+        "all": {
+          "elements": 101081088,
+          "zero": 226,
+          "subnormal": 421999,
+          "changed": 35461,
+          "overflow": 0,
+          "relative_l2": 2.2052417882457124e-08,
+          "hypothetical_ftz_relative_l2": 0.00011189196738463624,
+          "max_abs_error": 5.960464477539063e-08
+        }
+      }
+    },
+    "2": {
+      "scale": 0.25,
+      "original_units_limit": 262016.0,
+      "nominal_headroom_at_62000": 4.226064516129032,
+      "groups": {
+        "gates": {
+          "elements": 18880512,
+          "zero": 228,
+          "subnormal": 456549,
+          "changed": 38304,
+          "overflow": 0,
+          "relative_l2": 2.1459619782132372e-07,
+          "hypothetical_ftz_relative_l2": 0.0010887563017863595,
+          "max_abs_error": 1.1920928955078125e-07
+        },
+        "text_refiner": {
+          "elements": 69218304,
+          "zero": 166,
+          "subnormal": 312979,
+          "changed": 26309,
+          "overflow": 0,
+          "relative_l2": 4.168410706662473e-08,
+          "hypothetical_ftz_relative_l2": 0.00021197467599170874,
+          "max_abs_error": 1.1920928955078125e-07
+        },
+        "inputs": {
+          "elements": 12982272,
+          "zero": 27,
+          "subnormal": 71027,
+          "changed": 5910,
+          "overflow": 0,
+          "relative_l2": 5.0261951159484735e-08,
+          "hypothetical_ftz_relative_l2": 0.00025613682150347274,
+          "max_abs_error": 1.1920928955078125e-07
+        },
+        "all": {
+          "elements": 101081088,
+          "zero": 421,
+          "subnormal": 840555,
+          "changed": 70523,
+          "overflow": 0,
+          "relative_l2": 6.2084995968407e-08,
+          "hypothetical_ftz_relative_l2": 0.00031537884515918905,
+          "max_abs_error": 1.1920928955078125e-07
+        }
+      }
+    },
+    "3": {
+      "scale": 0.125,
+      "original_units_limit": 524032.0,
+      "nominal_headroom_at_62000": 8.452129032258064,
+      "groups": {
+        "gates": {
+          "elements": 18880512,
+          "zero": 447,
+          "subnormal": 898700,
+          "changed": 76729,
+          "overflow": 0,
+          "relative_l2": 6.083546539567637e-07,
+          "hypothetical_ftz_relative_l2": 0.003035797861058552,
+          "max_abs_error": 2.384185791015625e-07
+        },
+        "text_refiner": {
+          "elements": 69218304,
+          "zero": 308,
+          "subnormal": 626078,
+          "changed": 52259,
+          "overflow": 0,
+          "relative_l2": 1.1753088801081596e-07,
+          "hypothetical_ftz_relative_l2": 0.0006003301726602216,
+          "max_abs_error": 2.384185791015625e-07
+        },
+        "inputs": {
+          "elements": 12982272,
+          "zero": 63,
+          "subnormal": 142296,
+          "changed": 11876,
+          "overflow": 0,
+          "relative_l2": 1.4248447557984683e-07,
+          "hypothetical_ftz_relative_l2": 0.0007256495723520695,
+          "max_abs_error": 2.384185791015625e-07
+        },
+        "all": {
+          "elements": 101081088,
+          "zero": 818,
+          "subnormal": 1667074,
+          "changed": 140864,
+          "overflow": 0,
+          "relative_l2": 1.756498567126957e-07,
+          "hypothetical_ftz_relative_l2": 0.0008857503322432427,
+          "max_abs_error": 2.384185791015625e-07
+        }
+      }
+    },
+    "4": {
+      "scale": 0.0625,
+      "original_units_limit": 1048064.0,
+      "nominal_headroom_at_62000": 16.904258064516128,
+      "groups": {
+        "gates": {
+          "elements": 18880512,
+          "zero": 893,
+          "subnormal": 1711572,
+          "changed": 153178,
+          "overflow": 0,
+          "relative_l2": 1.717395463229562e-06,
+          "hypothetical_ftz_relative_l2": 0.008231706350734528,
+          "max_abs_error": 4.76837158203125e-07
+        },
+        "text_refiner": {
+          "elements": 69218304,
+          "zero": 618,
+          "subnormal": 1253481,
+          "changed": 104788,
+          "overflow": 0,
+          "relative_l2": 3.3381592962909556e-07,
+          "hypothetical_ftz_relative_l2": 0.001699532679767232,
+          "max_abs_error": 4.76837158203125e-07
+        },
+        "inputs": {
+          "elements": 12982272,
+          "zero": 140,
+          "subnormal": 284427,
+          "changed": 23703,
+          "overflow": 0,
+          "relative_l2": 4.01364807839868e-07,
+          "hypothetical_ftz_relative_l2": 0.0020500160770404053,
+          "max_abs_error": 4.76837158203125e-07
+        },
+        "all": {
+          "elements": 101081088,
+          "zero": 1651,
+          "subnormal": 3249480,
+          "changed": 281669,
+          "overflow": 0,
+          "relative_l2": 4.968926068760971e-07,
+          "hypothetical_ftz_relative_l2": 0.002451133499793265,
+          "max_abs_error": 4.76837158203125e-07
+        }
+      }
+    },
+    "5": {
+      "scale": 0.03125,
+      "original_units_limit": 2096128.0,
+      "nominal_headroom_at_62000": 33.808516129032256,
+      "groups": {
+        "gates": {
+          "elements": 18880512,
+          "zero": 1777,
+          "subnormal": 3105022,
+          "changed": 305773,
+          "overflow": 0,
+          "relative_l2": 4.854091081355083e-06,
+          "hypothetical_ftz_relative_l2": 0.021587554685873162,
+          "max_abs_error": 9.5367431640625e-07
+        },
+        "text_refiner": {
+          "elements": 69218304,
+          "zero": 1243,
+          "subnormal": 2505389,
+          "changed": 209268,
+          "overflow": 0,
+          "relative_l2": 9.423578624573588e-07,
+          "hypothetical_ftz_relative_l2": 0.004802121066562116,
+          "max_abs_error": 9.5367431640625e-07
+        },
+        "inputs": {
+          "elements": 12982272,
+          "zero": 295,
+          "subnormal": 567959,
+          "changed": 47437,
+          "overflow": 0,
+          "relative_l2": 1.1378409161677597e-06,
+          "hypothetical_ftz_relative_l2": 0.0057916363165083345,
+          "max_abs_error": 9.5367431640625e-07
+        },
+        "all": {
+          "elements": 101081088,
+          "zero": 3315,
+          "subnormal": 6178370,
+          "changed": 562478,
+          "overflow": 0,
+          "relative_l2": 1.4041487515242922e-06,
+          "hypothetical_ftz_relative_l2": 0.006675034662367483,
+          "max_abs_error": 9.5367431640625e-07
+        }
+      }
+    }
+  },
+  "note": "Only residual writers. FTZ is a worst-case hypothetical, not an observed device behavior. No proof of safe activations."
+}

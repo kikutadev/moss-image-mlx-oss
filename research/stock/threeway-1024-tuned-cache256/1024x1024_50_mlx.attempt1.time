@@ -1,0 +1,64 @@
+engine: moss-image/moss_image_mlx/__init__.py
+step 1/50: 45.389s, elapsed 45.389s
+step 2/50: 46.952s, elapsed 92.341s
+step 3/50: 44.244s, elapsed 136.585s
+step 4/50: 39.926s, elapsed 176.511s
+step 5/50: 40.304s, elapsed 216.814s
+step 6/50: 44.205s, elapsed 261.020s
+step 7/50: 43.117s, elapsed 304.137s
+step 8/50: 40.473s, elapsed 344.610s
+step 9/50: 34.852s, elapsed 379.462s
+step 10/50: 22.992s, elapsed 402.454s
+step 11/50: 22.629s, elapsed 425.083s
+step 12/50: 22.531s, elapsed 447.613s
+step 13/50: 21.484s, elapsed 469.097s
+step 14/50: 21.318s, elapsed 490.416s
+step 15/50: 21.592s, elapsed 512.007s
+step 16/50: 22.297s, elapsed 534.304s
+step 17/50: 28.598s, elapsed 562.902s
+step 18/50: 27.066s, elapsed 589.968s
+step 19/50: 27.109s, elapsed 617.077s
+step 20/50: 23.510s, elapsed 640.587s
+step 21/50: 22.474s, elapsed 663.061s
+step 22/50: 22.277s, elapsed 685.338s
+step 23/50: 22.383s, elapsed 707.721s
+step 24/50: 25.037s, elapsed 732.758s
+step 25/50: 14.545s, elapsed 747.304s
+step 26/50: 14.645s, elapsed 761.949s
+step 27/50: 14.514s, elapsed 776.464s
+step 28/50: 14.445s, elapsed 790.908s
+step 29/50: 14.532s, elapsed 805.440s
+step 30/50: 14.360s, elapsed 819.800s
+step 31/50: 14.051s, elapsed 833.851s
+step 32/50: 16.900s, elapsed 850.751s
+step 33/50: 18.527s, elapsed 869.278s
+step 34/50: 14.278s, elapsed 883.556s
+step 35/50: 14.147s, elapsed 897.703s
+Traceback (most recent call last):
+  File "moss-image/research/bench_full.py", line 145, in <module>
+    if __name__=="__main__":main()
+                            ^^^^^^
+  File "moss-image/research/bench_full.py", line 121, in main
+    out=resume_sample(m,req,pos,neg,z,reuse=opt,start=resume_count,completed=completed)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "moss-image/research/stock_resume.py", line 34, in sample
+    mx.eval(z)
+RuntimeError: [METAL] Command buffer execution failed: Impacting Interactivity (0000000e:kIOGPUCommandBufferCallbackErrorImpactingInteractivity).
+      921.89 real         6.61 user        51.93 sys
+          1462386688  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+              197745  page reclaims
+              620618  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+                3288  voluntary context switches
+              245566  involuntary context switches
+        175797347212  instructions retired
+        154942774792  cycles elapsed
+          1485850400  peak memory footprint

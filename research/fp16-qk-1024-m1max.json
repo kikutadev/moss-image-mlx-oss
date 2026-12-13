@@ -1,0 +1,165 @@
+{
+  "device": "Apple M1 Max",
+  "mlx": "0.32.5",
+  "width": 1024,
+  "height": 1024,
+  "steps": 4,
+  "seed": 42,
+  "prompt": "A vintage poster with the title HELLO, a red ceramic vase on a blue table.",
+  "negative_prompt": "",
+  "guidance": 3.0,
+  "shift": 5.0,
+  "uncond_skip_layers": [
+    22
+  ],
+  "discard_first": 2,
+  "order": [
+    "fp16_fixed",
+    "fp16_qk",
+    "fp16_qk",
+    "fp16_fixed"
+  ],
+  "trials": [
+    {
+      "variant": "fp16_fixed",
+      "load_s": 1.679504459258169,
+      "precompute_s": 0.0,
+      "steps_s": [
+        11.483664334286004,
+        11.551520207896829,
+        13.128831749781966,
+        12.2777045420371
+      ],
+      "denoise_s": 48.4417208340019,
+      "denoise_including_precompute_s": 48.4417208340019,
+      "warm_median_s": 12.703268145909533,
+      "mlx_peak_bytes": 11188653756,
+      "physical_after_bytes": 1754006728,
+      "sampled_step_physical_peak_bytes": 1753531592,
+      "latent_sha256": "49d48a778d31599adf1dedf13bdc00feaca72ef82af0df3007a8ba45c08f5591"
+    },
+    {
+      "variant": "fp16_qk",
+      "load_s": 2.609383875038475,
+      "precompute_s": 0.0,
+      "steps_s": [
+        11.619622000027448,
+        11.330452375113964,
+        12.256518166977912,
+        12.413678207900375
+      ],
+      "denoise_s": 47.6202707500197,
+      "denoise_including_precompute_s": 47.6202707500197,
+      "warm_median_s": 12.335098187439144,
+      "mlx_peak_bytes": 11213982764,
+      "physical_after_bytes": 1695745224,
+      "sampled_step_physical_peak_bytes": 1695761608,
+      "latent_sha256": "49d48a778d31599adf1dedf13bdc00feaca72ef82af0df3007a8ba45c08f5591"
+    },
+    {
+      "variant": "fp16_qk",
+      "load_s": 2.836688249837607,
+      "precompute_s": 0.0,
+      "steps_s": [
+        13.072048790752888,
+        12.896384458988905,
+        12.772070500068367,
+        12.845523708034307
+      ],
+      "denoise_s": 51.586027457844466,
+      "denoise_including_precompute_s": 51.586027457844466,
+      "warm_median_s": 12.808797104051337,
+      "mlx_peak_bytes": 11216194604,
+      "physical_after_bytes": 1698464992,
+      "sampled_step_physical_peak_bytes": 1698645216,
+      "latent_sha256": "49d48a778d31599adf1dedf13bdc00feaca72ef82af0df3007a8ba45c08f5591"
+    },
+    {
+      "variant": "fp16_fixed",
+      "load_s": 0.9156305422075093,
+      "precompute_s": 0.0,
+      "steps_s": [
+        13.295628749765456,
+        13.32403258420527,
+        13.476116666104645,
+        14.978824624791741
+      ],
+      "denoise_s": 55.07460262486711,
+      "denoise_including_precompute_s": 55.07460262486711,
+      "warm_median_s": 14.227470645448193,
+      "mlx_peak_bytes": 11192848060,
+      "physical_after_bytes": 1782269176,
+      "sampled_step_physical_peak_bytes": 1782596856,
+      "latent_sha256": "49d48a778d31599adf1dedf13bdc00feaca72ef82af0df3007a8ba45c08f5591"
+    }
+  ],
+  "results": {
+    "fp16_fixed": {
+      "load_s": 0.9156305422075093,
+      "precompute_s": 0.0,
+      "steps_s": [
+        13.295628749765456,
+        13.32403258420527,
+        13.476116666104645,
+        14.978824624791741
+      ],
+      "denoise_s": 55.07460262486711,
+      "denoise_including_precompute_s": 55.07460262486711,
+      "warm_median_s": 14.227470645448193,
+      "mlx_peak_bytes": 11192848060,
+      "physical_after_bytes": 1782269176,
+      "sampled_step_physical_peak_bytes": 1782596856,
+      "latent_sha256": "49d48a778d31599adf1dedf13bdc00feaca72ef82af0df3007a8ba45c08f5591"
+    },
+    "fp16_qk": {
+      "load_s": 2.836688249837607,
+      "precompute_s": 0.0,
+      "steps_s": [
+        13.072048790752888,
+        12.896384458988905,
+        12.772070500068367,
+        12.845523708034307
+      ],
+      "denoise_s": 51.586027457844466,
+      "denoise_including_precompute_s": 51.586027457844466,
+      "warm_median_s": 12.808797104051337,
+      "mlx_peak_bytes": 11216194604,
+      "physical_after_bytes": 1698464992,
+      "sampled_step_physical_peak_bytes": 1698645216,
+      "latent_sha256": "49d48a778d31599adf1dedf13bdc00feaca72ef82af0df3007a8ba45c08f5591"
+    }
+  },
+  "warm_median_by_variant": {
+    "fp16_fixed": 13.302474207943305,
+    "fp16_qk": 12.59287435398437
+  },
+  "comparisons": {
+    "fp16_qk": {
+      "reference": "fp16_fixed",
+      "latent": {
+        "mae": 0.0,
+        "rmse": 0.0,
+        "max_abs": 0.0
+      },
+      "pixels": {
+        "mae": 0.0,
+        "rmse": 0.0,
+        "max_abs": 0.0
+      },
+      "pixel_distribution": {
+        "pixels": 1048576,
+        "exact_pixel_pct": 100.0,
+        "within_1_pct": 100.0,
+        "within_5_pct": 100.0,
+        "over_32_pct": 0.0,
+        "max_abs": 0,
+        "max_location_xy": [
+          0,
+          0
+        ],
+        "psnr": null
+      }
+    }
+  },
+  "note": "Same seed and settings; warm medians exclude initial steps. Visual quality assessed separately."
+}

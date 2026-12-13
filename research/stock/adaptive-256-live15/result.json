@@ -1,0 +1,530 @@
+{
+  "width": 256,
+  "height": 256,
+  "prompt": "A vintage bookstore poster. Large text at top reads \"HELLO WORLD\". A small red book below.",
+  "negative": "",
+  "seed": 42,
+  "steps": 50,
+  "threshold": 0.15,
+  "teacher": false,
+  "warm": 6,
+  "finish": 6,
+  "age": 2,
+  "tail": 3,
+  "block_evaluations": 3376,
+  "baseline_block_evaluations": 4150,
+  "accepted": 12,
+  "attempted": 33,
+  "encode_s": 4.435413582716137,
+  "denoise_s": 40.72638016892597,
+  "total_s": 47.19676549965516,
+  "sampled_physical_peak_bytes": 1389283128,
+  "peak_mlx_bytes": 10315963326,
+  "rgb_psnr_db": 25.26507351692765,
+  "rgb_mae": 7.688512325286865,
+  "pixel_sha256": "5265337f24f33d6471c958cc4be4cb5d85cbbdec5ffd2ab9d4105c24b47c4eaf",
+  "latent_sha256": "0e24dc763e6fd9eefa34791363aebfd4ba6daa2869fc9b4363b7c75576fd4db8",
+  "reference_pixel_sha256": "c3ec11ec9d344598ddef4bbae452c9451b37872bdf7966194413fa7e85870ae1",
+  "reference_latent_sha256": "bc01b23dc31b2ffcb12f89ecb1bc9c134fe43db0d09622997a9428f53f31287d",
+  "records": [
+    {
+      "step": 0,
+      "attempted": false,
+      "accepted": false,
+      "probe_errors": [],
+      "teacher_velocity_relative_rms": null,
+      "elapsed_s": 6.0972762503661215
+    },
+    {
+      "step": 1,
+      "attempted": false,
+      "accepted": false,
+      "probe_errors": [],
+      "teacher_velocity_relative_rms": null,
+      "elapsed_s": 0.920609749853611
+    },
+    {
+      "step": 2,
+      "attempted": false,
+      "accepted": false,
+      "probe_errors": [],
+      "teacher_velocity_relative_rms": null,
+      "elapsed_s": 0.8701651250012219
+    },
+    {
+      "step": 3,
+      "attempted": false,
+      "accepted": false,
+      "probe_errors": [],
+      "teacher_velocity_relative_rms": null,
+      "elapsed_s": 0.8701442503370345
+    },
+    {
+      "step": 4,
+      "attempted": false,
+      "accepted": false,
+      "probe_errors": [],
+      "teacher_velocity_relative_rms": null,
+      "elapsed_s": 0.8702991669997573
+    },
+    {
+      "step": 5,
+      "attempted": false,
+      "accepted": false,
+      "probe_errors": [],
+      "teacher_velocity_relative_rms": null,
+      "elapsed_s": 0.8700022916309536
+    },
+    {
+      "step": 6,
+      "attempted": true,
+      "accepted": true,
+      "probe_errors": [
+        0.12445173412561417,
+        0.05819082632660866
+      ],
+      "teacher_velocity_relative_rms": null,
+      "elapsed_s": 0.09146045800298452
+    },
+    {
+      "step": 7,
+      "attempted": true,
+      "accepted": false,
+      "probe_errors": [
+        0.24775539338588715,
+        0.10018178820610046
+      ],
+      "teacher_velocity_relative_rms": null,
+      "elapsed_s": 0.9334884169511497
+    },
+    {
+      "step": 8,
+      "attempted": true,
+      "accepted": true,
+      "probe_errors": [
+        0.07854854315519333,
+        0.04077330604195595
+      ],
+      "teacher_velocity_relative_rms": null,
+      "elapsed_s": 0.0850548748858273
+    },
+    {
+      "step": 9,
+      "attempted": true,
+      "accepted": false,
+      "probe_errors": [
+        0.15244348347187042,
+        0.09025735408067703
+      ],
+      "teacher_velocity_relative_rms": null,
+      "elapsed_s": 0.9331917092204094
+    },
+    {
+      "step": 10,
+      "attempted": true,
+      "accepted": true,
+      "probe_errors": [
+        0.1264195740222931,
+        0.040764499455690384
+      ],
+      "teacher_velocity_relative_rms": null,
+      "elapsed_s": 0.08528812462463975
+    },
+    {
+      "step": 11,
+      "attempted": true,
+      "accepted": false,
+      "probe_errors": [
+        0.2349594235420227,
+        0.07818102091550827
+      ],
+      "teacher_velocity_relative_rms": null,
+      "elapsed_s": 0.9335119999013841
+    },
+    {
+      "step": 12,
+      "attempted": true,
+      "accepted": false,
+      "probe_errors": [
+        0.1785454899072647,
+        0.06977680325508118
+      ],
+      "teacher_velocity_relative_rms": null,
+      "elapsed_s": 0.9335529156960547
+    },
+    {
+      "step": 13,
+      "attempted": true,
+      "accepted": false,
+      "probe_errors": [
+        0.1684458702802658,
+        0.058347102254629135
+      ],
+      "teacher_velocity_relative_rms": null,
+      "elapsed_s": 0.9342519580386579
+    },
+    {
+      "step": 14,
+      "attempted": true,
+      "accepted": false,
+      "probe_errors": [
+        0.2925041913986206,
+        0.05886917561292648
+      ],
+      "teacher_velocity_relative_rms": null,
+      "elapsed_s": 0.9344466249458492
+    },
+    {
+      "step": 15,
+      "attempted": true,
+      "accepted": false,
+      "probe_errors": [
+        0.265447199344635,
+        0.06599109619855881
+      ],
+      "teacher_velocity_relative_rms": null,
+      "elapsed_s": 0.9331021658144891
+    },
+    {
+      "step": 16,
+      "attempted": true,
+      "accepted": false,
+      "probe_errors": [
+        0.3926680088043213,
+        0.0620783194899559
+      ],
+      "teacher_velocity_relative_rms": null,
+      "elapsed_s": 0.9343798328191042
+    },
+    {
+      "step": 17,
+      "attempted": true,
+      "accepted": true,
+      "probe_errors": [
+        0.13232272863388062,
+        0.07001306116580963
+      ],
+      "teacher_velocity_relative_rms": null,
+      "elapsed_s": 0.08519737515598536
+    },
+    {
+      "step": 18,
+      "attempted": false,
+      "accepted": false,
+      "probe_errors": [],
+      "teacher_velocity_relative_rms": null,
+      "elapsed_s": 0.8712859582155943
+    },
+    {
+      "step": 19,
+      "attempted": true,
+      "accepted": false,
+      "probe_errors": [
+        0.22687922418117523,
+        0.18054930865764618
+      ],
+      "teacher_velocity_relative_rms": null,
+      "elapsed_s": 0.9345894171856344
+    },
+    {
+      "step": 20,
+      "attempted": true,
+      "accepted": true,
+      "probe_errors": [
+        0.1312616765499115,
+        0.10922867804765701
+      ],
+      "teacher_velocity_relative_rms": null,
+      "elapsed_s": 0.08552937489002943
+    },
+    {
+      "step": 21,
+      "attempted": true,
+      "accepted": false,
+      "probe_errors": [
+        0.2528531551361084,
+        0.2785898447036743
+      ],
+      "teacher_velocity_relative_rms": null,
+      "elapsed_s": 0.9362180838361382
+    },
+    {
+      "step": 22,
+      "attempted": true,
+      "accepted": false,
+      "probe_errors": [
+        0.15217047929763794,
+        0.04809146746993065
+      ],
+      "teacher_velocity_relative_rms": null,
+      "elapsed_s": 0.9344123750925064
+    },
+    {
+      "step": 23,
+      "attempted": true,
+      "accepted": false,
+      "probe_errors": [
+        0.2233532816171646,
+        0.06401344388723373
+      ],
+      "teacher_velocity_relative_rms": null,
+      "elapsed_s": 0.9347929581999779
+    },
+    {
+      "step": 24,
+      "attempted": true,
+      "accepted": false,
+      "probe_errors": [
+        0.27610519528388977,
+        0.10111774504184723
+      ],
+      "teacher_velocity_relative_rms": null,
+      "elapsed_s": 0.9337229998782277
+    },
+    {
+      "step": 25,
+      "attempted": true,
+      "accepted": false,
+      "probe_errors": [
+        0.1544991284608841,
+        0.07839448004961014
+      ],
+      "teacher_velocity_relative_rms": null,
+      "elapsed_s": 0.9333420000039041
+    },
+    {
+      "step": 26,
+      "attempted": true,
+      "accepted": false,
+      "probe_errors": [
+        0.201332688331604,
+        0.06647718697786331
+      ],
+      "teacher_velocity_relative_rms": null,
+      "elapsed_s": 0.9331613332033157
+    },
+    {
+      "step": 27,
+      "attempted": true,
+      "accepted": true,
+      "probe_errors": [
+        0.14964134991168976,
+        0.07963517308235168
+      ],
+      "teacher_velocity_relative_rms": null,
+      "elapsed_s": 0.08553699962794781
+    },
+    {
+      "step": 28,
+      "attempted": false,
+      "accepted": false,
+      "probe_errors": [],
+      "teacher_velocity_relative_rms": null,
+      "elapsed_s": 0.8699644170701504
+    },
+    {
+      "step": 29,
+      "attempted": true,
+      "accepted": false,
+      "probe_errors": [
+        0.1878398358821869,
+        0.0469718873500824
+      ],
+      "teacher_velocity_relative_rms": null,
+      "elapsed_s": 0.9342057500034571
+    },
+    {
+      "step": 30,
+      "attempted": true,
+      "accepted": true,
+      "probe_errors": [
+        0.1395224779844284,
+        0.05921704322099686
+      ],
+      "teacher_velocity_relative_rms": null,
+      "elapsed_s": 0.08564762491732836
+    },
+    {
+      "step": 31,
+      "attempted": false,
+      "accepted": false,
+      "probe_errors": [],
+      "teacher_velocity_relative_rms": null,
+      "elapsed_s": 0.8714046669192612
+    },
+    {
+      "step": 32,
+      "attempted": true,
+      "accepted": true,
+      "probe_errors": [
+        0.08399578183889389,
+        0.04574751853942871
+      ],
+      "teacher_velocity_relative_rms": null,
+      "elapsed_s": 0.08513308316469193
+    },
+    {
+      "step": 33,
+      "attempted": true,
+      "accepted": false,
+      "probe_errors": [
+        0.16249610483646393,
+        0.06668532639741898
+      ],
+      "teacher_velocity_relative_rms": null,
+      "elapsed_s": 0.9342771670781076
+    },
+    {
+      "step": 34,
+      "attempted": true,
+      "accepted": true,
+      "probe_errors": [
+        0.1107662245631218,
+        0.05364465340971947
+      ],
+      "teacher_velocity_relative_rms": null,
+      "elapsed_s": 0.08543404191732407
+    },
+    {
+      "step": 35,
+      "attempted": true,
+      "accepted": false,
+      "probe_errors": [
+        0.21744681894779205,
+        0.08662760257720947
+      ],
+      "teacher_velocity_relative_rms": null,
+      "elapsed_s": 0.9345274576917291
+    },
+    {
+      "step": 36,
+      "attempted": true,
+      "accepted": false,
+      "probe_errors": [
+        0.3918584883213043,
+        0.0393616259098053
+      ],
+      "teacher_velocity_relative_rms": null,
+      "elapsed_s": 0.9349906668066978
+    },
+    {
+      "step": 37,
+      "attempted": true,
+      "accepted": true,
+      "probe_errors": [
+        0.11283092200756073,
+        0.05254931002855301
+      ],
+      "teacher_velocity_relative_rms": null,
+      "elapsed_s": 0.08529354212805629
+    },
+    {
+      "step": 38,
+      "attempted": false,
+      "accepted": false,
+      "probe_errors": [],
+      "teacher_velocity_relative_rms": null,
+      "elapsed_s": 0.8710063342005014
+    },
+    {
+      "step": 39,
+      "attempted": true,
+      "accepted": true,
+      "probe_errors": [
+        0.14958468079566956,
+        0.05128644406795502
+      ],
+      "teacher_velocity_relative_rms": null,
+      "elapsed_s": 0.08514416683465242
+    },
+    {
+      "step": 40,
+      "attempted": true,
+      "accepted": false,
+      "probe_errors": [
+        0.2774786949157715,
+        0.07486952841281891
+      ],
+      "teacher_velocity_relative_rms": null,
+      "elapsed_s": 0.9344063750468194
+    },
+    {
+      "step": 41,
+      "attempted": true,
+      "accepted": false,
+      "probe_errors": [
+        0.3983151614665985,
+        0.05455467477440834
+      ],
+      "teacher_velocity_relative_rms": null,
+      "elapsed_s": 0.9338037497363985
+    },
+    {
+      "step": 42,
+      "attempted": true,
+      "accepted": true,
+      "probe_errors": [
+        0.14463767409324646,
+        0.0632210224866867
+      ],
+      "teacher_velocity_relative_rms": null,
+      "elapsed_s": 0.08542983420193195
+    },
+    {
+      "step": 43,
+      "attempted": false,
+      "accepted": false,
+      "probe_errors": [],
+      "teacher_velocity_relative_rms": null,
+      "elapsed_s": 0.8707363330759108
+    },
+    {
+      "step": 44,
+      "attempted": false,
+      "accepted": false,
+      "probe_errors": [],
+      "teacher_velocity_relative_rms": null,
+      "elapsed_s": 0.8710251250304282
+    },
+    {
+      "step": 45,
+      "attempted": false,
+      "accepted": false,
+      "probe_errors": [],
+      "teacher_velocity_relative_rms": null,
+      "elapsed_s": 0.8705483339726925
+    },
+    {
+      "step": 46,
+      "attempted": false,
+      "accepted": false,
+      "probe_errors": [],
+      "teacher_velocity_relative_rms": null,
+      "elapsed_s": 0.8707331251353025
+    },
+    {
+      "step": 47,
+      "attempted": false,
+      "accepted": false,
+      "probe_errors": [],
+      "teacher_velocity_relative_rms": null,
+      "elapsed_s": 0.8714338750578463
+    },
+    {
+      "step": 48,
+      "attempted": false,
+      "accepted": false,
+      "probe_errors": [],
+      "teacher_velocity_relative_rms": null,
+      "elapsed_s": 0.8717682501301169
+    },
+    {
+      "step": 49,
+      "attempted": false,
+      "accepted": false,
+      "probe_errors": [],
+      "teacher_velocity_relative_rms": null,
+      "elapsed_s": 0.871451458428055
+    }
+  ]
+}

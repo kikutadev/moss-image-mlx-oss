@@ -1,0 +1,61 @@
+engine: moss-image/moss_image_mlx/__init__.py
+Resuming after 9 exact Euler steps
+step 10/50: 14.291s, elapsed 14.291s
+step 11/50: 13.736s, elapsed 28.027s
+step 12/50: 13.688s, elapsed 41.715s
+step 13/50: 13.686s, elapsed 55.401s
+step 14/50: 13.696s, elapsed 69.097s
+step 15/50: 13.733s, elapsed 82.831s
+step 16/50: 13.785s, elapsed 96.616s
+step 17/50: 13.993s, elapsed 110.609s
+step 18/50: 14.074s, elapsed 124.683s
+step 19/50: 14.027s, elapsed 138.711s
+step 20/50: 14.091s, elapsed 152.802s
+step 21/50: 14.011s, elapsed 166.813s
+step 22/50: 13.749s, elapsed 180.562s
+step 23/50: 13.669s, elapsed 194.231s
+step 24/50: 13.676s, elapsed 207.906s
+step 25/50: 15.465s, elapsed 223.371s
+step 26/50: 18.891s, elapsed 242.262s
+step 27/50: 14.456s, elapsed 256.718s
+step 28/50: 13.903s, elapsed 270.621s
+step 29/50: 13.833s, elapsed 284.454s
+step 30/50: 14.277s, elapsed 298.731s
+step 31/50: 14.228s, elapsed 312.960s
+step 32/50: 15.042s, elapsed 328.002s
+step 33/50: 17.228s, elapsed 345.229s
+step 34/50: 17.781s, elapsed 363.011s
+step 35/50: 14.417s, elapsed 377.428s
+step 36/50: 14.506s, elapsed 391.934s
+step 37/50: 13.956s, elapsed 405.890s
+step 38/50: 13.683s, elapsed 419.574s
+step 39/50: 13.669s, elapsed 433.243s
+step 40/50: 13.689s, elapsed 446.932s
+step 41/50: 13.698s, elapsed 460.630s
+step 42/50: 13.679s, elapsed 474.308s
+step 43/50: 13.691s, elapsed 487.999s
+step 44/50: 13.680s, elapsed 501.680s
+step 45/50: 13.690s, elapsed 515.370s
+step 46/50: 13.681s, elapsed 529.051s
+step 47/50: 13.683s, elapsed 542.734s
+step 48/50: 13.703s, elapsed 556.437s
+step 49/50: 13.727s, elapsed 570.164s
+step 50/50: 13.752s, elapsed 583.916s
+      599.78 real         6.61 user        27.93 sys
+         11387600896  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+             1658477  page reclaims
+                 259  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+                3506  voluntary context switches
+              319278  involuntary context switches
+        202974044898  instructions retired
+        102265795786  cycles elapsed
+         16368677104  peak memory footprint

@@ -60,31 +60,45 @@ class Request:
     def uses_cfg(self) -> bool:
         return self.turbo or any(g != 1.0 for g in (self.step_guidance or [self.guidance]))
 
-    def validate(self, depth: int):
+    def validate(self, depth: int | None = None):
+        if not isinstance(self.prompt, str) or not isinstance(self.negative_prompt, str):
+            raise ValueError("prompts must be strings")
+        if type(self.steps) is not int or self.steps <= 0:
+            raise ValueError("steps must be a positive integer")
+        if not math.isfinite(self.shift) or self.shift <= 0:
+            raise ValueError("shift must be finite and positive")
+        if type(self.max_sequence_length) is not int or self.max_sequence_length <= 0:
+            raise ValueError("max_sequence_length must be a positive integer")
+        if type(self.width) is not int or type(self.height) is not int:
+            raise ValueError("width and height must be integers")
         if self.width <= 0 or self.height <= 0 or self.width % 16 or self.height % 16:
             raise ValueError("width and height must be positive multiples of 16")
         if not math.isfinite(self.guidance) or self.guidance < 0:
             raise ValueError("guidance must be finite and nonnegative")
         if not 0 <= self.slg_start <= self.slg_stop <= 1:
             raise ValueError("require 0 <= slg_start <= slg_stop <= 1")
-        if self.sigmas and (self.sigmas[-1] != 0 or any(a <= b for a, b in zip(self.sigmas, self.sigmas[1:]))):
+        if self.sigmas and (len(self.sigmas) < 2 or any(not math.isfinite(s) for s in self.sigmas) or self.sigmas[-1] != 0 or any(a <= b for a, b in zip(self.sigmas, self.sigmas[1:]))):
             raise ValueError("sigmas must decrease strictly and end at 0")
         for name in ("step_guidance", "step_lora"):
             if getattr(self, name) and len(getattr(self, name)) != self.n_steps:
                 raise ValueError(f"{name} needs one value per step ({self.n_steps})")
         for layers in (self.uncond_skip_layers, self.slg_layers):
-            if any(type(i) is not int or not 0 <= i < depth for i in layers):
-                raise ValueError(f"skip layers must be integer block indices in [0, {depth})")
+            if any(type(i) is not int or i < 0 or (depth is not None and i >= depth) for i in layers):
+                raise ValueError("skip layers must be valid nonnegative integer block indices")
+        if any(not math.isfinite(g) or g < 0 for g in self.step_guidance):
+            raise ValueError("step_guidance must be finite and nonnegative")
+        if any(not math.isfinite(s) for s in self.step_lora):
+            raise ValueError("step_lora must be finite")
 
 
-def _footprint() -> int | None:
+def _footprint(pid: int | None = None) -> int | None:
     """This process's physical footprint in bytes (macOS proc_pid_rusage), or None if unavailable."""
     try:
         import ctypes
         import os
 
         buf = (ctypes.c_uint64 * 64)()
-        if ctypes.CDLL("/usr/lib/libproc.dylib").proc_pid_rusage(os.getpid(), 4, ctypes.cast(buf, ctypes.c_void_p)):
+        if ctypes.CDLL("/usr/lib/libproc.dylib").proc_pid_rusage(os.getpid() if pid is None else pid, 4, ctypes.cast(buf, ctypes.c_void_p)):
             return None
         return int(buf[2 + 7])
     except Exception:
@@ -112,9 +126,11 @@ def _free(timeout: float = 3.0):
         time.sleep(0.05)
 
 
-def _sample(model, req: Request, positive, negative, latents, on_step):
-    req.validate(len(model.layers))
+def _sample(model, req: Request, positive, negative, latents, on_step, *, reuse_conditioning=True):
+    req.validate(model.config['num_layers'])
     if req.turbo:
+        if hasattr(model, 'predict_branches'):
+            raise ValueError('stream_dit does not support the turbo adapter')
         from . import turbo
 
         return turbo.sample(model, req, positive, negative, latents, on_step)
@@ -124,20 +140,37 @@ def _sample(model, req: Request, positive, negative, latents, on_step):
     sigmas = np.array(req.sigmas, dtype=np.float32) if req.sigmas else sigmas_for(req.steps, req.shift)
     timesteps = timesteps_for(sigmas)
     n = len(timesteps)
+    # LoRA strength may change text projection between steps; keep the reference path then.
+    reuse = reuse_conditioning and not req.step_lora
+    pos = model.prepare_context(positive, *latents.shape[-2:]) if reuse else None
+    neg = model.prepare_context(negative, *latents.shape[-2:]) if reuse and negative is not None and req.uses_cfg() else None
     for i, t in enumerate(timesteps):
         skip_active = req.slg_start <= i / n < req.slg_stop
         guidance = req.step_guidance[i] if req.step_guidance else req.guidance
         do_cfg = guidance != 1.0 and negative is not None
         if req.step_lora:
             set_strength(model, req.step_lora[i], "default")
-        cond = model(latents, float(t), positive).astype(mx.float32)
+        modulation = model.modulation(float(t)) if reuse else None
+        do_slg = bool(req.slg_layers and req.slg_scale > 0 and skip_active)
+        skip = req.uncond_skip_layers if (req.uncond_skip_layers and skip_active) else ()
+        branches = [(positive, (), pos)]
+        if do_cfg:
+            branches.append((negative, skip, neg))
+        if do_slg:
+            branches.append((positive, req.slg_layers, pos))
+        if hasattr(model, 'predict_branches'):
+            outputs = model.predict_branches(latents, float(t), branches, modulation)
+        else:
+            outputs = [model(latents, float(t), context, omit, prepared=prepared, modulation=modulation)
+                       for context, omit, prepared in branches]
+        outputs = [x.astype(mx.float32) for x in outputs]
+        cond = outputs[0]
         prediction = cond
         if do_cfg:
-            skip = req.uncond_skip_layers if (req.uncond_skip_layers and skip_active) else ()
-            uncond = model(latents, float(t), negative, skip).astype(mx.float32)
+            uncond = outputs[1]
             prediction = uncond + guidance * (cond - uncond)
-        if req.slg_layers and req.slg_scale > 0 and skip_active:
-            skipped = model(latents, float(t), positive, req.slg_layers).astype(mx.float32)
+        if do_slg:
+            skipped = outputs[-1]
             if not do_cfg:
                 prediction = skipped
             prediction = prediction + req.slg_scale * (cond - skipped)
@@ -152,7 +185,8 @@ def _sample(model, req: Request, positive, negative, latents, on_step):
 class MOSSImagePipeline:
     def __init__(self, model_dir: str | Path, transformer_dir: str | Path | None = None, low_memory: bool = True,
                  dit_dtype=None, dit_quant: dict | None = None, te_quant: dict | None = None,
-                 cache_dir: str | Path | None | bool = None, precise: bool = False, loras=()):
+                 cache_dir: str | Path | None | bool = None, precise: bool = False, loras=(),
+                 fused_metal: bool = False, stream_text: bool = False, stream_dit: bool = False, map_dit: bool = False, native_dit=None, token_attention: bool = False, vae_cache_mib: int = 256):
         """model_dir: a diffusers-layout MOSS-Image directory (transformer/, text_encoder/, tokenizer/, vae/).
         transformer_dir overrides the transformer only (Base and SFT share the text encoder and VAE).
         dit_quant / te_quant: quantization specs applied at load (see quantize.py).
@@ -163,27 +197,62 @@ class MOSSImagePipeline:
         self.model_dir = Path(model_dir)
         self.transformer_dir = Path(transformer_dir) if transformer_dir else self.model_dir / "transformer"
         self.low_memory = low_memory
-        self.dit_dtype = dit_dtype  # None keeps the checkpoint's bf16; mx.float32 gives an fp32 reference run
+        self.dit_dtype = dit_dtype  # FP16 is an explicit mapped, pre-rescaled checkpoint; not a cast.
         self.dit_quant, self.te_quant, self.precise = dit_quant, te_quant, precise
+        self.fused_metal, self.stream_text, self.stream_dit = fused_metal, stream_text, stream_dit
+        self.map_dit,self.native_dit = map_dit,native_dit
+        self.token_attention = token_attention
+        if not isinstance(vae_cache_mib, int) or vae_cache_mib < 0:
+            raise ValueError('vae_cache_mib must be a nonnegative integer')
+        self.vae_cache_mib = vae_cache_mib
+        if dit_dtype is not None and dit_dtype == mx.float16 and (not map_dit or transformer_dir is None or token_attention):
+            raise ValueError("FP16 requires an explicit pre-rescaled transformer directory, map_dit, and standard MLX attention")
+        if token_attention and (native_dit or precise or dit_quant or (dit_dtype is not None and dit_dtype != mx.bfloat16)):
+            raise ValueError('token_attention requires the BF16 MLX DiT path')
+        if sum(map(bool,(stream_dit,map_dit,native_dit)))>1:
+            raise ValueError('stream_dit, map_dit and native_dit are mutually exclusive')
+        if (stream_dit or map_dit or native_dit) and (dit_quant or loras or precise):
+            raise ValueError('stream_dit/map_dit/native_dit do not support quantization, LoRA or precise mode')
+        if (stream_dit or native_dit) and dit_dtype is not None and dit_dtype != mx.bfloat16:
+            raise ValueError('stream_dit/native_dit require BF16 DiT')
+        if map_dit and dit_dtype is not None and dit_dtype not in (mx.bfloat16, mx.float16):
+            raise ValueError('map_dit requires BF16 or a pre-rescaled FP16 DiT')
+        if stream_text and te_quant:
+            raise ValueError('stream_text requires original BF16 text encoder weights')
         self.loras = [(str(spec[0]), float(spec[1]), *spec[2:]) for spec in loras]
         self.text_encoder = self.transformer = self.vae = None
         self.cache = None
         if cache_dir is not False:
             from .cache import PromptCache
 
-            self.cache = PromptCache(self.model_dir / "text_encoder", cache_dir, tag=describe(te_quant))
+            self.cache = PromptCache(self.model_dir / "text_encoder", cache_dir, tag=describe(te_quant),
+                                     tokenizer_dir=self.model_dir / "tokenizer")
         self.timings: dict = {}
 
     # Components -------------------------------------------------------------------------------------------------
     def _load_text_encoder(self):
         if self.text_encoder is None:
-            self.text_encoder = TextEncoder(self.model_dir / "text_encoder", self.model_dir / "tokenizer")
-            quantize_text_encoder(self.text_encoder.model, self.te_quant)
+            if self.stream_text:
+                from .stream_text import StreamedTextEncoder
+                self.text_encoder = StreamedTextEncoder(self.model_dir / 'text_encoder', self.model_dir / 'tokenizer')
+            else:
+                self.text_encoder = TextEncoder(self.model_dir / 'text_encoder', self.model_dir / 'tokenizer')
+                quantize_text_encoder(self.text_encoder.model, self.te_quant)
 
     def _load_transformer(self):
         if self.transformer is None:
-            model = load_transformer(self.transformer_dir, self.dit_dtype)
-            quantize_dit(model, self.dit_quant)
+            if self.native_dit:
+                from .native_dit import NativeDiT
+                model = NativeDiT(self.transformer_dir,self.native_dit)
+            elif self.stream_dit:
+                from .stream_dit import StreamedDiT
+                model = StreamedDiT(self.transformer_dir)
+            elif self.map_dit:
+                from .mapped_dit import load_mapped_transformer
+                model = load_mapped_transformer(self.transformer_dir, weight_dtype=mx.bfloat16 if self.dit_dtype is None else self.dit_dtype)
+            else:
+                model = load_transformer(self.transformer_dir, self.dit_dtype)
+                quantize_dit(model, self.dit_quant)
             if self.loras:
                 from .lora import apply_lora
 
@@ -192,6 +261,9 @@ class MOSSImagePipeline:
                     dtype = rest[0] if rest and rest[0] is not None else default
                     apply_lora(model, path, strength, dtype, *rest[1:])
             model.precise = self.precise
+            model.enable_fused_qk(self.fused_metal)
+            model.enable_fused_ffn(self.fused_metal and (self.dit_dtype is None or self.dit_dtype != mx.float16))
+            model.enable_token_attention(self.token_attention)
             self.transformer = model
 
     def _load_vae(self):
@@ -203,6 +275,8 @@ class MOSSImagePipeline:
         _free()
 
     def free_transformer(self):
+        if self.native_dit and self.transformer is not None:
+            self.transformer.close()
         self.transformer = None
         _free()
 
@@ -212,10 +286,14 @@ class MOSSImagePipeline:
         missing = [i for i, e in enumerate(out) if e is None]
         if missing:
             self._load_text_encoder()
-            for i in missing:
-                out[i] = self.text_encoder.encode(prompts[i], max_tokens)
+            if self.stream_text:
+                encoded = self.text_encoder.encode_many([prompts[i] for i in missing], max_tokens)
+            else:
+                encoded = [self.text_encoder.encode(prompts[i], max_tokens) for i in missing]
+            for i, value in zip(missing, encoded):
+                out[i] = value
                 if self.cache:
-                    self.cache.put(prompts[i], max_tokens, out[i])
+                    self.cache.put(prompts[i], max_tokens, value)
             if self.low_memory and not keep:
                 self.free_text_encoder()
         self.timings["prompts_encoded"] = len(missing)
@@ -234,7 +312,7 @@ class MOSSImagePipeline:
         self._load_vae()
         # The strip decoder's working set is ~2.7 GB at 1024^2, but its many differently sized temporaries would
         # otherwise pile up in MLX's free-buffer cache (measured 16 GB). Cap the cache while decoding (+~1.5 s).
-        previous = mx.set_cache_limit(1 << 30)
+        previous = mx.set_cache_limit(self.vae_cache_mib * 1024**2)
         try:
             image = self.vae.decode_packed(latents)
             mx.eval(image)
@@ -248,14 +326,31 @@ class MOSSImagePipeline:
         return out
 
     def __call__(self, req: Request, on_step=None) -> np.ndarray:
-        return next(iter(self.generate_many([req], on_step=on_step)))[1]
+        from contextlib import closing
+
+        with closing(self.generate_many([req], on_step=on_step)) as images:
+            return next(images)[1]
 
     def generate_many(self, requests: list[Request], on_step=None):
-        """Yield (request, image) for each request, loading each component once.
+        """Yield (request, image); low-memory mode releases components between stages and on failure."""
+        for req in requests:
+            req.validate()
+        if not requests:
+            return
+        mx.reset_peak_memory()
+        try:
+            yield from self._generate_many(requests, on_step)
+        finally:
+            if self.low_memory:
+                if self.text_encoder is not None:
+                    self.free_text_encoder()
+                if self.transformer is not None:
+                    self.free_transformer()
+                if self.vae is not None:
+                    self.vae = None
+                    _free()
 
-        All prompts are encoded first (the text encoder loads only for prompts not already cached), then the
-        transformer stays resident for every request and decodes alternate with denoising. With low_memory the
-        encoder is freed before the transformer loads, so the peak is max(encoder, transformer + VAE decode)."""
+    def _generate_many(self, requests, on_step):
         t0 = time.perf_counter()
         texts, index = [], {}
         for r in requests:
@@ -264,22 +359,24 @@ class MOSSImagePipeline:
                     index[(t, r.max_sequence_length)] = len(texts)
                     texts.append((t, r.max_sequence_length))
         embeds = []
+        encoded_count = 0
         for limit in sorted({m for _, m in texts}):
             group = [t for t, m in texts if m == limit]
             embeds += list(zip([(t, limit) for t in group], self.encode(group, limit, keep=True)))
+            encoded_count += self.timings.get("prompts_encoded", len(group))
         embeds = dict(embeds)
         if self.low_memory and self.text_encoder is not None:
             self.free_text_encoder()
         t1 = time.perf_counter()
-        self.timings = {"encode_s": round(t1 - t0, 2), "prompts_encoded": sum(1 for _ in texts)}
+        self.timings = {"encode_s": round(t1 - t0, 2), "prompts_encoded": encoded_count}
         for n, r in enumerate(requests):
             ts = time.perf_counter()
             pos = embeds[(r.prompt, r.max_sequence_length)]
             neg = embeds[(r.negative_prompt, r.max_sequence_length)] if r.uses_cfg() else None
-            last = n == len(requests) - 1
-            latents = self.denoise(r, pos, neg, on_step=on_step, keep=not last)
+            # Release DiT before VAE in low-memory mode, including batches.
+            latents = self.denoise(r, pos, neg, on_step=on_step)
             td = time.perf_counter()
-            image = self.decode(latents, keep=not last)
+            image = self.decode(latents)
             te_ = time.perf_counter()
             self.timings.update({"denoise_s": round(td - ts, 2), "decode_s": round(te_ - td, 2),
                                  "total_s": round(te_ - t0, 2), "prompt_tokens": int(pos.shape[1]),

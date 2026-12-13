@@ -1,0 +1,53 @@
+engine: moss-image/moss_image_mlx/__init__.py
+step 1/50: 18.530s, elapsed 18.530s
+step 2/50: 18.146s, elapsed 36.677s
+step 3/50: 18.181s, elapsed 54.858s
+step 4/50: 18.230s, elapsed 73.088s
+step 5/50: 18.208s, elapsed 91.296s
+step 6/50: 18.149s, elapsed 109.446s
+step 7/50: 18.214s, elapsed 127.660s
+step 8/50: 18.136s, elapsed 145.796s
+step 9/50: 18.172s, elapsed 163.967s
+step 10/50: 18.187s, elapsed 182.154s
+step 11/50: 18.205s, elapsed 200.359s
+step 12/50: 18.234s, elapsed 218.594s
+step 13/50: 18.223s, elapsed 236.817s
+step 14/50: 18.301s, elapsed 255.118s
+step 15/50: 18.217s, elapsed 273.335s
+step 16/50: 18.237s, elapsed 291.572s
+step 17/50: 18.210s, elapsed 309.782s
+step 18/50: 18.241s, elapsed 328.023s
+step 19/50: 18.197s, elapsed 346.221s
+step 20/50: 18.198s, elapsed 364.418s
+step 21/50: 18.232s, elapsed 382.651s
+step 22/50: 19.027s, elapsed 401.677s
+step 23/50: 18.277s, elapsed 419.954s
+step 24/50: 18.194s, elapsed 438.149s
+Traceback (most recent call last):
+  File "moss-image/research/bench_full.py", line 145, in <module>
+    if __name__=="__main__":main()
+                            ^^^^^^
+  File "moss-image/research/bench_full.py", line 121, in main
+    out=resume_sample(m,req,pos,neg,z,reuse=opt,start=resume_count,completed=completed)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "moss-image/research/stock_resume.py", line 34, in sample
+    mx.eval(z)
+RuntimeError: [METAL] Command buffer execution failed: Impacting Interactivity (0000000e:kIOGPUCommandBufferCallbackErrorImpactingInteractivity).
+      472.39 real         4.14 user        22.09 sys
+         10345332736  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+             1671360  page reclaims
+                 188  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+                3741  voluntary context switches
+              217568  involuntary context switches
+        138881634400  instructions retired
+         76120526805  cycles elapsed
+         16366301448  peak memory footprint

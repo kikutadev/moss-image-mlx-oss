@@ -1,0 +1,13 @@
+{
+  "width": 1536,
+  "height": 1024,
+  "strip_mib": 32,
+  "cache_mib": 256,
+  "decode_s": 3.5806828746572137,
+  "peak_mlx_bytes": 3269294484,
+  "sampled_physical_peak_bytes": 3526345688,
+  "after_decode_footprint": 242566152,
+  "float_sha256": "c0fdd59a6d6105944c4ffc271e2538d6f4c4f6c03f6bdae879a0d480dd42e163",
+  "pixel_sha256": "447a37d6aa428b80200aef90def0adae89d1a71ad57f0d4064e0827ec0e3a111",
+  "reference_exact": false
+}

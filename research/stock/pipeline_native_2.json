@@ -1,0 +1,47 @@
+{
+  "mode": "optimized",
+  "stream_text": true,
+  "stream_dit": false,
+  "map_dit": false,
+  "native_dit": true,
+  "token_attention": false,
+  "device": "Apple M1 Max",
+  "mlx": "0.32.5",
+  "size": null,
+  "width": 1536,
+  "height": 1024,
+  "steps": 2,
+  "seed": 42,
+  "prompt": "Editorial product photograph of a handmade matte ivory ceramic vase with eucalyptus on a warm beige linen-covered table, natural window light from the left, subtle realistic shadows, refined minimal composition with generous copy space on the right, crisp fine texture, no lettering or logo.",
+  "prompt_tokens": [
+    67,
+    21
+  ],
+  "encode_s": 4.593479541130364,
+  "load_s": 0.12740912474691868,
+  "denoise_s": 62.47434050031006,
+  "decode_s": 3.795014041941613,
+  "total_s": 71.08455274999142,
+  "step_s": [
+    36.443018125370145,
+    26.03117070766166
+  ],
+  "phase_footprint_bytes": {
+    "after_encode": 232047744,
+    "after_load": 900023856,
+    "after_denoise": 1017316960,
+    "before_decode": 200885376,
+    "after_decode": 285852920
+  },
+  "step_footprint_bytes": [
+    1014138464,
+    1017316960
+  ],
+  "native_step_footprint_bytes": [
+    206783160,
+    206783160
+  ],
+  "peak_mlx_bytes": 3656404136,
+  "latent_sha256": "1689351d587ee955594ced19fd8a29945255d1db34ac8ac9fee6c8b2d81100c0",
+  "pixel_sha256": "37cc93e0b76a3c713165bfe1d810e8ac654e9e1d9da5d5292e4c611d3e325346"
+}

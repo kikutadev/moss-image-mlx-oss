@@ -4,5 +4,11 @@ __pycache__/
 dist/
 build/
 *.png
-!docs/*.png
+# Inherited upstream research and example artwork retained locally/history only.
+/docs/*.jpg
+/research/turbo/
+/research/stampscore/
+research/stock/**/*.safetensors
 .pytest_cache/
+research/stock/**/*.npz
+/research/checkpoints/

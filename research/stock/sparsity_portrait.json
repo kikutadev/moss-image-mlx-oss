@@ -1,0 +1,676 @@
+{
+  "width": 864,
+  "height": 1536,
+  "steps": [
+    20,
+    21
+  ],
+  "layers": [
+    0,
+    20,
+    41
+  ],
+  "mlx": "0.32.5",
+  "records": [
+    {
+      "step": 20,
+      "branch": 0,
+      "layer": 0,
+      "activations": {
+        "qkv_input": {
+          "zero": {
+            "elements": 6830,
+            "total": 16128000,
+            "tiles": 0,
+            "total_tiles": 15744,
+            "columns": 0,
+            "total_columns": 3072,
+            "tail_rows": 2
+          },
+          "unchanged": null
+        },
+        "ffn_input": {
+          "zero": {
+            "elements": 22092,
+            "total": 16128000,
+            "tiles": 0,
+            "total_tiles": 15744,
+            "columns": 0,
+            "total_columns": 3072,
+            "tail_rows": 2
+          },
+          "unchanged": null
+        },
+        "ffn_hidden": {
+          "zero": {
+            "elements": 0,
+            "total": 43008000,
+            "tiles": 0,
+            "total_tiles": 41984,
+            "columns": 0,
+            "total_columns": 8192,
+            "tail_rows": 2
+          },
+          "unchanged": null
+        }
+      }
+    },
+    {
+      "step": 20,
+      "branch": 0,
+      "layer": 20,
+      "activations": {
+        "qkv_input": {
+          "zero": {
+            "elements": 4702,
+            "total": 16128000,
+            "tiles": 0,
+            "total_tiles": 15744,
+            "columns": 0,
+            "total_columns": 3072,
+            "tail_rows": 2
+          },
+          "unchanged": null
+        },
+        "ffn_input": {
+          "zero": {
+            "elements": 9962,
+            "total": 16128000,
+            "tiles": 0,
+            "total_tiles": 15744,
+            "columns": 0,
+            "total_columns": 3072,
+            "tail_rows": 2
+          },
+          "unchanged": null
+        },
+        "ffn_hidden": {
+          "zero": {
+            "elements": 0,
+            "total": 43008000,
+            "tiles": 0,
+            "total_tiles": 41984,
+            "columns": 0,
+            "total_columns": 8192,
+            "tail_rows": 2
+          },
+          "unchanged": null
+        }
+      }
+    },
+    {
+      "step": 20,
+      "branch": 0,
+      "layer": 41,
+      "activations": {
+        "qkv_input": {
+          "zero": {
+            "elements": 619,
+            "total": 16128000,
+            "tiles": 0,
+            "total_tiles": 15744,
+            "columns": 0,
+            "total_columns": 3072,
+            "tail_rows": 2
+          },
+          "unchanged": null
+        },
+        "ffn_input": {
+          "zero": {
+            "elements": 3762,
+            "total": 16128000,
+            "tiles": 0,
+            "total_tiles": 15744,
+            "columns": 0,
+            "total_columns": 3072,
+            "tail_rows": 2
+          },
+          "unchanged": null
+        },
+        "ffn_hidden": {
+          "zero": {
+            "elements": 0,
+            "total": 43008000,
+            "tiles": 0,
+            "total_tiles": 41984,
+            "columns": 0,
+            "total_columns": 8192,
+            "tail_rows": 2
+          },
+          "unchanged": null
+        }
+      }
+    },
+    {
+      "step": 20,
+      "branch": 1,
+      "layer": 0,
+      "activations": {
+        "qkv_input": {
+          "zero": {
+            "elements": 6801,
+            "total": 15989760,
+            "tiles": 0,
+            "total_tiles": 15552,
+            "columns": 0,
+            "total_columns": 3072,
+            "tail_rows": 21
+          },
+          "unchanged": null
+        },
+        "ffn_input": {
+          "zero": {
+            "elements": 22252,
+            "total": 15989760,
+            "tiles": 0,
+            "total_tiles": 15552,
+            "columns": 0,
+            "total_columns": 3072,
+            "tail_rows": 21
+          },
+          "unchanged": null
+        },
+        "ffn_hidden": {
+          "zero": {
+            "elements": 1,
+            "total": 42639360,
+            "tiles": 0,
+            "total_tiles": 41472,
+            "columns": 0,
+            "total_columns": 8192,
+            "tail_rows": 21
+          },
+          "unchanged": null
+        }
+      }
+    },
+    {
+      "step": 20,
+      "branch": 1,
+      "layer": 20,
+      "activations": {
+        "qkv_input": {
+          "zero": {
+            "elements": 4695,
+            "total": 15989760,
+            "tiles": 0,
+            "total_tiles": 15552,
+            "columns": 0,
+            "total_columns": 3072,
+            "tail_rows": 21
+          },
+          "unchanged": null
+        },
+        "ffn_input": {
+          "zero": {
+            "elements": 10101,
+            "total": 15989760,
+            "tiles": 0,
+            "total_tiles": 15552,
+            "columns": 0,
+            "total_columns": 3072,
+            "tail_rows": 21
+          },
+          "unchanged": null
+        },
+        "ffn_hidden": {
+          "zero": {
+            "elements": 0,
+            "total": 42639360,
+            "tiles": 0,
+            "total_tiles": 41472,
+            "columns": 0,
+            "total_columns": 8192,
+            "tail_rows": 21
+          },
+          "unchanged": null
+        }
+      }
+    },
+    {
+      "step": 20,
+      "branch": 1,
+      "layer": 41,
+      "activations": {
+        "qkv_input": {
+          "zero": {
+            "elements": 644,
+            "total": 15989760,
+            "tiles": 0,
+            "total_tiles": 15552,
+            "columns": 0,
+            "total_columns": 3072,
+            "tail_rows": 21
+          },
+          "unchanged": null
+        },
+        "ffn_input": {
+          "zero": {
+            "elements": 3773,
+            "total": 15989760,
+            "tiles": 0,
+            "total_tiles": 15552,
+            "columns": 0,
+            "total_columns": 3072,
+            "tail_rows": 21
+          },
+          "unchanged": null
+        },
+        "ffn_hidden": {
+          "zero": {
+            "elements": 0,
+            "total": 42639360,
+            "tiles": 0,
+            "total_tiles": 41472,
+            "columns": 0,
+            "total_columns": 8192,
+            "tail_rows": 21
+          },
+          "unchanged": null
+        }
+      }
+    },
+    {
+      "step": 21,
+      "branch": 0,
+      "layer": 0,
+      "activations": {
+        "qkv_input": {
+          "zero": {
+            "elements": 6790,
+            "total": 16128000,
+            "tiles": 0,
+            "total_tiles": 15744,
+            "columns": 0,
+            "total_columns": 3072,
+            "tail_rows": 2
+          },
+          "unchanged": {
+            "elements": 2229253,
+            "total": 16128000,
+            "tiles": 0,
+            "total_tiles": 15744,
+            "columns": 0,
+            "total_columns": 3072,
+            "tail_rows": 2
+          }
+        },
+        "ffn_input": {
+          "zero": {
+            "elements": 22002,
+            "total": 16128000,
+            "tiles": 0,
+            "total_tiles": 15744,
+            "columns": 0,
+            "total_columns": 3072,
+            "tail_rows": 2
+          },
+          "unchanged": {
+            "elements": 1409616,
+            "total": 16128000,
+            "tiles": 0,
+            "total_tiles": 15744,
+            "columns": 0,
+            "total_columns": 3072,
+            "tail_rows": 2
+          }
+        },
+        "ffn_hidden": {
+          "zero": {
+            "elements": 0,
+            "total": 43008000,
+            "tiles": 0,
+            "total_tiles": 41984,
+            "columns": 0,
+            "total_columns": 8192,
+            "tail_rows": 2
+          },
+          "unchanged": {
+            "elements": 684911,
+            "total": 43008000,
+            "tiles": 0,
+            "total_tiles": 41984,
+            "columns": 0,
+            "total_columns": 8192,
+            "tail_rows": 2
+          }
+        }
+      }
+    },
+    {
+      "step": 21,
+      "branch": 0,
+      "layer": 20,
+      "activations": {
+        "qkv_input": {
+          "zero": {
+            "elements": 4745,
+            "total": 16128000,
+            "tiles": 0,
+            "total_tiles": 15744,
+            "columns": 0,
+            "total_columns": 3072,
+            "tail_rows": 2
+          },
+          "unchanged": {
+            "elements": 565285,
+            "total": 16128000,
+            "tiles": 0,
+            "total_tiles": 15744,
+            "columns": 0,
+            "total_columns": 3072,
+            "tail_rows": 2
+          }
+        },
+        "ffn_input": {
+          "zero": {
+            "elements": 9001,
+            "total": 16128000,
+            "tiles": 0,
+            "total_tiles": 15744,
+            "columns": 0,
+            "total_columns": 3072,
+            "tail_rows": 2
+          },
+          "unchanged": {
+            "elements": 559005,
+            "total": 16128000,
+            "tiles": 0,
+            "total_tiles": 15744,
+            "columns": 0,
+            "total_columns": 3072,
+            "tail_rows": 2
+          }
+        },
+        "ffn_hidden": {
+          "zero": {
+            "elements": 0,
+            "total": 43008000,
+            "tiles": 0,
+            "total_tiles": 41984,
+            "columns": 0,
+            "total_columns": 8192,
+            "tail_rows": 2
+          },
+          "unchanged": {
+            "elements": 718166,
+            "total": 43008000,
+            "tiles": 0,
+            "total_tiles": 41984,
+            "columns": 0,
+            "total_columns": 8192,
+            "tail_rows": 2
+          }
+        }
+      }
+    },
+    {
+      "step": 21,
+      "branch": 0,
+      "layer": 41,
+      "activations": {
+        "qkv_input": {
+          "zero": {
+            "elements": 694,
+            "total": 16128000,
+            "tiles": 0,
+            "total_tiles": 15744,
+            "columns": 0,
+            "total_columns": 3072,
+            "tail_rows": 2
+          },
+          "unchanged": {
+            "elements": 745779,
+            "total": 16128000,
+            "tiles": 0,
+            "total_tiles": 15744,
+            "columns": 0,
+            "total_columns": 3072,
+            "tail_rows": 2
+          }
+        },
+        "ffn_input": {
+          "zero": {
+            "elements": 3668,
+            "total": 16128000,
+            "tiles": 0,
+            "total_tiles": 15744,
+            "columns": 0,
+            "total_columns": 3072,
+            "tail_rows": 2
+          },
+          "unchanged": {
+            "elements": 705428,
+            "total": 16128000,
+            "tiles": 0,
+            "total_tiles": 15744,
+            "columns": 0,
+            "total_columns": 3072,
+            "tail_rows": 2
+          }
+        },
+        "ffn_hidden": {
+          "zero": {
+            "elements": 0,
+            "total": 43008000,
+            "tiles": 0,
+            "total_tiles": 41984,
+            "columns": 0,
+            "total_columns": 8192,
+            "tail_rows": 2
+          },
+          "unchanged": {
+            "elements": 1012450,
+            "total": 43008000,
+            "tiles": 0,
+            "total_tiles": 41984,
+            "columns": 0,
+            "total_columns": 8192,
+            "tail_rows": 2
+          }
+        }
+      }
+    },
+    {
+      "step": 21,
+      "branch": 1,
+      "layer": 0,
+      "activations": {
+        "qkv_input": {
+          "zero": {
+            "elements": 6754,
+            "total": 15989760,
+            "tiles": 0,
+            "total_tiles": 15552,
+            "columns": 0,
+            "total_columns": 3072,
+            "tail_rows": 21
+          },
+          "unchanged": {
+            "elements": 2184196,
+            "total": 15989760,
+            "tiles": 0,
+            "total_tiles": 15552,
+            "columns": 0,
+            "total_columns": 3072,
+            "tail_rows": 21
+          }
+        },
+        "ffn_input": {
+          "zero": {
+            "elements": 21663,
+            "total": 15989760,
+            "tiles": 0,
+            "total_tiles": 15552,
+            "columns": 0,
+            "total_columns": 3072,
+            "tail_rows": 21
+          },
+          "unchanged": {
+            "elements": 1371420,
+            "total": 15989760,
+            "tiles": 0,
+            "total_tiles": 15552,
+            "columns": 0,
+            "total_columns": 3072,
+            "tail_rows": 21
+          }
+        },
+        "ffn_hidden": {
+          "zero": {
+            "elements": 1,
+            "total": 42639360,
+            "tiles": 0,
+            "total_tiles": 41472,
+            "columns": 0,
+            "total_columns": 8192,
+            "tail_rows": 21
+          },
+          "unchanged": {
+            "elements": 661766,
+            "total": 42639360,
+            "tiles": 0,
+            "total_tiles": 41472,
+            "columns": 0,
+            "total_columns": 8192,
+            "tail_rows": 21
+          }
+        }
+      }
+    },
+    {
+      "step": 21,
+      "branch": 1,
+      "layer": 20,
+      "activations": {
+        "qkv_input": {
+          "zero": {
+            "elements": 4863,
+            "total": 15989760,
+            "tiles": 0,
+            "total_tiles": 15552,
+            "columns": 0,
+            "total_columns": 3072,
+            "tail_rows": 21
+          },
+          "unchanged": {
+            "elements": 535162,
+            "total": 15989760,
+            "tiles": 0,
+            "total_tiles": 15552,
+            "columns": 0,
+            "total_columns": 3072,
+            "tail_rows": 21
+          }
+        },
+        "ffn_input": {
+          "zero": {
+            "elements": 8963,
+            "total": 15989760,
+            "tiles": 0,
+            "total_tiles": 15552,
+            "columns": 0,
+            "total_columns": 3072,
+            "tail_rows": 21
+          },
+          "unchanged": {
+            "elements": 526541,
+            "total": 15989760,
+            "tiles": 0,
+            "total_tiles": 15552,
+            "columns": 0,
+            "total_columns": 3072,
+            "tail_rows": 21
+          }
+        },
+        "ffn_hidden": {
+          "zero": {
+            "elements": 1,
+            "total": 42639360,
+            "tiles": 0,
+            "total_tiles": 41472,
+            "columns": 0,
+            "total_columns": 8192,
+            "tail_rows": 21
+          },
+          "unchanged": {
+            "elements": 667645,
+            "total": 42639360,
+            "tiles": 0,
+            "total_tiles": 41472,
+            "columns": 0,
+            "total_columns": 8192,
+            "tail_rows": 21
+          }
+        }
+      }
+    },
+    {
+      "step": 21,
+      "branch": 1,
+      "layer": 41,
+      "activations": {
+        "qkv_input": {
+          "zero": {
+            "elements": 630,
+            "total": 15989760,
+            "tiles": 0,
+            "total_tiles": 15552,
+            "columns": 0,
+            "total_columns": 3072,
+            "tail_rows": 21
+          },
+          "unchanged": {
+            "elements": 676418,
+            "total": 15989760,
+            "tiles": 0,
+            "total_tiles": 15552,
+            "columns": 0,
+            "total_columns": 3072,
+            "tail_rows": 21
+          }
+        },
+        "ffn_input": {
+          "zero": {
+            "elements": 3679,
+            "total": 15989760,
+            "tiles": 0,
+            "total_tiles": 15552,
+            "columns": 0,
+            "total_columns": 3072,
+            "tail_rows": 21
+          },
+          "unchanged": {
+            "elements": 635577,
+            "total": 15989760,
+            "tiles": 0,
+            "total_tiles": 15552,
+            "columns": 0,
+            "total_columns": 3072,
+            "tail_rows": 21
+          }
+        },
+        "ffn_hidden": {
+          "zero": {
+            "elements": 1,
+            "total": 42639360,
+            "tiles": 0,
+            "total_tiles": 41472,
+            "columns": 0,
+            "total_columns": 8192,
+            "tail_rows": 21
+          },
+          "unchanged": {
+            "elements": 915553,
+            "total": 42639360,
+            "tiles": 0,
+            "total_tiles": 41472,
+            "columns": 0,
+            "total_columns": 8192,
+            "tail_rows": 21
+          }
+        }
+      }
+    }
+  ]
+}

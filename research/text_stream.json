@@ -1,0 +1,19 @@
+{
+  "mode": "stream",
+  "device": "Apple M1 Max",
+  "mlx": "0.32.5",
+  "load_s": 0.5532256253063679,
+  "encode_s": 4.642810374964029,
+  "total_s": 5.196037750225514,
+  "peak_mlx_bytes": 625951342,
+  "tokens": [
+    31,
+    10,
+    284
+  ],
+  "sha256": [
+    "1425a3233f39fc73fd7f6ee65f5c675c30f2cbdaa7facd160861cbd2c0616791",
+    "37df6d203fc8769a163f45f8af45e0ec2b464067455942d64f1c2e4c62f521fb",
+    "4949f193881dddea68dc095dcd739919173fb78b05cfe33ce35c80701a04d28e"
+  ]
+}

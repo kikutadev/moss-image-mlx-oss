@@ -1,0 +1,30 @@
+engine: moss-image-mlx/moss_image_mlx/__init__.py
+step 1/50: 14.295s, elapsed 14.295s
+Traceback (most recent call last):
+  File "moss-image-mlx/research/bench_full.py", line 135, in <module>
+    if __name__=="__main__":main()
+                            ^^^^^^
+  File "moss-image-mlx/research/bench_full.py", line 111, in main
+    out=resume_sample(m,req,pos,neg,z,reuse=opt,start=resume_count,completed=completed)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "moss-image-mlx/research/stock_resume.py", line 34, in sample
+    mx.eval(z)
+RuntimeError: [METAL] Command buffer execution failed: Caused GPU Hang Error (00000003:kIOGPUCommandBufferCallbackErrorHang).
+       22.85 real         1.93 user         5.33 sys
+          1386332160  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+              107643  page reclaims
+              621436  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+                2923  voluntary context switches
+               32369  involuntary context switches
+         44277758326  instructions retired
+         22162869255  cycles elapsed
+          1418381088  peak memory footprint

@@ -1,0 +1,60 @@
+engine: moss-image-mlx/moss_image_mlx/__init__.py
+step 1/50: 14.853s, elapsed 14.853s
+step 2/50: 14.687s, elapsed 29.539s
+step 3/50: 14.785s, elapsed 44.324s
+step 4/50: 15.216s, elapsed 59.541s
+step 5/50: 15.301s, elapsed 74.842s
+step 6/50: 15.084s, elapsed 89.926s
+step 7/50: 14.870s, elapsed 104.796s
+step 8/50: 14.677s, elapsed 119.473s
+step 9/50: 14.741s, elapsed 134.213s
+step 10/50: 14.653s, elapsed 148.867s
+step 11/50: 23.630s, elapsed 172.497s
+step 12/50: 22.032s, elapsed 194.528s
+step 13/50: 19.567s, elapsed 214.096s
+step 14/50: 15.196s, elapsed 229.292s
+step 15/50: 15.698s, elapsed 244.990s
+step 16/50: 15.168s, elapsed 260.158s
+step 17/50: 14.742s, elapsed 274.900s
+step 18/50: 17.370s, elapsed 292.270s
+step 19/50: 17.207s, elapsed 309.477s
+step 20/50: 15.558s, elapsed 325.035s
+step 21/50: 14.993s, elapsed 340.029s
+step 22/50: 14.700s, elapsed 354.728s
+step 23/50: 14.637s, elapsed 369.366s
+step 24/50: 17.296s, elapsed 386.662s
+step 25/50: 19.894s, elapsed 406.556s
+step 26/50: 19.245s, elapsed 425.801s
+step 27/50: 15.728s, elapsed 441.529s
+step 28/50: 14.172s, elapsed 455.701s
+step 29/50: 13.999s, elapsed 469.699s
+step 30/50: 14.013s, elapsed 483.712s
+step 31/50: 14.583s, elapsed 498.295s
+Traceback (most recent call last):
+  File "moss-image-mlx/research/bench_full.py", line 115, in <module>
+    if __name__=="__main__":main()
+                            ^^^^^^
+  File "moss-image-mlx/research/bench_full.py", line 93, in main
+    out=_sample(m,req,pos,neg,z,step)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "moss-image-mlx/moss_image_mlx/pipeline.py", line 146, in _sample
+    mx.eval(latents)
+RuntimeError: [METAL] Command buffer execution failed: Impacting Interactivity (0000000e:kIOGPUCommandBufferCallbackErrorImpactingInteractivity).
+      512.89 real         5.89 user        24.65 sys
+         11683348480  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+             1659971  page reclaims
+                 897  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+                3113  voluntary context switches
+              264479  involuntary context switches
+        149251874160  instructions retired
+         90480162066  cycles elapsed
+         16411881736  peak memory footprint

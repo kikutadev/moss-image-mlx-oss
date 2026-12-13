@@ -1,0 +1,140 @@
+{
+  "device": "Apple M1 Max",
+  "mlx": "0.32.5",
+  "width": 256,
+  "height": 256,
+  "steps": 4,
+  "seed": 42,
+  "prompt": "A vintage poster with the title HELLO, a red ceramic vase on a blue table.",
+  "discard_first": 2,
+  "order": [
+    "fp16_fixed",
+    "fp16_qk",
+    "fp16_qk",
+    "fp16_fixed"
+  ],
+  "trials": [
+    {
+      "variant": "fp16_fixed",
+      "load_s": 0.04952058335766196,
+      "precompute_s": 0.0,
+      "steps_s": [
+        7.9386646673083305,
+        3.2028182498179376,
+        0.8017544159665704,
+        0.8098279591649771
+      ],
+      "denoise_s": 12.753065292257816,
+      "denoise_including_precompute_s": 12.753065292257816,
+      "warm_median_s": 0.8057911875657737,
+      "mlx_peak_bytes": 10476080476,
+      "physical_after_bytes": 477414576,
+      "latent_sha256": "82d031d1050c1f8fc20208cc55f01f49e7d2a7d3d3012d46f4acb5db94eb9a8f"
+    },
+    {
+      "variant": "fp16_qk",
+      "load_s": 2.4064662093296647,
+      "precompute_s": 0.0,
+      "steps_s": [
+        2.1110392911359668,
+        1.035896709188819,
+        0.7437682910822332,
+        0.7417855840176344
+      ],
+      "denoise_s": 4.632489875424653,
+      "denoise_including_precompute_s": 4.632489875424653,
+      "warm_median_s": 0.7427769375499338,
+      "mlx_peak_bytes": 10405006380,
+      "physical_after_bytes": 415696072,
+      "latent_sha256": "82d031d1050c1f8fc20208cc55f01f49e7d2a7d3d3012d46f4acb5db94eb9a8f"
+    },
+    {
+      "variant": "fp16_qk",
+      "load_s": 3.7513123331591487,
+      "precompute_s": 0.0,
+      "steps_s": [
+        2.6232070405967534,
+        1.6202147924341261,
+        0.9877381669357419,
+        0.9726704158820212
+      ],
+      "denoise_s": 6.203830415848643,
+      "denoise_including_precompute_s": 6.203830415848643,
+      "warm_median_s": 0.9802042914088815,
+      "mlx_peak_bytes": 10405137452,
+      "physical_after_bytes": 416498888,
+      "latent_sha256": "82d031d1050c1f8fc20208cc55f01f49e7d2a7d3d3012d46f4acb5db94eb9a8f"
+    },
+    {
+      "variant": "fp16_fixed",
+      "load_s": 1.29968091705814,
+      "precompute_s": 0.0,
+      "steps_s": [
+        5.252640457823873,
+        0.7834292920306325,
+        0.8004565830342472,
+        0.8282542922534049
+      ],
+      "denoise_s": 7.664780625142157,
+      "denoise_including_precompute_s": 7.664780625142157,
+      "warm_median_s": 0.814355437643826,
+      "mlx_peak_bytes": 10476342620,
+      "physical_after_bytes": 480920776,
+      "latent_sha256": "82d031d1050c1f8fc20208cc55f01f49e7d2a7d3d3012d46f4acb5db94eb9a8f"
+    }
+  ],
+  "results": {
+    "fp16_fixed": {
+      "load_s": 1.29968091705814,
+      "precompute_s": 0.0,
+      "steps_s": [
+        5.252640457823873,
+        0.7834292920306325,
+        0.8004565830342472,
+        0.8282542922534049
+      ],
+      "denoise_s": 7.664780625142157,
+      "denoise_including_precompute_s": 7.664780625142157,
+      "warm_median_s": 0.814355437643826,
+      "mlx_peak_bytes": 10476342620,
+      "physical_after_bytes": 480920776,
+      "latent_sha256": "82d031d1050c1f8fc20208cc55f01f49e7d2a7d3d3012d46f4acb5db94eb9a8f"
+    },
+    "fp16_qk": {
+      "load_s": 3.7513123331591487,
+      "precompute_s": 0.0,
+      "steps_s": [
+        2.6232070405967534,
+        1.6202147924341261,
+        0.9877381669357419,
+        0.9726704158820212
+      ],
+      "denoise_s": 6.203830415848643,
+      "denoise_including_precompute_s": 6.203830415848643,
+      "warm_median_s": 0.9802042914088815,
+      "mlx_peak_bytes": 10405137452,
+      "physical_after_bytes": 416498888,
+      "latent_sha256": "82d031d1050c1f8fc20208cc55f01f49e7d2a7d3d3012d46f4acb5db94eb9a8f"
+    }
+  },
+  "warm_median_by_variant": {
+    "fp16_fixed": 0.8057911875657737,
+    "fp16_qk": 0.8582193534821272
+  },
+  "comparisons": {
+    "fp16_qk": {
+      "reference": "fp16_fixed",
+      "latent": {
+        "mae": 0.0,
+        "rmse": 0.0,
+        "max_abs": 0.0
+      },
+      "pixels": {
+        "mae": 0.0,
+        "rmse": 0.0,
+        "max_abs": 0.0
+      }
+    }
+  },
+  "note": "Same seed and settings; warm medians exclude initial steps. Visual quality assessed separately."
+}

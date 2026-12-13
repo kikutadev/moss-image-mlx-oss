@@ -1,0 +1,37 @@
+{
+  "resident": false,
+  "layout": "control",
+  "depth": 4,
+  "tokens": [
+    4163,
+    4117
+  ],
+  "load_s": 0.07825666666030884,
+  "pack_s": 1.375097781419754e-06,
+  "reference": [
+    "7fb3a002225197d8613072dc86336e9b3e4cbacfad08f088c2e2e3df3a389a47",
+    "7eb75abf3c0cae37d973d3aaa70bdb7bbe0c65214454622a198a4868d5c4d5f0",
+    "b7aed3aac8696fc7ccc6d93e8ca6f9dcedd528cb6e1eb6b71153ffc01c5b37b8",
+    "c263194813574fb3c3b7e5c52bdb48ca03c58ac043b0f5b9a2f9e67c4278a0e5"
+  ],
+  "hashes": [
+    "7fb3a002225197d8613072dc86336e9b3e4cbacfad08f088c2e2e3df3a389a47",
+    "7eb75abf3c0cae37d973d3aaa70bdb7bbe0c65214454622a198a4868d5c4d5f0",
+    "b7aed3aac8696fc7ccc6d93e8ca6f9dcedd528cb6e1eb6b71153ffc01c5b37b8",
+    "c263194813574fb3c3b7e5c52bdb48ca03c58ac043b0f5b9a2f9e67c4278a0e5"
+  ],
+  "exact": true,
+  "samples_s": [
+    1.2429597079753876,
+    1.2381186657585204,
+    1.2373464172706008
+  ],
+  "median_s": 1.2381186657585204,
+  "sampled_physical_peak_bytes": 1399326520,
+  "peak_mlx_bytes": 10921639620,
+  "mlx": "0.32.5",
+  "command_buffer": {
+    "MLX_MAX_OPS_PER_BUFFER": "4",
+    "MLX_MAX_MB_PER_BUFFER": "16"
+  }
+}

@@ -1,0 +1,45 @@
+engine: moss-image-mlx/moss_image_mlx/__init__.py
+Resuming after 7 exact Euler steps
+step 8/50: 23.616s, elapsed 23.616s
+step 9/50: 22.807s, elapsed 46.423s
+step 10/50: 22.788s, elapsed 69.211s
+step 11/50: 22.792s, elapsed 92.003s
+step 12/50: 22.857s, elapsed 114.859s
+step 13/50: 22.779s, elapsed 137.638s
+step 14/50: 25.895s, elapsed 163.534s
+step 15/50: 27.606s, elapsed 191.140s
+step 16/50: 26.882s, elapsed 218.021s
+step 17/50: 25.738s, elapsed 243.759s
+step 18/50: 23.371s, elapsed 267.130s
+step 19/50: 22.895s, elapsed 290.025s
+step 20/50: 22.901s, elapsed 312.926s
+step 21/50: 22.729s, elapsed 335.655s
+step 22/50: 23.572s, elapsed 359.226s
+Traceback (most recent call last):
+  File "moss-image-mlx/research/bench_full.py", line 144, in <module>
+    if __name__=="__main__":main()
+                            ^^^^^^
+  File "moss-image-mlx/research/bench_full.py", line 120, in main
+    out=resume_sample(m,req,pos,neg,z,reuse=opt,start=resume_count,completed=completed)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "moss-image-mlx/research/stock_resume.py", line 34, in sample
+    mx.eval(z)
+RuntimeError: [METAL] Command buffer execution failed: Impacting Interactivity (0000000e:kIOGPUCommandBufferCallbackErrorImpactingInteractivity).
+      391.84 real         5.19 user        22.44 sys
+          9859760128  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+             1680746  page reclaims
+                 216  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+                3309  voluntary context switches
+              211462  involuntary context switches
+        116475606273  instructions retired
+         80309476272  cycles elapsed
+         16372134128  peak memory footprint

@@ -1,0 +1,1007 @@
+{
+  "width": 256,
+  "height": 256,
+  "prompt": "A vintage bookstore poster. Large text at top reads \"HELLO WORLD\". A small red book below.",
+  "negative": "",
+  "seed": 42,
+  "steps": 50,
+  "teacher": true,
+  "policy": "linear",
+  "threshold": 0.12,
+  "interval": 3,
+  "branch_calls": [
+    50,
+    50
+  ],
+  "block_evaluations": 4150,
+  "accepted": 23,
+  "attempted": 23,
+  "encode_s": 4.4763364577665925,
+  "denoise_s": 49.393384418450296,
+  "total_s": 54.55558120785281,
+  "sampled_physical_peak_bytes": 1388922656,
+  "peak_mlx_bytes": 10268089342,
+  "rgb_mae": 0.0,
+  "rgb_psnr_db": null,
+  "pixel_sha256": "c3ec11ec9d344598ddef4bbae452c9451b37872bdf7966194413fa7e85870ae1",
+  "latent_sha256": "bc01b23dc31b2ffcb12f89ecb1bc9c134fe43db0d09622997a9428f53f31287d",
+  "reference_pixel_sha256": "c3ec11ec9d344598ddef4bbae452c9451b37872bdf7966194413fa7e85870ae1",
+  "reference_latent_sha256": "bc01b23dc31b2ffcb12f89ecb1bc9c134fe43db0d09622997a9428f53f31287d",
+  "records": [
+    {
+      "step": 0,
+      "attempted": false,
+      "accepted": false,
+      "conditional_proxy": null,
+      "audit": {},
+      "elapsed_s": 6.415219415910542
+    },
+    {
+      "step": 1,
+      "attempted": false,
+      "accepted": false,
+      "conditional_proxy": null,
+      "audit": {},
+      "elapsed_s": 0.9636567500419915
+    },
+    {
+      "step": 2,
+      "attempted": false,
+      "accepted": false,
+      "conditional_proxy": null,
+      "audit": {},
+      "elapsed_s": 0.8705911249853671
+    },
+    {
+      "step": 3,
+      "attempted": false,
+      "accepted": false,
+      "conditional_proxy": null,
+      "audit": {},
+      "elapsed_s": 0.8704427080228925
+    },
+    {
+      "step": 4,
+      "attempted": false,
+      "accepted": false,
+      "conditional_proxy": null,
+      "audit": {},
+      "elapsed_s": 0.8701877500861883
+    },
+    {
+      "step": 5,
+      "attempted": false,
+      "accepted": false,
+      "conditional_proxy": null,
+      "audit": {},
+      "elapsed_s": 0.8699392499402165
+    },
+    {
+      "step": 6,
+      "attempted": false,
+      "accepted": false,
+      "conditional_proxy": null,
+      "audit": {},
+      "elapsed_s": 0.8700177911669016
+    },
+    {
+      "step": 7,
+      "attempted": false,
+      "accepted": false,
+      "conditional_proxy": null,
+      "audit": {},
+      "elapsed_s": 0.8698653341270983
+    },
+    {
+      "step": 8,
+      "attempted": true,
+      "accepted": true,
+      "conditional_proxy": 0.03668636083602905,
+      "audit": {
+        "hold": {
+          "guided_rms": 0.07245529443025589,
+          "delta_rms": 0.16893699765205383,
+          "patch_max": 0.10423249751329422,
+          "update_rms": 0.0005873991176486015
+        },
+        "linear": {
+          "guided_rms": 0.06800819933414459,
+          "delta_rms": 0.1585681438446045,
+          "patch_max": 0.08737556636333466,
+          "update_rms": 0.0005513462820090353
+        },
+        "token": {
+          "guided_rms": 0.05841860547661781,
+          "delta_rms": 0.13620899617671967,
+          "patch_max": 0.08246644586324692,
+          "update_rms": 0.0004736029077321291
+        },
+        "negative_linear": {
+          "guided_rms": 0.10201229900121689,
+          "delta_rms": 0.1585681438446045,
+          "patch_max": 0.13106335699558258,
+          "update_rms": 0.0008270194521173835
+        }
+      },
+      "elapsed_s": 0.952423166949302
+    },
+    {
+      "step": 9,
+      "attempted": false,
+      "accepted": false,
+      "conditional_proxy": null,
+      "audit": {},
+      "elapsed_s": 0.8796816668473184
+    },
+    {
+      "step": 10,
+      "attempted": true,
+      "accepted": true,
+      "conditional_proxy": 0.040075235068798065,
+      "audit": {
+        "hold": {
+          "guided_rms": 0.11418242752552032,
+          "delta_rms": 0.25469204783439636,
+          "patch_max": 0.15449784696102142,
+          "update_rms": 0.0009899403667077422
+        },
+        "linear": {
+          "guided_rms": 0.09071413427591324,
+          "delta_rms": 0.20234434306621552,
+          "patch_max": 0.11799128353595734,
+          "update_rms": 0.0007864746148698032
+        },
+        "token": {
+          "guided_rms": 0.0883212462067604,
+          "delta_rms": 0.19700683653354645,
+          "patch_max": 0.11577088385820389,
+          "update_rms": 0.0007657287060283124
+        },
+        "negative_linear": {
+          "guided_rms": 0.13607120513916016,
+          "delta_rms": 0.20234434306621552,
+          "patch_max": 0.1769869178533554,
+          "update_rms": 0.0011797118932008743
+        }
+      },
+      "elapsed_s": 0.8816598751582205
+    },
+    {
+      "step": 11,
+      "attempted": true,
+      "accepted": true,
+      "conditional_proxy": 0.08232545852661133,
+      "audit": {
+        "hold": {
+          "guided_rms": 0.22231681644916534,
+          "delta_rms": 0.5064907670021057,
+          "patch_max": 0.27258211374282837,
+          "update_rms": 0.0022266472224146128
+        },
+        "linear": {
+          "guided_rms": 0.2284269779920578,
+          "delta_rms": 0.5204111933708191,
+          "patch_max": 0.2956545650959015,
+          "update_rms": 0.002287844428792596
+        },
+        "token": {
+          "guided_rms": 0.20651723444461823,
+          "delta_rms": 0.4704955518245697,
+          "patch_max": 0.2546677589416504,
+          "update_rms": 0.0020684043411165476
+        },
+        "negative_linear": {
+          "guided_rms": 0.3426404893398285,
+          "delta_rms": 0.5204111933708191,
+          "patch_max": 0.4434818625450134,
+          "update_rms": 0.0034317667596042156
+        }
+      },
+      "elapsed_s": 0.8713289173319936
+    },
+    {
+      "step": 12,
+      "attempted": false,
+      "accepted": false,
+      "conditional_proxy": null,
+      "audit": {},
+      "elapsed_s": 0.8691343748942018
+    },
+    {
+      "step": 13,
+      "attempted": true,
+      "accepted": true,
+      "conditional_proxy": 0.040783341974020004,
+      "audit": {
+        "hold": {
+          "guided_rms": 0.10765999555587769,
+          "delta_rms": 0.2463051825761795,
+          "patch_max": 0.14425407350063324,
+          "update_rms": 0.001106940326280892
+        },
+        "linear": {
+          "guided_rms": 0.10452727228403091,
+          "delta_rms": 0.23913811147212982,
+          "patch_max": 0.1486845165491104,
+          "update_rms": 0.001074730302207172
+        },
+        "token": {
+          "guided_rms": 0.0946183055639267,
+          "delta_rms": 0.21646833419799805,
+          "patch_max": 0.13544410467147827,
+          "update_rms": 0.0009728481527417898
+        },
+        "negative_linear": {
+          "guided_rms": 0.15679091215133667,
+          "delta_rms": 0.23913811147212982,
+          "patch_max": 0.22302675247192383,
+          "update_rms": 0.001612095395103097
+        }
+      },
+      "elapsed_s": 0.881844833958894
+    },
+    {
+      "step": 14,
+      "attempted": true,
+      "accepted": true,
+      "conditional_proxy": 0.09800916165113449,
+      "audit": {
+        "hold": {
+          "guided_rms": 0.21557548642158508,
+          "delta_rms": 0.4833466708660126,
+          "patch_max": 0.27670615911483765,
+          "update_rms": 0.002267770003527403
+        },
+        "linear": {
+          "guided_rms": 0.24140498042106628,
+          "delta_rms": 0.5412595868110657,
+          "patch_max": 0.3365694582462311,
+          "update_rms": 0.002539485925808549
+        },
+        "token": {
+          "guided_rms": 0.20601823925971985,
+          "delta_rms": 0.4619182050228119,
+          "patch_max": 0.26769086718559265,
+          "update_rms": 0.0021672314032912254
+        },
+        "negative_linear": {
+          "guided_rms": 0.36210745573043823,
+          "delta_rms": 0.5412595868110657,
+          "patch_max": 0.504854142665863,
+          "update_rms": 0.0038092290051281452
+        }
+      },
+      "elapsed_s": 0.8718895833007991
+    },
+    {
+      "step": 15,
+      "attempted": false,
+      "accepted": false,
+      "conditional_proxy": null,
+      "audit": {},
+      "elapsed_s": 0.8689277917146683
+    },
+    {
+      "step": 16,
+      "attempted": true,
+      "accepted": true,
+      "conditional_proxy": 0.045966409146785736,
+      "audit": {
+        "hold": {
+          "guided_rms": 0.10905291885137558,
+          "delta_rms": 0.25313299894332886,
+          "patch_max": 0.14746367931365967,
+          "update_rms": 0.0011555510573089123
+        },
+        "linear": {
+          "guided_rms": 0.13155411183834076,
+          "delta_rms": 0.30536264181137085,
+          "patch_max": 0.18552599847316742,
+          "update_rms": 0.0013939790660515428
+        },
+        "token": {
+          "guided_rms": 0.11071261018514633,
+          "delta_rms": 0.25698548555374146,
+          "patch_max": 0.15357455611228943,
+          "update_rms": 0.0011731375707313418
+        },
+        "negative_linear": {
+          "guided_rms": 0.19733116030693054,
+          "delta_rms": 0.30536264181137085,
+          "patch_max": 0.27828899025917053,
+          "update_rms": 0.0020909684244543314
+        }
+      },
+      "elapsed_s": 0.8813293329440057
+    },
+    {
+      "step": 17,
+      "attempted": true,
+      "accepted": true,
+      "conditional_proxy": 0.08901363611221313,
+      "audit": {
+        "hold": {
+          "guided_rms": 0.33010411262512207,
+          "delta_rms": 0.9975771903991699,
+          "patch_max": 0.5323509573936462,
+          "update_rms": 0.0036271836142987013
+        },
+        "linear": {
+          "guided_rms": 0.4480535089969635,
+          "delta_rms": 1.3540210723876953,
+          "patch_max": 0.6959805488586426,
+          "update_rms": 0.004923210944980383
+        },
+        "token": {
+          "guided_rms": 0.3785586357116699,
+          "delta_rms": 1.1440069675445557,
+          "patch_max": 0.5842319130897522,
+          "update_rms": 0.004159601870924234
+        },
+        "negative_linear": {
+          "guided_rms": 0.6720802783966064,
+          "delta_rms": 1.3540210723876953,
+          "patch_max": 1.0439708232879639,
+          "update_rms": 0.007384816650301218
+        }
+      },
+      "elapsed_s": 0.8725157501176
+    },
+    {
+      "step": 18,
+      "attempted": false,
+      "accepted": false,
+      "conditional_proxy": null,
+      "audit": {},
+      "elapsed_s": 0.8697440000250936
+    },
+    {
+      "step": 19,
+      "attempted": true,
+      "accepted": true,
+      "conditional_proxy": 0.04224054142832756,
+      "audit": {
+        "hold": {
+          "guided_rms": 0.17110450565814972,
+          "delta_rms": 0.8532518148422241,
+          "patch_max": 0.32221341133117676,
+          "update_rms": 0.0016945201205089688
+        },
+        "linear": {
+          "guided_rms": 0.23586376011371613,
+          "delta_rms": 1.1761887073516846,
+          "patch_max": 0.33563926815986633,
+          "update_rms": 0.002335858531296253
+        },
+        "token": {
+          "guided_rms": 0.18897923827171326,
+          "delta_rms": 0.9423882961273193,
+          "patch_max": 0.3233582079410553,
+          "update_rms": 0.001871541142463684
+        },
+        "negative_linear": {
+          "guided_rms": 0.3537956476211548,
+          "delta_rms": 1.1761887073516846,
+          "patch_max": 0.5034589171409607,
+          "update_rms": 0.0035037880297750235
+        }
+      },
+      "elapsed_s": 0.882430458907038
+    },
+    {
+      "step": 20,
+      "attempted": true,
+      "accepted": true,
+      "conditional_proxy": 0.07747580111026764,
+      "audit": {
+        "hold": {
+          "guided_rms": 0.22827143967151642,
+          "delta_rms": 1.0262316465377808,
+          "patch_max": 0.39617791771888733,
+          "update_rms": 0.002556079300120473
+        },
+        "linear": {
+          "guided_rms": 0.39845529198646545,
+          "delta_rms": 1.7913211584091187,
+          "patch_max": 0.494299978017807,
+          "update_rms": 0.004461720585823059
+        },
+        "token": {
+          "guided_rms": 0.2871657609939575,
+          "delta_rms": 1.2910009622573853,
+          "patch_max": 0.4133062958717346,
+          "update_rms": 0.0032155513763427734
+        },
+        "negative_linear": {
+          "guided_rms": 0.5976828932762146,
+          "delta_rms": 1.7913211584091187,
+          "patch_max": 0.7414499521255493,
+          "update_rms": 0.006692580878734589
+        }
+      },
+      "elapsed_s": 0.8722946252673864
+    },
+    {
+      "step": 21,
+      "attempted": false,
+      "accepted": false,
+      "conditional_proxy": null,
+      "audit": {},
+      "elapsed_s": 0.8696840410120785
+    },
+    {
+      "step": 22,
+      "attempted": true,
+      "accepted": true,
+      "conditional_proxy": 0.03457384929060936,
+      "audit": {
+        "hold": {
+          "guided_rms": 0.07909611612558365,
+          "delta_rms": 0.37566256523132324,
+          "patch_max": 0.10644989460706711,
+          "update_rms": 0.0009820758132264018
+        },
+        "linear": {
+          "guided_rms": 0.1299935281276703,
+          "delta_rms": 0.6173969507217407,
+          "patch_max": 0.18326066434383392,
+          "update_rms": 0.0016140297520905733
+        },
+        "token": {
+          "guided_rms": 0.10967673361301422,
+          "delta_rms": 0.5209035277366638,
+          "patch_max": 0.1336432248353958,
+          "update_rms": 0.0013617718359455466
+        },
+        "negative_linear": {
+          "guided_rms": 0.19499029219150543,
+          "delta_rms": 0.6173969507217407,
+          "patch_max": 0.2748909890651703,
+          "update_rms": 0.002421044744551182
+        }
+      },
+      "elapsed_s": 0.8825546246953309
+    },
+    {
+      "step": 23,
+      "attempted": true,
+      "accepted": true,
+      "conditional_proxy": 0.0602169968187809,
+      "audit": {
+        "hold": {
+          "guided_rms": 0.15817052125930786,
+          "delta_rms": 0.9840594530105591,
+          "patch_max": 0.20320680737495422,
+          "update_rms": 0.0021270564757287502
+        },
+        "linear": {
+          "guided_rms": 0.2996799647808075,
+          "delta_rms": 1.864461898803711,
+          "patch_max": 0.3943864405155182,
+          "update_rms": 0.0040300567634403706
+        },
+        "token": {
+          "guided_rms": 0.24526110291481018,
+          "delta_rms": 1.5258944034576416,
+          "patch_max": 0.31716611981391907,
+          "update_rms": 0.003298239316791296
+        },
+        "negative_linear": {
+          "guided_rms": 0.44951993227005005,
+          "delta_rms": 1.864461898803711,
+          "patch_max": 0.5915796756744385,
+          "update_rms": 0.006045084912329912
+        }
+      },
+      "elapsed_s": 0.8733747499063611
+    },
+    {
+      "step": 24,
+      "attempted": false,
+      "accepted": false,
+      "conditional_proxy": null,
+      "audit": {},
+      "elapsed_s": 0.8700508750043809
+    },
+    {
+      "step": 25,
+      "attempted": true,
+      "accepted": true,
+      "conditional_proxy": 0.033899419009685516,
+      "audit": {
+        "hold": {
+          "guided_rms": 0.08620802313089371,
+          "delta_rms": 0.5166290998458862,
+          "patch_max": 0.10973501205444336,
+          "update_rms": 0.0012691852170974016
+        },
+        "linear": {
+          "guided_rms": 0.12009671330451965,
+          "delta_rms": 0.7197179198265076,
+          "patch_max": 0.14436109364032745,
+          "update_rms": 0.0017681068275123835
+        },
+        "token": {
+          "guided_rms": 0.10255350917577744,
+          "delta_rms": 0.6145846843719482,
+          "patch_max": 0.1223704144358635,
+          "update_rms": 0.0015098296571522951
+        },
+        "negative_linear": {
+          "guided_rms": 0.18014506995677948,
+          "delta_rms": 0.7197179198265076,
+          "patch_max": 0.21654163300991058,
+          "update_rms": 0.0026521601248532534
+        }
+      },
+      "elapsed_s": 0.8822611249051988
+    },
+    {
+      "step": 26,
+      "attempted": true,
+      "accepted": true,
+      "conditional_proxy": 0.06461896002292633,
+      "audit": {
+        "hold": {
+          "guided_rms": 0.09899227321147919,
+          "delta_rms": 0.6805757880210876,
+          "patch_max": 0.1369096040725708,
+          "update_rms": 0.001443145563825965
+        },
+        "linear": {
+          "guided_rms": 0.15975429117679596,
+          "delta_rms": 1.09831702709198,
+          "patch_max": 0.19583730399608612,
+          "update_rms": 0.002328956499695778
+        },
+        "token": {
+          "guided_rms": 0.1158241555094719,
+          "delta_rms": 0.7962956428527832,
+          "patch_max": 0.13915126025676727,
+          "update_rms": 0.0016885268269106746
+        },
+        "negative_linear": {
+          "guided_rms": 0.23963144421577454,
+          "delta_rms": 1.09831702709198,
+          "patch_max": 0.2937559485435486,
+          "update_rms": 0.003493434749543667
+        }
+      },
+      "elapsed_s": 0.8718777499161661
+    },
+    {
+      "step": 27,
+      "attempted": false,
+      "accepted": false,
+      "conditional_proxy": null,
+      "audit": {},
+      "elapsed_s": 0.8699760832823813
+    },
+    {
+      "step": 28,
+      "attempted": true,
+      "accepted": true,
+      "conditional_proxy": 0.030262790620326996,
+      "audit": {
+        "hold": {
+          "guided_rms": 0.06216513738036156,
+          "delta_rms": 0.43201756477355957,
+          "patch_max": 0.09660080075263977,
+          "update_rms": 0.0010626978473737836
+        },
+        "linear": {
+          "guided_rms": 0.07728379964828491,
+          "delta_rms": 0.5370849370956421,
+          "patch_max": 0.09348273277282715,
+          "update_rms": 0.001321147778071463
+        },
+        "token": {
+          "guided_rms": 0.06566613167524338,
+          "delta_rms": 0.456347793340683,
+          "patch_max": 0.08564357459545135,
+          "update_rms": 0.0011225464986637235
+        },
+        "negative_linear": {
+          "guided_rms": 0.11592570692300797,
+          "delta_rms": 0.5370849370956421,
+          "patch_max": 0.14022408425807953,
+          "update_rms": 0.001981721492484212
+        }
+      },
+      "elapsed_s": 0.8822413343004882
+    },
+    {
+      "step": 29,
+      "attempted": true,
+      "accepted": true,
+      "conditional_proxy": 0.055653709918260574,
+      "audit": {
+        "hold": {
+          "guided_rms": 0.09299830347299576,
+          "delta_rms": 0.6706956624984741,
+          "patch_max": 0.15091323852539062,
+          "update_rms": 0.0017019134247675538
+        },
+        "linear": {
+          "guided_rms": 0.1362685263156891,
+          "delta_rms": 0.9827566742897034,
+          "patch_max": 0.18542957305908203,
+          "update_rms": 0.0024937791749835014
+        },
+        "token": {
+          "guided_rms": 0.1045067086815834,
+          "delta_rms": 0.7536932826042175,
+          "patch_max": 0.14466801285743713,
+          "update_rms": 0.0019125227117910981
+        },
+        "negative_linear": {
+          "guided_rms": 0.20440278947353363,
+          "delta_rms": 0.9827566742897034,
+          "patch_max": 0.27814432978630066,
+          "update_rms": 0.003740668762475252
+        }
+      },
+      "elapsed_s": 0.8716634586453438
+    },
+    {
+      "step": 30,
+      "attempted": false,
+      "accepted": false,
+      "conditional_proxy": null,
+      "audit": {},
+      "elapsed_s": 0.8702639159746468
+    },
+    {
+      "step": 31,
+      "attempted": true,
+      "accepted": true,
+      "conditional_proxy": 0.026708494871854782,
+      "audit": {
+        "hold": {
+          "guided_rms": 0.05657650902867317,
+          "delta_rms": 0.4075324535369873,
+          "patch_max": 0.07155804336071014,
+          "update_rms": 0.0011705674696713686
+        },
+        "linear": {
+          "guided_rms": 0.07043994963169098,
+          "delta_rms": 0.5073937177658081,
+          "patch_max": 0.0991564616560936,
+          "update_rms": 0.0014574019005522132
+        },
+        "token": {
+          "guided_rms": 0.06222504749894142,
+          "delta_rms": 0.4482201039791107,
+          "patch_max": 0.0843518003821373,
+          "update_rms": 0.001287435763515532
+        },
+        "negative_linear": {
+          "guided_rms": 0.10565992444753647,
+          "delta_rms": 0.5073937177658081,
+          "patch_max": 0.1487347036600113,
+          "update_rms": 0.0021861030254513025
+        }
+      },
+      "elapsed_s": 0.8816011669114232
+    },
+    {
+      "step": 32,
+      "attempted": true,
+      "accepted": true,
+      "conditional_proxy": 0.048394255340099335,
+      "audit": {
+        "hold": {
+          "guided_rms": 0.07960375398397446,
+          "delta_rms": 0.580102801322937,
+          "patch_max": 0.10925549268722534,
+          "update_rms": 0.0017479066736996174
+        },
+        "linear": {
+          "guided_rms": 0.12171964347362518,
+          "delta_rms": 0.8870173096656799,
+          "patch_max": 0.20357143878936768,
+          "update_rms": 0.002672669943422079
+        },
+        "token": {
+          "guided_rms": 0.0984543189406395,
+          "delta_rms": 0.7174740433692932,
+          "patch_max": 0.14768004417419434,
+          "update_rms": 0.002161819487810135
+        },
+        "negative_linear": {
+          "guided_rms": 0.18257945775985718,
+          "delta_rms": 0.8870173096656799,
+          "patch_max": 0.3053571581840515,
+          "update_rms": 0.004009004682302475
+        }
+      },
+      "elapsed_s": 0.8717366657219827
+    },
+    {
+      "step": 33,
+      "attempted": false,
+      "accepted": false,
+      "conditional_proxy": null,
+      "audit": {},
+      "elapsed_s": 0.8699674592353404
+    },
+    {
+      "step": 34,
+      "attempted": true,
+      "accepted": true,
+      "conditional_proxy": 0.028978262096643448,
+      "audit": {
+        "hold": {
+          "guided_rms": 0.05887053534388542,
+          "delta_rms": 0.43802887201309204,
+          "patch_max": 0.08162011951208115,
+          "update_rms": 0.0014988825423642993
+        },
+        "linear": {
+          "guided_rms": 0.0691925585269928,
+          "delta_rms": 0.5148304104804993,
+          "patch_max": 0.09974811226129532,
+          "update_rms": 0.0017616880359128118
+        },
+        "token": {
+          "guided_rms": 0.06541994959115982,
+          "delta_rms": 0.48676007986068726,
+          "patch_max": 0.09562370181083679,
+          "update_rms": 0.0016656348016113043
+        },
+        "negative_linear": {
+          "guided_rms": 0.1037888452410698,
+          "delta_rms": 0.5148304104804993,
+          "patch_max": 0.14962218701839447,
+          "update_rms": 0.002642532344907522
+        }
+      },
+      "elapsed_s": 0.8825287502259016
+    },
+    {
+      "step": 35,
+      "attempted": true,
+      "accepted": true,
+      "conditional_proxy": 0.04723314940929413,
+      "audit": {
+        "hold": {
+          "guided_rms": 0.07897487282752991,
+          "delta_rms": 0.6124997138977051,
+          "patch_max": 0.1149529367685318,
+          "update_rms": 0.0021992637775838375
+        },
+        "linear": {
+          "guided_rms": 0.11001038551330566,
+          "delta_rms": 0.8531995415687561,
+          "patch_max": 0.16807004809379578,
+          "update_rms": 0.0030635290313512087
+        },
+        "token": {
+          "guided_rms": 0.09705320000648499,
+          "delta_rms": 0.7527084946632385,
+          "patch_max": 0.1561003029346466,
+          "update_rms": 0.002702702535316348
+        },
+        "negative_linear": {
+          "guided_rms": 0.1650155782699585,
+          "delta_rms": 0.8531995415687561,
+          "patch_max": 0.25210508704185486,
+          "update_rms": 0.004595294129103422
+        }
+      },
+      "elapsed_s": 0.8736279159784317
+    },
+    {
+      "step": 36,
+      "attempted": false,
+      "accepted": false,
+      "conditional_proxy": null,
+      "audit": {},
+      "elapsed_s": 0.8707388751208782
+    },
+    {
+      "step": 37,
+      "attempted": true,
+      "accepted": true,
+      "conditional_proxy": 0.030814839527010918,
+      "audit": {
+        "hold": {
+          "guided_rms": 0.06261305510997772,
+          "delta_rms": 0.4915298819541931,
+          "patch_max": 0.07084359973669052,
+          "update_rms": 0.001954671461135149
+        },
+        "linear": {
+          "guided_rms": 0.07396989315748215,
+          "delta_rms": 0.580684244632721,
+          "patch_max": 0.08564817160367966,
+          "update_rms": 0.0023092124611139297
+        },
+        "token": {
+          "guided_rms": 0.06920033693313599,
+          "delta_rms": 0.5432419180870056,
+          "patch_max": 0.07806344330310822,
+          "update_rms": 0.0021603151690214872
+        },
+        "negative_linear": {
+          "guided_rms": 0.11095483601093292,
+          "delta_rms": 0.580684244632721,
+          "patch_max": 0.12847226858139038,
+          "update_rms": 0.0034638189245015383
+        }
+      },
+      "elapsed_s": 0.8826969577930868
+    },
+    {
+      "step": 38,
+      "attempted": true,
+      "accepted": true,
+      "conditional_proxy": 0.051832761615514755,
+      "audit": {
+        "hold": {
+          "guided_rms": 0.08853116631507874,
+          "delta_rms": 0.7196264266967773,
+          "patch_max": 0.12023381888866425,
+          "update_rms": 0.003060220740735531
+        },
+        "linear": {
+          "guided_rms": 0.11985726654529572,
+          "delta_rms": 0.9742610454559326,
+          "patch_max": 0.16146503388881683,
+          "update_rms": 0.004143057391047478
+        },
+        "token": {
+          "guided_rms": 0.10492940247058868,
+          "delta_rms": 0.8529197573661804,
+          "patch_max": 0.13778254389762878,
+          "update_rms": 0.003627052064985037
+        },
+        "negative_linear": {
+          "guided_rms": 0.17978589236736298,
+          "delta_rms": 0.9742610454559326,
+          "patch_max": 0.24219754338264465,
+          "update_rms": 0.006214586086571217
+        }
+      },
+      "elapsed_s": 0.8726824168115854
+    },
+    {
+      "step": 39,
+      "attempted": false,
+      "accepted": false,
+      "conditional_proxy": null,
+      "audit": {},
+      "elapsed_s": 0.8702596249058843
+    },
+    {
+      "step": 40,
+      "attempted": true,
+      "accepted": true,
+      "conditional_proxy": 0.038882575929164886,
+      "audit": {
+        "hold": {
+          "guided_rms": 0.08308622986078262,
+          "delta_rms": 0.6760699152946472,
+          "patch_max": 0.11231130361557007,
+          "update_rms": 0.0034150280989706516
+        },
+        "linear": {
+          "guided_rms": 0.10001124441623688,
+          "delta_rms": 0.8137881755828857,
+          "patch_max": 0.1316930055618286,
+          "update_rms": 0.004110683687031269
+        },
+        "token": {
+          "guided_rms": 0.09380590915679932,
+          "delta_rms": 0.7632956504821777,
+          "patch_max": 0.126072496175766,
+          "update_rms": 0.003855630988255143
+        },
+        "negative_linear": {
+          "guided_rms": 0.15001685917377472,
+          "delta_rms": 0.8137881755828857,
+          "patch_max": 0.19753949344158173,
+          "update_rms": 0.006166025530546904
+        }
+      },
+      "elapsed_s": 0.882303792051971
+    },
+    {
+      "step": 41,
+      "attempted": true,
+      "accepted": true,
+      "conditional_proxy": 0.06570590287446976,
+      "audit": {
+        "hold": {
+          "guided_rms": 0.10774540901184082,
+          "delta_rms": 0.8467383980751038,
+          "patch_max": 0.14999890327453613,
+          "update_rms": 0.00476396270096302
+        },
+        "linear": {
+          "guided_rms": 0.15207268297672272,
+          "delta_rms": 1.195092797279358,
+          "patch_max": 0.21095287799835205,
+          "update_rms": 0.006723892409354448
+        },
+        "token": {
+          "guided_rms": 0.13646531105041504,
+          "delta_rms": 1.0724393129348755,
+          "patch_max": 0.18673396110534668,
+          "update_rms": 0.006033813115209341
+        },
+        "negative_linear": {
+          "guided_rms": 0.22810900211334229,
+          "delta_rms": 1.195092797279358,
+          "patch_max": 0.31642934679985046,
+          "update_rms": 0.010085838846862316
+        }
+      },
+      "elapsed_s": 0.8734216247685254
+    },
+    {
+      "step": 42,
+      "attempted": false,
+      "accepted": false,
+      "conditional_proxy": null,
+      "audit": {},
+      "elapsed_s": 0.8710399582050741
+    },
+    {
+      "step": 43,
+      "attempted": false,
+      "accepted": false,
+      "conditional_proxy": null,
+      "audit": {},
+      "elapsed_s": 0.8700717501342297
+    },
+    {
+      "step": 44,
+      "attempted": false,
+      "accepted": false,
+      "conditional_proxy": null,
+      "audit": {},
+      "elapsed_s": 0.8698687911964953
+    },
+    {
+      "step": 45,
+      "attempted": false,
+      "accepted": false,
+      "conditional_proxy": null,
+      "audit": {},
+      "elapsed_s": 0.87026158394292
+    },
+    {
+      "step": 46,
+      "attempted": false,
+      "accepted": false,
+      "conditional_proxy": null,
+      "audit": {},
+      "elapsed_s": 0.8703755000606179
+    },
+    {
+      "step": 47,
+      "attempted": false,
+      "accepted": false,
+      "conditional_proxy": null,
+      "audit": {},
+      "elapsed_s": 0.8706255001015961
+    },
+    {
+      "step": 48,
+      "attempted": false,
+      "accepted": false,
+      "conditional_proxy": null,
+      "audit": {},
+      "elapsed_s": 0.8705262918956578
+    },
+    {
+      "step": 49,
+      "attempted": false,
+      "accepted": false,
+      "conditional_proxy": null,
+      "audit": {},
+      "elapsed_s": 0.869977334048599
+    }
+  ]
+}

@@ -135,29 +135,27 @@ class OffsetRMSNorm(nn.Module):
         return mx.fast.rms_norm(x.astype(mx.float32), self.weight, self.eps).astype(x.dtype)
 
 
+def _use_reference_layer(layer, args: TextModelArgs):
+    """Keep the original parameter layout and transformers rounding points."""
+    layer.mlp.__class__ = ReferenceMLP
+    if layer.is_linear:
+        layer.linear_attn.__class__ = ReferenceGatedDeltaNet
+    else:
+        attn = layer.self_attn
+        attn.__class__ = ReferenceAttention
+        attn.rot_dim = int(attn.head_dim * args.partial_rotary_factor)
+        attn.rope_theta = float(args.rope_theta)
+        attn.q_norm = OffsetRMSNorm(attn.q_norm.weight.shape[0], args.rms_norm_eps)
+        attn.k_norm = OffsetRMSNorm(attn.k_norm.weight.shape[0], args.rms_norm_eps)
+    layer.input_layernorm = OffsetRMSNorm(layer.input_layernorm.weight.shape[0], args.rms_norm_eps)
+    layer.post_attention_layernorm = OffsetRMSNorm(layer.post_attention_layernorm.weight.shape[0], args.rms_norm_eps)
+
+
 def _use_reference_layers(model: Qwen3_5TextModel, args: TextModelArgs):
-    """Swap mlx-lm's fused layers for transformers-faithful ones (same parameters, different rounding points)."""
+    """Swap mlx-lm's fused layers for transformers-faithful ones."""
     for layer in model.layers:
-        layer.mlp.__class__ = ReferenceMLP
-        if layer.is_linear:
-            layer.linear_attn.__class__ = ReferenceGatedDeltaNet
-        else:
-            attn = layer.self_attn
-            attn.__class__ = ReferenceAttention
-            attn.rot_dim = int(attn.head_dim * args.partial_rotary_factor)
-            attn.rope_theta = float(args.rope_theta)
-    _replace_offset_norms(model, args.rms_norm_eps)
-
-
-def _replace_offset_norms(model: Qwen3_5TextModel, eps: float):
-    for layer in model.layers:
-        layer.input_layernorm = OffsetRMSNorm(layer.input_layernorm.weight.shape[0], eps)
-        layer.post_attention_layernorm = OffsetRMSNorm(layer.post_attention_layernorm.weight.shape[0], eps)
-        if not layer.is_linear:
-            attn = layer.self_attn
-            attn.q_norm = OffsetRMSNorm(attn.q_norm.weight.shape[0], eps)
-            attn.k_norm = OffsetRMSNorm(attn.k_norm.weight.shape[0], eps)
-    model.norm = OffsetRMSNorm(model.norm.weight.shape[0], eps)
+        _use_reference_layer(layer, args)
+    model.norm = OffsetRMSNorm(model.norm.weight.shape[0], args.rms_norm_eps)
 
 
 OFFSET_SUFFIXES = (".input_layernorm.weight", ".post_attention_layernorm.weight", ".q_norm.weight", ".k_norm.weight")

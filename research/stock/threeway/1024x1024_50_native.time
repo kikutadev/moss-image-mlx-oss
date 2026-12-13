@@ -1,0 +1,37 @@
+engine: moss-image-mlx/moss_image_mlx/__init__.py
+step 1/50: 24.555s, elapsed 24.555s
+step 2/50: 16.856s, elapsed 41.412s
+step 3/50: 18.132s, elapsed 59.544s
+step 4/50: 17.974s, elapsed 77.517s
+Swift/ErrorType.swift:254: Fatal error: Error raised at top level: Error Domain=MTLCommandBufferErrorDomain Code=1 "Impacting Interactivity (0000000e:kIOGPUCommandBufferCallbackErrorImpactingInteractivity)" UserInfo={NSLocalizedDescription=Impacting Interactivity (0000000e:kIOGPUCommandBufferCallbackErrorImpactingInteractivity), NSUnderlyingError=0x7796c20cf0 {Error Domain=IOGPUCommandQueueErrorDomain Code=14 "(null)"}}
+Traceback (most recent call last):
+  File "moss-image-mlx/research/bench_full.py", line 115, in <module>
+    if __name__=="__main__":main()
+                            ^^^^^^
+  File "moss-image-mlx/research/bench_full.py", line 95, in main
+    out=_sample(m,req,pos,neg,z,step,reuse_conditioning=opt)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "moss-image-mlx/moss_image_mlx/pipeline.py", line 148, in _sample
+    outputs = model.predict_branches(latents, float(t), branches, modulation)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "moss-image-mlx/moss_image_mlx/native_dit.py", line 62, in predict_branches
+    raise RuntimeError("Native DiT returned a truncated velocity")
+RuntimeError: Native DiT returned a truncated velocity
+       96.48 real         1.85 user         8.63 sys
+          1387446272  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+              191999  page reclaims
+              580795  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+                8793  voluntary context switches
+               34316  involuntary context switches
+         33898625484  instructions retired
+         16896170138  cycles elapsed
+          1407584104  peak memory footprint

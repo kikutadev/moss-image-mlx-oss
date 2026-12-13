@@ -1,0 +1,204 @@
+[
+  {
+    "seed": 42,
+    "pixel_sha256": "7e9ca4e563b17318d33e5571546c24bb15790f26ff6c78cc1e3fa94a753b56f4",
+    "exact": true,
+    "metadata": [
+      {
+        "schema_version": 2,
+        "parameters": {
+          "prompt": "A vintage poster with the title HELLO, a red ceramic vase on a blue table.",
+          "negative_prompt": "",
+          "width": 256,
+          "height": 256,
+          "steps": 4,
+          "guidance": 3.0,
+          "shift": 5.0,
+          "seed": 42,
+          "uncond_skip_layers": [
+            22
+          ],
+          "slg_layers": [],
+          "slg_scale": 0.0,
+          "slg_start": 0.0,
+          "slg_stop": 1.0,
+          "max_sequence_length": 4096,
+          "sigmas": [],
+          "step_guidance": [],
+          "step_lora": [],
+          "turbo": false,
+          "cfg": 3.0
+        },
+        "timings": {
+          "encode_s": 5.12,
+          "prompts_encoded": 2,
+          "denoise_s": 11.26,
+          "decode_s": 0.34,
+          "total_s": 16.73,
+          "prompt_tokens": 28,
+          "mlx_peak_memory_gb": 10.48
+        },
+        "precise": false,
+        "fused_metal": false,
+        "stream_text": true,
+        "stream_dit": false,
+        "map_dit": true,
+        "native_dit": false,
+        "token_attention": false,
+        "vae_cache_mib": 256,
+        "dit_dtype": "float16",
+        "dit_quant": "fp16",
+        "te_quant": "bf16",
+        "loras": []
+      },
+      {
+        "schema_version": 2,
+        "parameters": {
+          "prompt": "A vintage poster with the title HELLO, a red ceramic vase on a blue table.",
+          "negative_prompt": "",
+          "width": 256,
+          "height": 256,
+          "steps": 4,
+          "guidance": 3.0,
+          "shift": 5.0,
+          "seed": 42,
+          "uncond_skip_layers": [
+            22
+          ],
+          "slg_layers": [],
+          "slg_scale": 0.0,
+          "slg_start": 0.0,
+          "slg_stop": 1.0,
+          "max_sequence_length": 4096,
+          "sigmas": [],
+          "step_guidance": [],
+          "step_lora": [],
+          "turbo": false,
+          "cfg": 3.0
+        },
+        "timings": {
+          "encode_s": 4.93,
+          "prompts_encoded": 2,
+          "denoise_s": 13.23,
+          "decode_s": 0.3,
+          "total_s": 18.46,
+          "prompt_tokens": 28,
+          "mlx_peak_memory_gb": 10.4
+        },
+        "precise": false,
+        "fused_metal": true,
+        "stream_text": true,
+        "stream_dit": false,
+        "map_dit": true,
+        "native_dit": false,
+        "token_attention": false,
+        "vae_cache_mib": 256,
+        "dit_dtype": "float16",
+        "dit_quant": "fp16",
+        "te_quant": "bf16",
+        "loras": []
+      }
+    ]
+  },
+  {
+    "seed": 43,
+    "pixel_sha256": "6223621924f1414d71f77186a105574d7e6d79d49791a6ad4d40b1e0e58f6d17",
+    "exact": true,
+    "metadata": [
+      {
+        "schema_version": 2,
+        "parameters": {
+          "prompt": "A vintage poster with the title HELLO, a red ceramic vase on a blue table.",
+          "negative_prompt": "",
+          "width": 256,
+          "height": 256,
+          "steps": 4,
+          "guidance": 3.0,
+          "shift": 5.0,
+          "seed": 43,
+          "uncond_skip_layers": [
+            22
+          ],
+          "slg_layers": [],
+          "slg_scale": 0.0,
+          "slg_start": 0.0,
+          "slg_stop": 1.0,
+          "max_sequence_length": 4096,
+          "sigmas": [],
+          "step_guidance": [],
+          "step_lora": [],
+          "turbo": false,
+          "cfg": 3.0
+        },
+        "timings": {
+          "encode_s": 5.12,
+          "prompts_encoded": 2,
+          "denoise_s": 10.28,
+          "decode_s": 0.29,
+          "total_s": 27.31,
+          "prompt_tokens": 28,
+          "mlx_peak_memory_gb": 10.48
+        },
+        "precise": false,
+        "fused_metal": false,
+        "stream_text": true,
+        "stream_dit": false,
+        "map_dit": true,
+        "native_dit": false,
+        "token_attention": false,
+        "vae_cache_mib": 256,
+        "dit_dtype": "float16",
+        "dit_quant": "fp16",
+        "te_quant": "bf16",
+        "loras": []
+      },
+      {
+        "schema_version": 2,
+        "parameters": {
+          "prompt": "A vintage poster with the title HELLO, a red ceramic vase on a blue table.",
+          "negative_prompt": "",
+          "width": 256,
+          "height": 256,
+          "steps": 4,
+          "guidance": 3.0,
+          "shift": 5.0,
+          "seed": 43,
+          "uncond_skip_layers": [
+            22
+          ],
+          "slg_layers": [],
+          "slg_scale": 0.0,
+          "slg_start": 0.0,
+          "slg_stop": 1.0,
+          "max_sequence_length": 4096,
+          "sigmas": [],
+          "step_guidance": [],
+          "step_lora": [],
+          "turbo": false,
+          "cfg": 3.0
+        },
+        "timings": {
+          "encode_s": 4.93,
+          "prompts_encoded": 2,
+          "denoise_s": 11.17,
+          "decode_s": 0.27,
+          "total_s": 29.91,
+          "prompt_tokens": 28,
+          "mlx_peak_memory_gb": 10.41
+        },
+        "precise": false,
+        "fused_metal": true,
+        "stream_text": true,
+        "stream_dit": false,
+        "map_dit": true,
+        "native_dit": false,
+        "token_attention": false,
+        "vae_cache_mib": 256,
+        "dit_dtype": "float16",
+        "dit_quant": "fp16",
+        "te_quant": "bf16",
+        "loras": []
+      }
+    ]
+  }
+]

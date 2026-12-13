@@ -1,0 +1,34 @@
+engine: moss-image/moss_image_mlx/__init__.py
+Resuming after 36 exact Euler steps
+Swift/ErrorType.swift:254: Fatal error: Error raised at top level: Error Domain=MTLCommandBufferErrorDomain Code=1 "Impacting Interactivity (0000000e:kIOGPUCommandBufferCallbackErrorImpactingInteractivity)" UserInfo={NSLocalizedDescription=Impacting Interactivity (0000000e:kIOGPUCommandBufferCallbackErrorImpactingInteractivity), NSUnderlyingError=<address> {Error Domain=IOGPUCommandQueueErrorDomain Code=14 "(null)"}}
+Traceback (most recent call last):
+  File "moss-image/research/bench_full.py", line 145, in <module>
+    if __name__=="__main__":main()
+                            ^^^^^^
+  File "moss-image/research/bench_full.py", line 121, in main
+    out=resume_sample(m,req,pos,neg,z,reuse=opt,start=resume_count,completed=completed)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "moss-image/research/stock_resume.py", line 25, in sample
+    c,u=model.predict_branches(z,t,branches,mod)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "moss-image/moss_image_mlx/native_dit.py", line 62, in predict_branches
+    raise RuntimeError("Native DiT returned a truncated velocity")
+RuntimeError: Native DiT returned a truncated velocity
+       19.98 real         1.79 user         6.02 sys
+          1384300544  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+              254029  page reclaims
+              510857  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+                4560  voluntary context switches
+               26057  involuntary context switches
+         32866136702  instructions retired
+         17201678590  cycles elapsed
+          1418905424  peak memory footprint

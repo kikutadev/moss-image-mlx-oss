@@ -17,12 +17,16 @@ from pathlib import Path
 import mlx.core as mx
 import mlx.nn as nn
 
-STRIP_BYTES = 256 * 1024 * 1024  # budget for one strip's conv input (the im2col temporary is ~9x this)
+STRIP_BYTES = 256 * 1024 * 1024  # fixed GroupNorm reduction partition
+CONV_STRIP_BYTES = STRIP_BYTES  # independent convolution budget; experimental tuning must preserve statistics
+def _assemble_strips(parts):
+    outs = list(parts)
+    return outs[0] if len(outs) == 1 else mx.concatenate(outs, axis=1)
 
 
-def _strip_rows(x: mx.array) -> int:
+def _strip_rows(x: mx.array, budget: int = STRIP_BYTES) -> int:
     _, h, w, c = x.shape
-    return max(8, min(h, STRIP_BYTES // (w * c * 4)))
+    return max(8, min(h, budget // (w * c * 4)))
 
 
 def group_norm(groups: int, channels: int) -> nn.GroupNorm:
@@ -58,16 +62,18 @@ def group_apply(norm: nn.GroupNorm, x: mx.array, stats) -> mx.array:
 def conv3_strips(conv: nn.Conv2d, x: mx.array, pre=None, post=None) -> mx.array:
     """3x3, stride 1, padding 1 conv over row strips with a one-row halo: equal to conv(pre(x)) (+ post)."""
     _, h, _, _ = x.shape
-    rows, outs = _strip_rows(x), []
-    for r in range(0, h, rows):
-        a, e = max(r - 1, 0), min(r + rows + 1, h)
-        xs = x[:, a:e]
-        y = conv(pre(xs) if pre else xs)[:, r - a: r - a + min(rows, h - r)]
-        if post is not None:
-            y = post(y, r, r + y.shape[1])
-        mx.eval(y)
-        outs.append(y)
-    return outs[0] if len(outs) == 1 else mx.concatenate(outs, axis=1)
+    rows = _strip_rows(x, CONV_STRIP_BYTES)
+    def parts():
+        for r in range(0, h, rows):
+            a, e = max(r - 1, 0), min(r + rows + 1, h)
+            xs = x[:, a:e]
+            y = conv(pre(xs) if pre else xs)[:, r - a: r - a + min(rows, h - r)]
+            if post is not None:
+                y = post(y, r, r + y.shape[1])
+            mx.eval(y)
+            yield y
+            del y
+    return _assemble_strips(parts())
 
 
 class ResnetBlock(nn.Module):
@@ -118,16 +124,18 @@ class Upsample(nn.Module):
     def __call__(self, x):
         """Nearest 2x then conv, strip by strip: input rows [a, e) cover output rows [2r, 2r + 2s) plus halo."""
         b, h, w, c = x.shape
-        rows, outs = max(4, _strip_rows(x) // 4), []
-        for r in range(0, h, rows):
-            s = min(rows, h - r)
-            a, e = max(r - 1, 0), min(r + s + 1, h)
-            xs = x[:, a:e]
-            up = mx.broadcast_to(xs[:, :, None, :, None, :], (b, e - a, 2, w, 2, c)).reshape(b, 2 * (e - a), 2 * w, c)
-            y = self.conv(up)[:, 2 * (r - a): 2 * (r - a) + 2 * s]
-            mx.eval(y)
-            outs.append(y)
-        return outs[0] if len(outs) == 1 else mx.concatenate(outs, axis=1)
+        rows = max(4, _strip_rows(x, CONV_STRIP_BYTES) // 4)
+        def parts():
+            for r in range(0, h, rows):
+                s = min(rows, h - r)
+                a, e = max(r - 1, 0), min(r + s + 1, h)
+                xs = x[:, a:e]
+                up = mx.broadcast_to(xs[:, :, None, :, None, :], (b, e - a, 2, w, 2, c)).reshape(b, 2 * (e - a), 2 * w, c)
+                y = self.conv(up)[:, 2 * (r - a): 2 * (r - a) + 2 * s]
+                mx.eval(y)
+                yield y
+                del y, up
+        return _assemble_strips(parts())
 
 
 class _Mid(nn.Module):
@@ -147,12 +155,8 @@ class _Up(nn.Module):
         if upsample:
             self.upsamplers = [Upsample(out_ch)]
 
-    def __call__(self, x):
-        for resnet in self.resnets:
-            x = resnet(x)
-        if "upsamplers" in self:
-            x = self.upsamplers[0](x)
-        return x
+    # Decoder visits children directly so the caller does not retain a large
+    # obsolete activation throughout an entire upsampling block.
 
 
 class Decoder(nn.Module):
@@ -169,7 +173,10 @@ class Decoder(nn.Module):
     def __call__(self, z):
         h = self.mid_block(conv3_strips(self.conv_in, z))
         for block in self.up_blocks:
-            h = block(h)
+            for resnet in block.resnets:
+                h = resnet(h)
+            if "upsamplers" in block:
+                h = block.upsamplers[0](h)
         stats = group_stats(self.conv_norm_out, h)
         return conv3_strips(self.conv_out, h, pre=lambda t: nn.silu(group_apply(self.conv_norm_out, t, stats)))
 

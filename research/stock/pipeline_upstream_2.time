@@ -1,0 +1,21 @@
+engine: pinned upstream checkout / moss_image_mlx/__init__.py
+step 1/2: 24.724s, elapsed 24.724s
+step 2/2: 24.143s, elapsed 48.868s
+       66.57 real         2.25 user        15.21 sys
+         12491718656  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+             1642854  page reclaims
+                1103  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+                4270  voluntary context switches
+              264677  involuntary context switches
+         81854926679  instructions retired
+         51747083408  cycles elapsed
+         16506220880  peak memory footprint

@@ -1,0 +1,44 @@
+engine: moss-image-mlx/moss_image_mlx/__init__.py
+step 1/50: 18.148s, elapsed 18.148s
+step 2/50: 17.528s, elapsed 35.676s
+step 3/50: 17.080s, elapsed 52.756s
+step 4/50: 17.438s, elapsed 70.194s
+step 5/50: 19.564s, elapsed 89.758s
+step 6/50: 20.316s, elapsed 110.074s
+step 7/50: 21.465s, elapsed 131.539s
+step 8/50: 19.093s, elapsed 150.632s
+step 9/50: 19.363s, elapsed 169.996s
+step 10/50: 18.617s, elapsed 188.613s
+step 11/50: 18.486s, elapsed 207.099s
+step 12/50: 17.666s, elapsed 224.765s
+step 13/50: 17.352s, elapsed 242.117s
+step 14/50: 17.405s, elapsed 259.522s
+step 15/50: 17.592s, elapsed 277.114s
+Traceback (most recent call last):
+  File "moss-image-mlx/research/bench_full.py", line 145, in <module>
+    if __name__=="__main__":main()
+                            ^^^^^^
+  File "moss-image-mlx/research/bench_full.py", line 121, in main
+    out=resume_sample(m,req,pos,neg,z,reuse=opt,start=resume_count,completed=completed)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "moss-image-mlx/research/stock_resume.py", line 34, in sample
+    mx.eval(z)
+RuntimeError: [METAL] Command buffer execution failed: Impacting Interactivity (0000000e:kIOGPUCommandBufferCallbackErrorImpactingInteractivity).
+      288.84 real         3.72 user        33.61 sys
+          1453539328  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+              116591  page reclaims
+              619701  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+                2504  voluntary context switches
+              101496  involuntary context switches
+        111320490006  instructions retired
+        106635936114  cycles elapsed
+          1598522472  peak memory footprint

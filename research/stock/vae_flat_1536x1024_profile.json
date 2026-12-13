@@ -1,0 +1,360 @@
+{
+  "width": 1536,
+  "height": 1024,
+  "strip_mib": 256,
+  "cache_mib": 256,
+  "eager_strips": false,
+  "flat_blocks": true,
+  "profile_stages": true,
+  "stage_stats": [
+    {
+      "stage": "ResnetBlock",
+      "input_shape": [
+        1,
+        128,
+        192,
+        384
+      ],
+      "output_shape": [
+        1,
+        128,
+        192,
+        384
+      ],
+      "elapsed_s": 0.02836316730827093,
+      "peak_mlx_bytes": 493713824,
+      "active_mlx_bytes": 196802452,
+      "physical_after_bytes": 576504768
+    },
+    {
+      "stage": "Attention",
+      "input_shape": [
+        1,
+        128,
+        192,
+        384
+      ],
+      "output_shape": [
+        1,
+        128,
+        192,
+        384
+      ],
+      "elapsed_s": 0.2865620828233659,
+      "peak_mlx_bytes": 1492776864,
+      "active_mlx_bytes": 310065044,
+      "physical_after_bytes": 658932720
+    },
+    {
+      "stage": "ResnetBlock",
+      "input_shape": [
+        1,
+        128,
+        192,
+        384
+      ],
+      "output_shape": [
+        1,
+        128,
+        192,
+        384
+      ],
+      "elapsed_s": 0.023460334166884422,
+      "peak_mlx_bytes": 531462560,
+      "active_mlx_bytes": 234551188,
+      "physical_after_bytes": 611763184
+    },
+    {
+      "stage": "ResnetBlock",
+      "input_shape": [
+        1,
+        128,
+        192,
+        384
+      ],
+      "output_shape": [
+        1,
+        128,
+        192,
+        384
+      ],
+      "elapsed_s": 0.018139583058655262,
+      "peak_mlx_bytes": 493713952,
+      "active_mlx_bytes": 196802452,
+      "physical_after_bytes": 574014448
+    },
+    {
+      "stage": "ResnetBlock",
+      "input_shape": [
+        1,
+        128,
+        192,
+        384
+      ],
+      "output_shape": [
+        1,
+        128,
+        192,
+        384
+      ],
+      "elapsed_s": 0.020533834118396044,
+      "peak_mlx_bytes": 493713952,
+      "active_mlx_bytes": 196802452,
+      "physical_after_bytes": 574014448
+    },
+    {
+      "stage": "ResnetBlock",
+      "input_shape": [
+        1,
+        128,
+        192,
+        384
+      ],
+      "output_shape": [
+        1,
+        128,
+        192,
+        384
+      ],
+      "elapsed_s": 0.019452624954283237,
+      "peak_mlx_bytes": 493713952,
+      "active_mlx_bytes": 196802452,
+      "physical_after_bytes": 574030832
+    },
+    {
+      "stage": "Upsample",
+      "input_shape": [
+        1,
+        128,
+        192,
+        384
+      ],
+      "output_shape": [
+        1,
+        256,
+        384,
+        384
+      ],
+      "elapsed_s": 0.051903792191296816,
+      "peak_mlx_bytes": 577845144,
+      "active_mlx_bytes": 468121492,
+      "physical_after_bytes": 852837360
+    },
+    {
+      "stage": "ResnetBlock",
+      "input_shape": [
+        1,
+        256,
+        384,
+        384
+      ],
+      "output_shape": [
+        1,
+        256,
+        384,
+        384
+      ],
+      "elapsed_s": 0.13489008322358131,
+      "peak_mlx_bytes": 1463564704,
+      "active_mlx_bytes": 423294868,
+      "physical_after_bytes": 1652048880
+    },
+    {
+      "stage": "ResnetBlock",
+      "input_shape": [
+        1,
+        256,
+        384,
+        384
+      ],
+      "output_shape": [
+        1,
+        256,
+        384,
+        384
+      ],
+      "elapsed_s": 0.12642845837399364,
+      "peak_mlx_bytes": 1463564704,
+      "active_mlx_bytes": 423294868,
+      "physical_after_bytes": 1543914480
+    },
+    {
+      "stage": "ResnetBlock",
+      "input_shape": [
+        1,
+        256,
+        384,
+        384
+      ],
+      "output_shape": [
+        1,
+        256,
+        384,
+        384
+      ],
+      "elapsed_s": 0.12044520862400532,
+      "peak_mlx_bytes": 1463564704,
+      "active_mlx_bytes": 423294868,
+      "physical_after_bytes": 1543930864
+    },
+    {
+      "stage": "Upsample",
+      "input_shape": [
+        1,
+        256,
+        384,
+        384
+      ],
+      "output_shape": [
+        1,
+        512,
+        768,
+        384
+      ],
+      "elapsed_s": 0.24020120920613408,
+      "peak_mlx_bytes": 1798993816,
+      "active_mlx_bytes": 1494415252,
+      "physical_after_bytes": 2010153968
+    },
+    {
+      "stage": "ResnetBlock",
+      "input_shape": [
+        1,
+        512,
+        768,
+        384
+      ],
+      "output_shape": [
+        1,
+        512,
+        768,
+        192
+      ],
+      "elapsed_s": 0.3775019580498338,
+      "peak_mlx_bytes": 3071474080,
+      "active_mlx_bytes": 1329264532,
+      "physical_after_bytes": 2881209352
+    },
+    {
+      "stage": "ResnetBlock",
+      "input_shape": [
+        1,
+        512,
+        768,
+        192
+      ],
+      "output_shape": [
+        1,
+        512,
+        768,
+        192
+      ],
+      "elapsed_s": 0.28020254196599126,
+      "peak_mlx_bytes": 2769484320,
+      "active_mlx_bytes": 1027274644,
+      "physical_after_bytes": 2579219464
+    },
+    {
+      "stage": "ResnetBlock",
+      "input_shape": [
+        1,
+        512,
+        768,
+        192
+      ],
+      "output_shape": [
+        1,
+        512,
+        768,
+        192
+      ],
+      "elapsed_s": 0.27412529196590185,
+      "peak_mlx_bytes": 2769484192,
+      "active_mlx_bytes": 1027274644,
+      "physical_after_bytes": 2579219464
+    },
+    {
+      "stage": "Upsample",
+      "input_shape": [
+        1,
+        512,
+        768,
+        192
+      ],
+      "output_shape": [
+        1,
+        1024,
+        1536,
+        192
+      ],
+      "elapsed_s": 0.4205021671950817,
+      "peak_mlx_bytes": 3048535960,
+      "active_mlx_bytes": 2858088340,
+      "physical_after_bytes": 3205448712
+    },
+    {
+      "stage": "ResnetBlock",
+      "input_shape": [
+        1,
+        1024,
+        1536,
+        192
+      ],
+      "output_shape": [
+        1,
+        1024,
+        1536,
+        96
+      ],
+      "elapsed_s": 0.6845450419932604,
+      "peak_mlx_bytes": 3159357592,
+      "active_mlx_bytes": 2537224084,
+      "physical_after_bytes": 2756412448
+    },
+    {
+      "stage": "ResnetBlock",
+      "input_shape": [
+        1,
+        1024,
+        1536,
+        96
+      ],
+      "output_shape": [
+        1,
+        1024,
+        1536,
+        96
+      ],
+      "elapsed_s": 0.462610250338912,
+      "peak_mlx_bytes": 2405448084,
+      "active_mlx_bytes": 1329264532,
+      "physical_after_bytes": 2016461856
+    },
+    {
+      "stage": "ResnetBlock",
+      "input_shape": [
+        1,
+        1024,
+        1536,
+        96
+      ],
+      "output_shape": [
+        1,
+        1024,
+        1536,
+        96
+      ],
+      "elapsed_s": 0.4433336672373116,
+      "peak_mlx_bytes": 2405448084,
+      "active_mlx_bytes": 1933244308,
+      "physical_after_bytes": 2152465440
+    }
+  ],
+  "decode_s": 4.200961542315781,
+  "peak_mlx_bytes": null,
+  "sampled_physical_peak_bytes": 3242525728,
+  "after_decode_footprint": 244499512,
+  "float_sha256": "b9e6235889d626ff71fbcde45401ec47e4a921b2f5223196136936386f43dcab",
+  "pixel_sha256": "9f7d8067ffddc23d3762a0720fa4de446153e4c399f1fe0a346a000db2e99910",
+  "reference_exact": true
+}

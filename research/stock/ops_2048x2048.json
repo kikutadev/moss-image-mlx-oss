@@ -1,0 +1,165 @@
+{
+  "width": 2048,
+  "height": 2048,
+  "layer": 20,
+  "tokens": 16451,
+  "attention": {
+    "mlx": {
+      "mismatches": 0,
+      "max_abs": 0.0,
+      "relative_l2": 0.0,
+      "samples_ms": [
+        942.493291106075,
+        959.9609170109034,
+        950.7364579476416
+      ],
+      "peak_extra_bytes": [
+        -101072908,
+        0,
+        0
+      ],
+      "median_ms": 950.7364579476416,
+      "max_extra_bytes": 0
+    },
+    "metal_4_False": {
+      "mismatches": 0,
+      "max_abs": 0.0,
+      "relative_l2": 0.0,
+      "samples_ms": [
+        1118.3376656845212,
+        1134.8551660776138,
+        1133.730957750231
+      ],
+      "peak_extra_bytes": [
+        101089280,
+        0,
+        0
+      ],
+      "median_ms": 1133.730957750231,
+      "max_extra_bytes": 101089280
+    },
+    "metal_8_True": {
+      "mismatches": 0,
+      "max_abs": 0.0,
+      "relative_l2": 0.0,
+      "samples_ms": [
+        938.785333186388,
+        985.3802500292659,
+        946.5407500974834
+      ],
+      "peak_extra_bytes": [
+        0,
+        0,
+        0
+      ],
+      "median_ms": 946.5407500974834,
+      "max_extra_bytes": 0
+    },
+    "metal_12_True": {
+      "mismatches": 0,
+      "max_abs": 0.0,
+      "relative_l2": 0.0,
+      "samples_ms": [
+        1049.4407089427114,
+        1071.513791102916,
+        1182.6624157838523
+      ],
+      "peak_extra_bytes": [
+        0,
+        0,
+        0
+      ],
+      "median_ms": 1071.513791102916,
+      "max_extra_bytes": 0
+    }
+  },
+  "ffn": {
+    "full": {
+      "mismatches": 0,
+      "max_abs": 0.0,
+      "relative_l2": 0.0,
+      "samples_ms": [
+        446.6029582545161,
+        438.7013749219477,
+        436.2610001116991
+      ],
+      "peak_extra_bytes": [
+        505331700,
+        707510272,
+        808599552
+      ],
+      "median_ms": 438.7013749219477,
+      "max_extra_bytes": 808599552
+    },
+    "rows_512": {
+      "mismatches": 6,
+      "max_abs": 0.03125,
+      "relative_l2": 3.904917207364633e-07,
+      "samples_ms": [
+        478.98612497374415,
+        487.8689171746373,
+        531.3998749479651
+      ],
+      "peak_extra_bytes": [
+        101089280,
+        0,
+        202178560
+      ],
+      "median_ms": 487.8689171746373,
+      "max_extra_bytes": 202178560
+    },
+    "rows_1024": {
+      "mismatches": 6,
+      "max_abs": 0.03125,
+      "relative_l2": 3.904917207364633e-07,
+      "samples_ms": [
+        458.4554173052311,
+        543.334832880646,
+        480.3155828267336
+      ],
+      "peak_extra_bytes": [
+        0,
+        50331648,
+        207126528
+      ],
+      "median_ms": 480.3155828267336,
+      "max_extra_bytes": 207126528
+    },
+    "rows_2048": {
+      "mismatches": 6,
+      "max_abs": 0.03125,
+      "relative_l2": 3.904917207364633e-07,
+      "samples_ms": [
+        424.2869168519974,
+        509.58408415317535,
+        465.28379106894135
+      ],
+      "peak_extra_bytes": [
+        0,
+        0,
+        0
+      ],
+      "median_ms": 465.28379106894135,
+      "max_extra_bytes": 0
+    },
+    "rows_4096": {
+      "mismatches": 6,
+      "max_abs": 0.03125,
+      "relative_l2": 3.904917207364633e-07,
+      "samples_ms": [
+        493.20270912721753,
+        493.7201663851738,
+        465.9538329578936
+      ],
+      "peak_extra_bytes": [
+        99811328,
+        99811328,
+        99811328
+      ],
+      "median_ms": 493.20270912721753,
+      "max_extra_bytes": 99811328
+    }
+  },
+  "device": "Apple M1 Max",
+  "mlx": "0.32.5"
+}

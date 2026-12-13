@@ -1,0 +1,69 @@
+engine: pinned upstream checkout / moss_image_mlx/__init__.py
+step 1/50: 15.147s, elapsed 15.147s
+step 2/50: 13.683s, elapsed 28.830s
+step 3/50: 13.666s, elapsed 42.496s
+step 4/50: 13.652s, elapsed 56.147s
+step 5/50: 13.649s, elapsed 69.797s
+step 6/50: 13.678s, elapsed 83.475s
+step 7/50: 13.683s, elapsed 97.158s
+step 8/50: 13.650s, elapsed 110.808s
+step 9/50: 13.654s, elapsed 124.462s
+step 10/50: 13.658s, elapsed 138.120s
+step 11/50: 13.670s, elapsed 151.790s
+step 12/50: 13.666s, elapsed 165.456s
+step 13/50: 13.678s, elapsed 179.134s
+step 14/50: 13.658s, elapsed 192.791s
+step 15/50: 13.680s, elapsed 206.471s
+step 16/50: 13.693s, elapsed 220.165s
+step 17/50: 13.657s, elapsed 233.821s
+step 18/50: 13.666s, elapsed 247.487s
+step 19/50: 13.678s, elapsed 261.165s
+step 20/50: 13.776s, elapsed 274.941s
+step 21/50: 13.774s, elapsed 288.715s
+step 22/50: 13.749s, elapsed 302.464s
+step 23/50: 13.716s, elapsed 316.180s
+step 24/50: 13.685s, elapsed 329.865s
+step 25/50: 13.713s, elapsed 343.578s
+step 26/50: 13.783s, elapsed 357.361s
+step 27/50: 13.656s, elapsed 371.017s
+step 28/50: 13.667s, elapsed 384.683s
+step 29/50: 13.633s, elapsed 398.317s
+step 30/50: 14.156s, elapsed 412.472s
+step 31/50: 16.305s, elapsed 428.777s
+step 32/50: 15.840s, elapsed 444.618s
+step 33/50: 15.829s, elapsed 460.447s
+step 34/50: 13.663s, elapsed 474.110s
+step 35/50: 13.662s, elapsed 487.772s
+step 36/50: 13.730s, elapsed 501.502s
+step 37/50: 13.659s, elapsed 515.161s
+step 38/50: 13.706s, elapsed 528.867s
+step 39/50: 13.771s, elapsed 542.638s
+step 40/50: 13.713s, elapsed 556.351s
+step 41/50: 13.668s, elapsed 570.019s
+step 42/50: 13.690s, elapsed 583.708s
+step 43/50: 13.685s, elapsed 597.394s
+step 44/50: 13.706s, elapsed 611.100s
+step 45/50: 14.189s, elapsed 625.288s
+step 46/50: 13.927s, elapsed 639.215s
+step 47/50: 14.572s, elapsed 653.787s
+step 48/50: 15.374s, elapsed 669.161s
+step 49/50: 14.482s, elapsed 683.642s
+step 50/50: 13.653s, elapsed 697.296s
+      711.21 real         7.80 user        26.72 sys
+         13783138304  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+             1659905  page reclaims
+                 136  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+                3642  voluntary context switches
+              354493  involuntary context switches
+        220350262922  instructions retired
+        102114035892  cycles elapsed
+         16366924016  peak memory footprint

@@ -1,0 +1,31 @@
+{
+  "block_index": 26,
+  "tokens": 8,
+  "input_max_abs": 62000,
+  "timestep": 500,
+  "device": "CPU",
+  "input": "synthetic residual, not a generation trajectory",
+  "results": {
+    "fp32_reference": {
+      "finite": true,
+      "restored_max_abs": 61962.48046875,
+      "rmse_vs_fp32": 0.0,
+      "mae_vs_fp32": 0.0,
+      "max_error_vs_fp32": 0.0
+    },
+    "bf16": {
+      "finite": true,
+      "restored_max_abs": 61952.0,
+      "rmse_vs_fp32": 0.2879333772100562,
+      "mae_vs_fp32": 0.1469541369109114,
+      "max_error_vs_fp32": 11.67047119140625
+    },
+    "fp16_fixed": {
+      "finite": true,
+      "restored_max_abs": 61952.0,
+      "rmse_vs_fp32": 0.16698071194619987,
+      "mae_vs_fp32": 0.01940306982760376,
+      "max_error_vs_fp32": 10.48046875
+    }
+  }
+}

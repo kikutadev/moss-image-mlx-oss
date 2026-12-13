@@ -1,0 +1,25 @@
+{
+  "mode": "optimized",
+  "device": "Apple M1 Max",
+  "mlx": "0.32.5",
+  "size": 1024,
+  "steps": 2,
+  "seed": 42,
+  "prompt": "A vintage bookstore poster. Large text at top reads \"HELLO WORLD\". A small red book below.",
+  "prompt_tokens": [
+    31,
+    10
+  ],
+  "encode_s": 9.646303792018443,
+  "load_s": 2.544141209218651,
+  "denoise_s": 28.403793124947697,
+  "decode_s": 3.025136749725789,
+  "total_s": 43.73258395912126,
+  "step_s": [
+    14.267959666904062,
+    14.13580579124391
+  ],
+  "peak_mlx_bytes": 15954243565,
+  "latent_sha256": "98df7777f0e6e1cd16bb78fb126f129e92d609a2be0a74cbad88179de79b4358",
+  "pixel_sha256": "fabf4c7e0debd9e00f214b27c94febd68c6dcc70c6b400ae3a8d709963809f34"
+}

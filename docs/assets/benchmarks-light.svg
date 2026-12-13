@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 310" width="680" height="310" role="img" aria-labelledby="title desc">
+<title id="title">MOSS-Image MLX performance, 1024 by 1024</title>
+<desc id="desc">Separate matched BF16 memory and FP16 denoising tests on M1 Max. Lower is better. Bars start at zero.</desc>
+<rect width="680" height="310" rx="12" fill="#f5f8f6"/>
+<g font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,sans-serif" fill="#172e25">
+<text x="28" y="28" font-size="14" letter-spacing="1.1" font-weight="600" fill="#53665d">M1 MAX · 1024 × 1024 · 50 STEPS</text>
+<text x="28" y="60" font-size="20" font-weight="650">Sampled peak footprint · BF16</text>
+<text x="652" y="60" text-anchor="end" font-size="22" font-weight="700" fill="#197c58">−83%</text>
+<text x="28" y="98" font-size="16" fill="#53665d">Original MLX</text>
+<rect x="196" y="80" width="340" height="24" rx="4" fill="#e3eae5"/>
+<rect x="196" y="80" width="340.00" height="24" rx="4" fill="#93a79c"/>
+<text x="652" y="98" font-size="17" font-weight="600" text-anchor="end">15.24 GiB</text>
+<text x="28" y="139" font-size="16" fill="#53665d">Mapped BF16</text>
+<rect x="196" y="121" width="340" height="24" rx="4" fill="#e3eae5"/>
+<rect x="196" y="121" width="57.16" height="24" rx="4" fill="#197c58"/>
+<text x="652" y="139" font-size="17" font-weight="600" text-anchor="end">2.56 GiB</text>
+<path d="M28 165H652" stroke="#e3eae5"/>
+<text x="28" y="201" font-size="20" font-weight="650">Denoising time · separate test</text>
+<text x="652" y="201" text-anchor="end" font-size="22" font-weight="700" fill="#197c58">−20%</text>
+<text x="28" y="239" font-size="16" fill="#53665d">Tuned BF16</text>
+<rect x="196" y="221" width="340" height="24" rx="4" fill="#e3eae5"/>
+<rect x="196" y="221" width="340.00" height="24" rx="4" fill="#93a79c"/>
+<text x="652" y="239" font-size="17" font-weight="600" text-anchor="end">747.04 s</text>
+<text x="28" y="280" font-size="16" fill="#53665d">Rescaled FP16</text>
+<rect x="196" y="262" width="340" height="24" rx="4" fill="#e3eae5"/>
+<rect x="196" y="262" width="271.47" height="24" rx="4" fill="#197c58"/>
+<text x="652" y="280" font-size="17" font-weight="600" text-anchor="end">596.47 s</text>
+</g>
+</svg>

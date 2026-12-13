@@ -19,14 +19,8 @@ from .pipeline import MOSSImagePipeline, Request, save
 
 TIERS = {"8bit": "VisualInference/MOSS-Image-SFT-MLX-8bit", "compact": "VisualInference/MOSS-Image-SFT-MLX-compact"}
 def default_model() -> str:
-    """8bit on Macs with >= 24 GB of memory (9.2 GB peak at 1024^2), compact below (7.7 GB peak)."""
-    import subprocess
-
-    try:
-        mem = int(subprocess.run(["sysctl", "-n", "hw.memsize"], capture_output=True, text=True).stdout)
-    except Exception:
-        mem = 0
-    return TIERS["8bit"] if mem >= 24 * 1024**3 else TIERS["compact"]
+    """Use the original BF16 checkpoint; quantized tiers must be requested explicitly."""
+    return "OpenMOSS-Team/MOSS-Image-SFT"
 
 
 def resolve_model(model: str | None) -> str:
@@ -94,11 +88,10 @@ def _from_parameters(path) -> dict:
 def main(argv=None):
     p = argparse.ArgumentParser(prog="moss-mlx", description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("prompt", nargs="?", help="Prompt text or layout JSON")
-    p.add_argument("--model", help="Tier (8bit, compact), Hugging Face repo id or local directory. Default: 8bit on "
-                                   ">= 24 GB Macs, compact below")
+    p.add_argument("--model", help="Hugging Face repo id or local directory (default: official SFT BF16); 8bit/compact are explicit comparison tiers")
     p.add_argument("--transformer", help="Override the transformer directory (e.g. Base with the shared encoder)")
     p.add_argument("--parameters", help="Upstream parameters.json (official example format); CLI flags override it")
-    p.add_argument("--batch", help="JSONL file of jobs; rendered with each model component loaded once")
+    p.add_argument("--batch", help="JSONL file of jobs; low-memory mode releases components between images")
     p.add_argument("--negative-prompt")
     p.add_argument("--width", type=int)
     p.add_argument("--height", type=int)
@@ -106,13 +99,22 @@ def main(argv=None):
     p.add_argument("--guidance", type=float)
     p.add_argument("--shift", type=float)
     p.add_argument("--seed", type=int)
-    p.add_argument("--seeds", help="Comma-separated seeds: one image per seed, loaded once")
+    p.add_argument("--seeds", help="Comma-separated seeds: one image per seed")
     p.add_argument("--uncond-skip-layers", help="e.g. '22'; empty string disables")
     p.add_argument("-o", "--output", default="moss.png", help="Output PNG (several images get -<n> suffixes)")
-    p.add_argument("--dit-dtype", choices=("bfloat16", "float32"), help="Transformer precision (default: as stored)")
+    p.add_argument("--dit-dtype", choices=("bfloat16", "float16", "float32"), help="Transformer precision; float16 requires --map-dit and an explicitly pre-rescaled --transformer")
     p.add_argument("--dit-quant", help="Quantize the transformer at load: 8, 6, 4g32, nvfp4, mxfp8 or JSON")
     p.add_argument("--te-quant", help="Quantize the text encoder at load (same forms)")
     p.add_argument("--precise", action="store_true", help="fp32 residual stream and elementwise ops (bf16 matmuls)")
+    p.add_argument("--low-memory-bf16", action="store_true", help="Original BF16: streamed text encoder, mapped DiT, fused MLX kernels and device-aware attention")
+    p.add_argument("--fused-metal", action="store_true", help="Experimental Q/K fusion (BF16/FP16), plus SiTU and adaLN fusion for BF16")
+    p.add_argument("--token-attention", action="store_true", help="Experimental BF16 token-major attention in MLX DiT")
+    p.add_argument("--stream-text", action="store_true", help="Experimental layer-streamed original BF16 text encoder")
+    dit_loading = p.add_mutually_exclusive_group()
+    dit_loading.add_argument("--stream-dit", action="store_true", help="Experimental original-BF16 DiT layer streaming (no LoRA/turbo)")
+    dit_loading.add_argument("--map-dit", action="store_true", help="Zero-copy file-backed BF16 or explicit pre-rescaled FP16 DiT (MLX 0.32.5+, no LoRA/turbo)")
+    dit_loading.add_argument("--native-dit", metavar="METAL_REPO", help="Experimental native Metal DiT blocks/head with MLX conditioning and sampling")
+    p.add_argument("--vae-cache-mib", type=int, default=256, choices=(0,64,128,256,512,1024), help="FP32 VAE free-buffer cache limit in MiB; 256 reduces physical memory without changing convolution partitions")
     p.add_argument("--no-cache", action="store_true", help="Do not read or write the prompt-embedding cache")
     p.add_argument("--keep-resident", action="store_true", help="Do not free components between stages")
     p.add_argument("--turbo", action="store_true", help="Trained few-step sampler: 15 passes, ~2 min per ~1 MP image "
@@ -121,8 +123,94 @@ def main(argv=None):
     p.add_argument("--lora", action="append", default=[], metavar="FILE[@STRENGTH]",
                    help="Apply a kohya-format DiT LoRA unmerged (repeatable)")
     args = p.parse_args(argv)
-    args.model = resolve_model(args.model)
-    loras = [lora_spec(x) for x in args.lora]
+    if not (args.prompt or args.parameters or args.batch):
+        p.error("a prompt, --parameters or --batch is required")
+    if args.batch and args.seeds:
+        p.error("--batch and --seeds cannot be combined")
+    if args.low_memory_bf16:
+        if (args.stream_dit or args.native_dit or args.turbo or args.lora or args.model in TIERS or
+                args.dit_quant or args.te_quant or args.precise or args.keep_resident or args.dit_dtype not in (None, "bfloat16")):
+            p.error("--low-memory-bf16 requires original BF16 weights without adapters, quantization or resident mode")
+        import mlx.core as mx
+
+        args.stream_text = args.map_dit = args.fused_metal = True
+        # Do not replace MLX's accelerated SDPA on NAX-capable GPUs.
+        # Explicit --token-attention remains an opt-in to the custom kernel.
+        args.token_attention = args.token_attention or not mx.metal.is_nax_available()
+    if args.dit_dtype == "float16" and (not args.map_dit or not args.transformer or args.token_attention):
+        p.error("float16 requires --map-dit, a pre-rescaled --transformer, and standard MLX attention")
+    if (args.stream_dit or args.map_dit or args.native_dit) and (args.turbo or args.lora or args.dit_quant or args.precise or args.dit_dtype == 'float32'):
+        p.error('mapped/streamed/native DiT does not support LoRA, turbo, quantization, or precise/FP32 mode')
+    try:
+        base = _from_parameters(args.parameters) if args.parameters else {}
+        for name in ("prompt", "negative_prompt", "width", "height", "steps", "guidance", "shift", "seed"):
+            if getattr(args, name) is not None:
+                base[name] = getattr(args, name)
+        if args.uncond_skip_layers is not None:
+            base["uncond_skip_layers"] = _layers(args.uncond_skip_layers)
+        if args.turbo:
+            base["turbo"] = True
+
+        jobs = []
+        if args.batch:
+            for line_no, line in enumerate(Path(args.batch).expanduser().read_text().splitlines(), 1):
+                if line.strip():
+                    try:
+                        job = json.loads(line)
+                        if not isinstance(job, dict):
+                            raise ValueError("expected a JSON object")
+                        fields = _from_parameters(job.pop("parameters")) if "parameters" in job else {}
+                        out = job.pop("output", None)
+                        if out is not None and not isinstance(out, str):
+                            raise ValueError("output must be a path string")
+                        jobs.append((Request(**{**base, **fields, **job}), out))
+                    except (OSError, KeyError, TypeError, ValueError) as exc:
+                        raise ValueError(f"batch line {line_no}: {exc}") from exc
+        else:
+            if "prompt" not in base:
+                p.error("a prompt, --parameters or --batch is required")
+            req = Request(**base)
+            seeds = [int(s) for s in args.seeds.split(",")] if args.seeds else [req.seed]
+            jobs = [(replace(req, seed=s), None) for s in seeds]
+    except (OSError, KeyError, TypeError, ValueError) as exc:
+        p.error(str(exc))
+    if not jobs:
+        p.error("batch contains no requests")
+    for r, _ in jobs:
+        try:
+            r.validate()
+        except (TypeError, ValueError) as exc:
+            p.error(str(exc))
+        if (args.stream_dit or args.map_dit or args.native_dit) and r.turbo:
+            p.error("mapped/streamed DiT does not support turbo requests")
+    from .layout import check
+
+    for r, _ in jobs:
+        if r.prompt.lstrip().startswith("{"):
+            for problem in check(r.prompt, r.width, r.height):
+                print(f"layout warning: {problem}", file=sys.stderr)
+    out = Path(args.output)
+    jobs = [(r, o or (str(out) if len(jobs) == 1 else str(out.with_name(f"{out.stem}-{i}{out.suffix}"))))
+            for i, (r, o) in enumerate(jobs)]
+
+    destinations = set()
+    for _, output in jobs:
+        path = Path(output).expanduser()
+        if path.suffix.lower() != ".png":
+            p.error("output must have a .png extension")
+        for target in (path, path.with_suffix(".json")):
+            canonical = target.resolve()
+            if canonical in destinations:
+                p.error(f"duplicate output destination: {target}")
+            destinations.add(canonical)
+    jobs = [(r, str(Path(o).expanduser())) for r, o in jobs]
+
+    try:
+        loras = [lora_spec(x) for x in args.lora]
+        dit_quant = quant_spec(args.dit_quant)
+        te_quant = quant_spec(args.te_quant)
+    except (TypeError, ValueError) as exc:
+        p.error(str(exc))
     if args.turbo:
         import mlx.core as mx
 
@@ -137,45 +225,14 @@ def main(argv=None):
         loras = [(fetch_file(DESTRIPE["repo"], DESTRIPE["file"], DESTRIPE["revision"]), DESTRIPE["strength"],
                   mx.bfloat16, "destripe"), (student, 1.0, mx.float32, "student"), *loras]
 
-    base = _from_parameters(args.parameters) if args.parameters else {}
-    for name in ("prompt", "negative_prompt", "width", "height", "steps", "guidance", "shift", "seed"):
-        if getattr(args, name) is not None:
-            base[name] = getattr(args, name)
-    if args.uncond_skip_layers is not None:
-        base["uncond_skip_layers"] = _layers(args.uncond_skip_layers)
-    if args.turbo:
-        base["turbo"] = True
-
-    jobs = []
-    if args.batch:
-        for line in Path(args.batch).read_text().splitlines():
-            if line.strip():
-                job = json.loads(line)
-                fields = _from_parameters(job.pop("parameters")) if "parameters" in job else {}
-                out = job.pop("output", None)
-                jobs.append((Request(**{**base, **fields, **job}), out))
-    else:
-        if "prompt" not in base:
-            p.error("a prompt, --parameters or --batch is required")
-        req = Request(**base)
-        seeds = [int(s) for s in args.seeds.split(",")] if args.seeds else [req.seed]
-        jobs = [(replace(req, seed=s), None) for s in seeds]
-    from .layout import check
-
-    for r, _ in jobs:
-        if r.prompt.lstrip().startswith("{"):
-            for problem in check(r.prompt, r.width, r.height):
-                print(f"layout warning: {problem}", file=sys.stderr)
-    out = Path(args.output)
-    jobs = [(r, o or (str(out) if len(jobs) == 1 else str(out.with_name(f"{out.stem}-{i}{out.suffix}"))))
-            for i, (r, o) in enumerate(jobs)]
-
+    args.model = resolve_model(args.model)
     import mlx.core as mx
 
     dtype = getattr(mx, args.dit_dtype) if args.dit_dtype else None
     pipe = MOSSImagePipeline(args.model, args.transformer, low_memory=not args.keep_resident, dit_dtype=dtype,
-                             dit_quant=quant_spec(args.dit_quant), te_quant=quant_spec(args.te_quant),
-                             cache_dir=False if args.no_cache else None, precise=args.precise, loras=loras)
+                             dit_quant=dit_quant, te_quant=te_quant,
+                             cache_dir=False if args.no_cache else None, precise=args.precise, loras=loras,
+                             fused_metal=args.fused_metal, stream_text=args.stream_text, stream_dit=args.stream_dit, map_dit=args.map_dit, native_dit=args.native_dit, token_attention=args.token_attention, vae_cache_mib=args.vae_cache_mib)
     start = time.perf_counter()
 
     def progress(i, n):
@@ -185,7 +242,8 @@ def main(argv=None):
     for req, image in pipe.generate_many([r for r, _ in jobs], on_step=progress):
         print(file=sys.stderr)
         save(image, req, paths[id(req)], {"timings": dict(pipe.timings), "precise": args.precise,
-                                          "dit_quant": args.dit_quant or "bf16", "te_quant": args.te_quant or "bf16",
+                                          "fused_metal": args.fused_metal, "stream_text": args.stream_text, "stream_dit": args.stream_dit, "map_dit": args.map_dit, "native_dit": bool(args.native_dit), "token_attention": args.token_attention, "vae_cache_mib": args.vae_cache_mib,
+                                          "dit_dtype": args.dit_dtype or "as_stored", "dit_quant": args.dit_quant or ("fp16" if args.dit_dtype == "float16" else "bf16"), "te_quant": args.te_quant or "bf16",
                                           "loras": [{"file": Path(spec[0]).name, "strength": spec[1]} for spec in loras]})
         print(paths[id(req)])
     print(json.dumps(pipe.timings), file=sys.stderr)

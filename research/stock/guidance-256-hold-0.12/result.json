@@ -1,0 +1,432 @@
+{
+  "width": 256,
+  "height": 256,
+  "prompt": "A vintage bookstore poster. Large text at top reads \"HELLO WORLD\". A small red book below.",
+  "negative": "",
+  "seed": 42,
+  "steps": 50,
+  "teacher": false,
+  "policy": "hold",
+  "threshold": 0.12,
+  "interval": 3,
+  "branch_calls": [
+    50,
+    27
+  ],
+  "block_evaluations": 3207,
+  "accepted": 23,
+  "attempted": 23,
+  "encode_s": 4.513619750272483,
+  "denoise_s": 39.745280496776104,
+  "total_s": 46.663899708073586,
+  "sampled_physical_peak_bytes": 1372702544,
+  "peak_mlx_bytes": 10268089294,
+  "rgb_mae": 5.095255374908447,
+  "rgb_psnr_db": 29.067775581176292,
+  "pixel_sha256": "b45f594ab89fd35c6f532ff805d22376b448d86f339f84afbea313d1791e3cfc",
+  "latent_sha256": "464166335587cf15699ab8bbb8ff37d2cb37ec693c502edbfa92e547de7ea932",
+  "reference_pixel_sha256": "c3ec11ec9d344598ddef4bbae452c9451b37872bdf7966194413fa7e85870ae1",
+  "reference_latent_sha256": "bc01b23dc31b2ffcb12f89ecb1bc9c134fe43db0d09622997a9428f53f31287d",
+  "records": [
+    {
+      "step": 0,
+      "attempted": false,
+      "accepted": false,
+      "conditional_proxy": null,
+      "audit": {},
+      "elapsed_s": 6.841166500002146
+    },
+    {
+      "step": 1,
+      "attempted": false,
+      "accepted": false,
+      "conditional_proxy": null,
+      "audit": {},
+      "elapsed_s": 0.9443717496469617
+    },
+    {
+      "step": 2,
+      "attempted": false,
+      "accepted": false,
+      "conditional_proxy": null,
+      "audit": {},
+      "elapsed_s": 0.8707262920215726
+    },
+    {
+      "step": 3,
+      "attempted": false,
+      "accepted": false,
+      "conditional_proxy": null,
+      "audit": {},
+      "elapsed_s": 0.8705698330886662
+    },
+    {
+      "step": 4,
+      "attempted": false,
+      "accepted": false,
+      "conditional_proxy": null,
+      "audit": {},
+      "elapsed_s": 0.8697302499786019
+    },
+    {
+      "step": 5,
+      "attempted": false,
+      "accepted": false,
+      "conditional_proxy": null,
+      "audit": {},
+      "elapsed_s": 0.8703602077439427
+    },
+    {
+      "step": 6,
+      "attempted": false,
+      "accepted": false,
+      "conditional_proxy": null,
+      "audit": {},
+      "elapsed_s": 0.871010166592896
+    },
+    {
+      "step": 7,
+      "attempted": false,
+      "accepted": false,
+      "conditional_proxy": null,
+      "audit": {},
+      "elapsed_s": 0.8701797919347882
+    },
+    {
+      "step": 8,
+      "attempted": true,
+      "accepted": true,
+      "conditional_proxy": 0.03668636083602905,
+      "audit": {},
+      "elapsed_s": 0.445401375181973
+    },
+    {
+      "step": 9,
+      "attempted": false,
+      "accepted": false,
+      "conditional_proxy": null,
+      "audit": {},
+      "elapsed_s": 0.8703756663016975
+    },
+    {
+      "step": 10,
+      "attempted": true,
+      "accepted": true,
+      "conditional_proxy": 0.044038981199264526,
+      "audit": {},
+      "elapsed_s": 0.442968790885061
+    },
+    {
+      "step": 11,
+      "attempted": true,
+      "accepted": true,
+      "conditional_proxy": 0.07810746133327484,
+      "audit": {},
+      "elapsed_s": 0.4428731659427285
+    },
+    {
+      "step": 12,
+      "attempted": false,
+      "accepted": false,
+      "conditional_proxy": null,
+      "audit": {},
+      "elapsed_s": 0.8710787082090974
+    },
+    {
+      "step": 13,
+      "attempted": true,
+      "accepted": true,
+      "conditional_proxy": 0.042132508009672165,
+      "audit": {},
+      "elapsed_s": 0.4428470842540264
+    },
+    {
+      "step": 14,
+      "attempted": true,
+      "accepted": true,
+      "conditional_proxy": 0.09007476270198822,
+      "audit": {},
+      "elapsed_s": 0.4430859158746898
+    },
+    {
+      "step": 15,
+      "attempted": false,
+      "accepted": false,
+      "conditional_proxy": null,
+      "audit": {},
+      "elapsed_s": 0.8711981656961143
+    },
+    {
+      "step": 16,
+      "attempted": true,
+      "accepted": true,
+      "conditional_proxy": 0.04813190922141075,
+      "audit": {},
+      "elapsed_s": 0.4429432498291135
+    },
+    {
+      "step": 17,
+      "attempted": true,
+      "accepted": true,
+      "conditional_proxy": 0.08514013886451721,
+      "audit": {},
+      "elapsed_s": 0.4429520000703633
+    },
+    {
+      "step": 18,
+      "attempted": false,
+      "accepted": false,
+      "conditional_proxy": null,
+      "audit": {},
+      "elapsed_s": 0.8710775831714272
+    },
+    {
+      "step": 19,
+      "attempted": true,
+      "accepted": true,
+      "conditional_proxy": 0.047421909868717194,
+      "audit": {},
+      "elapsed_s": 0.4425776251591742
+    },
+    {
+      "step": 20,
+      "attempted": true,
+      "accepted": true,
+      "conditional_proxy": 0.08780113607645035,
+      "audit": {},
+      "elapsed_s": 0.4429702921770513
+    },
+    {
+      "step": 21,
+      "attempted": false,
+      "accepted": false,
+      "conditional_proxy": null,
+      "audit": {},
+      "elapsed_s": 0.8706708340905607
+    },
+    {
+      "step": 22,
+      "attempted": true,
+      "accepted": true,
+      "conditional_proxy": 0.03870927914977074,
+      "audit": {},
+      "elapsed_s": 0.4428767501376569
+    },
+    {
+      "step": 23,
+      "attempted": true,
+      "accepted": true,
+      "conditional_proxy": 0.07399982959032059,
+      "audit": {},
+      "elapsed_s": 0.44280337495729327
+    },
+    {
+      "step": 24,
+      "attempted": false,
+      "accepted": false,
+      "conditional_proxy": null,
+      "audit": {},
+      "elapsed_s": 0.8700004159472883
+    },
+    {
+      "step": 25,
+      "attempted": true,
+      "accepted": true,
+      "conditional_proxy": 0.03037920594215393,
+      "audit": {},
+      "elapsed_s": 0.4424180411733687
+    },
+    {
+      "step": 26,
+      "attempted": true,
+      "accepted": true,
+      "conditional_proxy": 0.05687106028199196,
+      "audit": {},
+      "elapsed_s": 0.44250308396294713
+    },
+    {
+      "step": 27,
+      "attempted": false,
+      "accepted": false,
+      "conditional_proxy": null,
+      "audit": {},
+      "elapsed_s": 0.8708424172364175
+    },
+    {
+      "step": 28,
+      "attempted": true,
+      "accepted": true,
+      "conditional_proxy": 0.028218131512403488,
+      "audit": {},
+      "elapsed_s": 0.4431059593334794
+    },
+    {
+      "step": 29,
+      "attempted": true,
+      "accepted": true,
+      "conditional_proxy": 0.049229711294174194,
+      "audit": {},
+      "elapsed_s": 0.4432154167443514
+    },
+    {
+      "step": 30,
+      "attempted": false,
+      "accepted": false,
+      "conditional_proxy": null,
+      "audit": {},
+      "elapsed_s": 0.8711927500553429
+    },
+    {
+      "step": 31,
+      "attempted": true,
+      "accepted": true,
+      "conditional_proxy": 0.027660734951496124,
+      "audit": {},
+      "elapsed_s": 0.4431525832042098
+    },
+    {
+      "step": 32,
+      "attempted": true,
+      "accepted": true,
+      "conditional_proxy": 0.04653381183743477,
+      "audit": {},
+      "elapsed_s": 0.4431192921474576
+    },
+    {
+      "step": 33,
+      "attempted": false,
+      "accepted": false,
+      "conditional_proxy": null,
+      "audit": {},
+      "elapsed_s": 0.8712024576961994
+    },
+    {
+      "step": 34,
+      "attempted": true,
+      "accepted": true,
+      "conditional_proxy": 0.03115392103791237,
+      "audit": {},
+      "elapsed_s": 0.4429892092011869
+    },
+    {
+      "step": 35,
+      "attempted": true,
+      "accepted": true,
+      "conditional_proxy": 0.05068663880228996,
+      "audit": {},
+      "elapsed_s": 0.4429984577000141
+    },
+    {
+      "step": 36,
+      "attempted": false,
+      "accepted": false,
+      "conditional_proxy": null,
+      "audit": {},
+      "elapsed_s": 0.871036124881357
+    },
+    {
+      "step": 37,
+      "attempted": true,
+      "accepted": true,
+      "conditional_proxy": 0.03193742781877518,
+      "audit": {},
+      "elapsed_s": 0.4428284578025341
+    },
+    {
+      "step": 38,
+      "attempted": true,
+      "accepted": true,
+      "conditional_proxy": 0.056067731231451035,
+      "audit": {},
+      "elapsed_s": 0.4428688329644501
+    },
+    {
+      "step": 39,
+      "attempted": false,
+      "accepted": false,
+      "conditional_proxy": null,
+      "audit": {},
+      "elapsed_s": 0.8711418751627207
+    },
+    {
+      "step": 40,
+      "attempted": true,
+      "accepted": true,
+      "conditional_proxy": 0.03991914168000221,
+      "audit": {},
+      "elapsed_s": 0.44284254126250744
+    },
+    {
+      "step": 41,
+      "attempted": true,
+      "accepted": true,
+      "conditional_proxy": 0.07038133591413498,
+      "audit": {},
+      "elapsed_s": 0.4424930829554796
+    },
+    {
+      "step": 42,
+      "attempted": false,
+      "accepted": false,
+      "conditional_proxy": null,
+      "audit": {},
+      "elapsed_s": 0.8701972500421107
+    },
+    {
+      "step": 43,
+      "attempted": false,
+      "accepted": false,
+      "conditional_proxy": null,
+      "audit": {},
+      "elapsed_s": 0.870549582876265
+    },
+    {
+      "step": 44,
+      "attempted": false,
+      "accepted": false,
+      "conditional_proxy": null,
+      "audit": {},
+      "elapsed_s": 0.8709520832635462
+    },
+    {
+      "step": 45,
+      "attempted": false,
+      "accepted": false,
+      "conditional_proxy": null,
+      "audit": {},
+      "elapsed_s": 0.8707196246832609
+    },
+    {
+      "step": 46,
+      "attempted": false,
+      "accepted": false,
+      "conditional_proxy": null,
+      "audit": {},
+      "elapsed_s": 0.8710146248340607
+    },
+    {
+      "step": 47,
+      "attempted": false,
+      "accepted": false,
+      "conditional_proxy": null,
+      "audit": {},
+      "elapsed_s": 0.8727941671386361
+    },
+    {
+      "step": 48,
+      "attempted": false,
+      "accepted": false,
+      "conditional_proxy": null,
+      "audit": {},
+      "elapsed_s": 0.8715485418215394
+    },
+    {
+      "step": 49,
+      "attempted": false,
+      "accepted": false,
+      "conditional_proxy": null,
+      "audit": {},
+      "elapsed_s": 0.8707382497377694
+    }
+  ]
+}

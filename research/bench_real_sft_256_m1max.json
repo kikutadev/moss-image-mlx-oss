@@ -1,0 +1,32 @@
+{
+  "device": "Apple M1 Max",
+  "os": "27.2",
+  "mlx": "0.32.5",
+  "sampler": {
+    "baseline_ms": 1840.1749583426863,
+    "candidate_ms": 1729.1164379566908,
+    "speedup": 1.064228479903432,
+    "baseline_samples_ms": [
+      1840.0651668198407,
+      1840.284749865532
+    ],
+    "candidate_samples_ms": [
+      1728.2444587908685,
+      1729.988417122513
+    ],
+    "baseline_mlx_peak_bytes": 10466763380,
+    "candidate_mlx_peak_bytes": 10397108548,
+    "size": 256,
+    "steps": 2,
+    "layers": 42,
+    "exact": true,
+    "max_abs": 0.0,
+    "prompt_tokens": [
+      17,
+      10
+    ],
+    "fused_qk": true,
+    "model": "official weights",
+    "pixels_exact": true
+  }
+}

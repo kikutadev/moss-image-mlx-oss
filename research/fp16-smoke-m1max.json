@@ -1,0 +1,55 @@
+{
+  "device": "Apple M1 Max",
+  "mlx": "0.32.5",
+  "size": 256,
+  "steps": 3,
+  "seed": 42,
+  "prompt": "A vintage poster with the title HELLO, a red ceramic vase on a blue table.",
+  "results": {
+    "bf16": {
+      "load_s": 0.11701558390632272,
+      "steps_s": [
+        5.826245124917477,
+        3.106074250303209,
+        1.0696895415894687
+      ],
+      "denoise_s": 10.002008916810155,
+      "mlx_peak_bytes": 10476150028,
+      "latent_sha256": "cbb5b4f250424e17e02590324c52d0c992ddb3e606f6b69136314a5a5323a14e"
+    },
+    "fp16_fixed": {
+      "load_s": 0.075035166926682,
+      "steps_s": [
+        7.628965042065829,
+        3.3664748752489686,
+        0.9580661659128964
+      ],
+      "denoise_s": 11.953506083227694,
+      "mlx_peak_bytes": 10476195192,
+      "latent_sha256": "502a894faa7135a06aff21c47dba00d404618c40b4ee9ff2bb38b1daecb6f28c"
+    },
+    "bf16_tuned": {
+      "load_s": 0.0942251249216497,
+      "steps_s": [
+        5.737502166070044,
+        3.096826958935708,
+        0.9999694158323109
+      ],
+      "denoise_s": 9.834298540838063,
+      "mlx_peak_bytes": 10364869628,
+      "latent_sha256": "cbb5b4f250424e17e02590324c52d0c992ddb3e606f6b69136314a5a5323a14e"
+    }
+  },
+  "latent_difference": {
+    "mae": 0.044983474552774294,
+    "rmse": 0.05959625074516497,
+    "max_abs": 0.4643731415271759
+  },
+  "pixel_difference": {
+    "mae": 2.232966105143229,
+    "rmse": 2.9859996055267204,
+    "max_abs": 31.0
+  },
+  "tuned_bf16_exact": true,
+  "note": "Single-run smoke; not a 50-step quality or controlled speed conclusion."
+}

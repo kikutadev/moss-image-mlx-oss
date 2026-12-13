@@ -1,0 +1,14 @@
+{
+  "source_revision": "f972bd4b4b9e3852133cc5da954d87bc32cd8fb9",
+  "scale": 0.0625,
+  "norm_eps": 1e-06,
+  "tensors": 463,
+  "elements": 5082308608,
+  "scaled_elements": 101081088,
+  "underflow_to_zero": 5478,
+  "scaled_underflow_to_zero": 1651,
+  "subnormal": 10875029,
+  "scaled_subnormal": 3249480,
+  "overflow": 0,
+  "changed_after_inverse_scale": 920920
+}

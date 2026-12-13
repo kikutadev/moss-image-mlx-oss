@@ -1,0 +1,17 @@
+{
+  "width": 1536,
+  "height": 1024,
+  "strip_mib": 256,
+  "cache_mib": 256,
+  "eager_strips": false,
+  "flat_blocks": true,
+  "profile_stages": false,
+  "stage_stats": [],
+  "decode_s": 4.250046540983021,
+  "peak_mlx_bytes": 3159357592,
+  "sampled_physical_peak_bytes": 3380036640,
+  "after_decode_footprint": 244712528,
+  "float_sha256": "b9e6235889d626ff71fbcde45401ec47e4a921b2f5223196136936386f43dcab",
+  "pixel_sha256": "9f7d8067ffddc23d3762a0720fa4de446153e4c399f1fe0a346a000db2e99910",
+  "reference_exact": true
+}
